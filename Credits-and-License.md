@@ -1,0 +1,26 @@
+# Credits and License
+
+## Credits
+
+- Parts of this repo are based on code by [c0wsaysmoo](https://github.com/c0wsaysmoo), used with their prior written permission. Thank you!
+- Aircraft photos courtesy of [planespotters.net](https://www.planespotters.net/) contributors (when credited on screen).
+- Vessel photos from [Wikimedia Commons](https://commons.wikimedia.org/) contributors under their respective licenses.
+
+## Firmware license
+
+Original application code, tools, and documentation in this repository are licensed under **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)** ([LICENSE](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/LICENSE)).
+
+- **Attribution:** credit the author and link to the license when you share or adapt this work.
+- **NonCommercial:** you may not use this material for commercial purposes without separate permission.
+- **ShareAlike:** adaptations must be released under the same license.
+
+
+
+## Enclosure license
+
+The 3D-printed enclosure is **not** part of this firmware repository. Its digital files and physical prints are governed by the license shown on the linked **[MakerWorld](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104)** model page. That content is published under a **Standard Digital File License**, which includes terms such as:
+
+> This user content is licensed under a Standard Digital File License.  
+> You shall not share, sub-license, sell, rent, host, transfer, or distribute in any way the digital or 3D printed versions of this object, nor any other derivative work of this object in its digital or physical format (including - but not limited to - remixes of this object, and hosting on other digital platforms). The objects may not be used without permission in any way whatsoever in which you charge money, or collect fees.
+
+Always read the full license on MakerWorld before downloading, printing, or sharing the enclosure design.

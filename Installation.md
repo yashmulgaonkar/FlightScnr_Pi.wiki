@@ -1,0 +1,99 @@
+# Installation
+
+Software and firmware setup after you have the [[Hardware|parts]]. For physical build steps, see [[Hardware-Assembly]].
+
+## 1. Flash Raspberry Pi OS
+
+1. Download **Raspberry Pi OS (64-bit)** with desktop from [raspberrypi.com/software](https://www.raspberrypi.com/software/).
+2. Flash to the microSD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
+3. In Imager **OS customisation** (recommended for first install): set hostname, enable SSH, set locale/time zone, and optionally configure Wi‑Fi so the Pi can download packages during install. You can also use Ethernet for the install step.
+4. Insert the card and boot. Confirm you can reach the Pi (SSH or desktop) before mounting the display.
+
+## 2. Mount the display
+
+1. **Power off** the Pi and disconnect USB-C power.
+2. Secure the display to the Pi with the **included standoffs and screws**.
+3. Connect the **DSI ribbon cable** between the round display board and the Pi’s **DSI port** (on Pi 4, the DSI connector above the micro SD card).
+4. If your board has an **I2C address DIP switch**, leave it in the factory position.
+
+Full enclosure steps will live on [[Hardware-Assembly]].
+
+## 3. Enable the panel in firmware
+
+On the Pi, edit the boot `config.txt` (not in the FlightScnr repo):
+
+| Raspberry Pi OS | Path |
+| --------------- | ---- |
+| Older releases | `/boot/config.txt` |
+| Bookworm+ | typically `/boot/firmware/config.txt` |
+
+Add these lines:
+
+```ini
+dtoverlay=vc4-kms-v3d
+#DSI1 Use
+dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC
+#DSI0 Use
+#dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC,dsi0
+```
+
+On **Pi 4**, use the **DSI1** line as shown. On **Pi 5 / Compute Module**, if the screen stays blank, comment out the DSI1 overlay and uncomment the **DSI0** line instead.
+
+Reboot and confirm the desktop fills the round panel and touch works:
+
+```bash
+sudo reboot
+```
+
+## 4. Install FlightScnr Pi
+
+```bash
+git clone https://github.com/yashmulgaonkar/FlightScnr_Pi.git ~/FlightScnr_Pi
+cd ~/FlightScnr_Pi
+sudo bash install-pi.sh
+```
+
+This installs system packages, creates `flightscnr-venv/`, downloads UI assets (fonts, weather icons, aircraft icons), extracts airline logos from `logo.zip`, creates `config.h` from `config.h.example`, creates `/var/lib/flightscnr/`, writes `/etc/flightscnr.env`, and registers the `flightscnr` systemd service.
+
+## 5. First-time Wi‑Fi setup (QR + captive portal)
+
+FlightScnr can bring up its own setup hotspot when the Pi has **no Ethernet** and **no usable client Wi‑Fi** (no saved profiles, or a saved SSID that never connects — e.g. you moved the Pi to a new network). The round display shows a **FlightScnr Pi** QR screen.
+
+1. On the display, scan the QR code with your phone (or join the `FlightScnr-Setup-XXXX` network and enter the on-screen password).
+2. Your phone should open the captive portal automatically; if not, go to `http://10.42.0.1/wifi` (NetworkManager’s default hotspot gateway).
+3. Pick your home Wi‑Fi, enter the password, and tap **Connect**.
+4. The setup hotspot turns off and the display leaves the QR screen for the normal radar UI.
+
+**Notes**
+
+- Installing FlightScnr the first time still needs network access (apt / pip / git) — use Imager Wi‑Fi or Ethernet for `install-pi.sh`, then use the QR flow later if you change networks.
+- To force the QR screen for testing: add `FLIGHTSCNR_FORCE_WIFI_SETUP=1` to `/etc/flightscnr.env` and restart (`sudo systemctl restart flightscnr`). Remove that line when finished.
+- To skip setup entirely: `FLIGHTSCNR_SKIP_WIFI_SETUP=1`.
+
+## 6. Verify
+
+| Check | How |
+| ----- | --- |
+| Radar fills the circle | Display should show the radar UI on boot |
+| Touch | Tap an aircraft → flight detail; swipe down → clock |
+| Pinch zoom | Two-finger pinch on radar changes range |
+| Web portal | Open `http://raspberrypi.local` from another device on the LAN |
+| Wi‑Fi setup (optional) | With no client Wi‑Fi, display shows QR; phone joins and configures home network |
+| Logs | `sudo journalctl -u flightscnr -f` |
+
+If touch or pinch-zoom misbehaves, see [[Troubleshooting]].
+
+## 7. Configure
+
+**Easiest:** open the [[Web-Portal|web portal]] → **API Keys** → enter `FR24_API_KEY` and `TOMORROW_API_KEY` → **Save & restart**.
+
+**Or edit** `config.h` in the project folder:
+
+```bash
+nano ~/FlightScnr_Pi/config.h
+sudo systemctl restart flightscnr
+```
+
+Without `FR24_API_KEY`, the app still runs using **adsb.fi only** (radar positions and basic tags — no routes or rich detail screens). Set `ADSB_ENABLED=True` and your home location. See `config.h.example` and `.env.example` for all options.
+
+API and feed details: [[Data-Sources]].
