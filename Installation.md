@@ -1,6 +1,6 @@
 # Installation
 
-Software and firmware setup after you have the [[Hardware|parts]]. For physical build steps, see [[Hardware-Assembly]].
+Software and firmware setup after you have the [[Hardware|parts]]. For physical build steps, see [[Hardware Assembly]].
 
 ## 1. Flash Raspberry Pi OS
 
@@ -16,7 +16,7 @@ Software and firmware setup after you have the [[Hardware|parts]]. For physical 
 3. Connect the **DSI ribbon cable** between the round display board and the Pi’s **DSI port** (on Pi 4, the DSI connector above the micro SD card).
 4. If your board has an **I2C address DIP switch**, leave it in the factory position.
 
-Full enclosure steps will live on [[Hardware-Assembly]].
+Full enclosure steps will live on [[Hardware Assembly]].
 
 ## 3. Enable the panel in firmware
 
@@ -57,7 +57,7 @@ This installs system packages, creates `flightscnr-venv/`, downloads UI assets (
 
 ## 5. First-time Wi‑Fi setup (QR + captive portal)
 
-FlightScnr can bring up its own setup hotspot when the Pi has **no Ethernet** and **no usable client Wi‑Fi** (no saved profiles, or a saved SSID that never connects — e.g. you moved the Pi to a new network). The round display shows a **FlightScnr Pi** QR screen.
+FlightScnr can bring up its own setup hotspot when the Pi has **no Ethernet** and **no usable client Wi‑Fi** (no saved profiles, or a saved SSID that never connects - e.g. you moved the Pi to a new network). The round display shows a **FlightScnr Pi** QR screen.
 
 1. On the display, scan the QR code with your phone (or join the `FlightScnr-Setup-XXXX` network and enter the on-screen password).
 2. Your phone should open the captive portal automatically; if not, go to `http://10.42.0.1/wifi` (NetworkManager’s default hotspot gateway).
@@ -66,7 +66,7 @@ FlightScnr can bring up its own setup hotspot when the Pi has **no Ethernet** an
 
 **Notes**
 
-- Installing FlightScnr the first time still needs network access (apt / pip / git) — use Imager Wi‑Fi or Ethernet for `install-pi.sh`, then use the QR flow later if you change networks.
+- Installing FlightScnr the first time still needs network access (apt / pip / git) - use Imager Wi‑Fi or Ethernet for `install-pi.sh`, then use the QR flow later if you change networks.
 - To force the QR screen for testing: add `FLIGHTSCNR_FORCE_WIFI_SETUP=1` to `/etc/flightscnr.env` and restart (`sudo systemctl restart flightscnr`). Remove that line when finished.
 - To skip setup entirely: `FLIGHTSCNR_SKIP_WIFI_SETUP=1`.
 
@@ -85,7 +85,7 @@ If touch or pinch-zoom misbehaves, see [[Troubleshooting]].
 
 ## 7. Configure
 
-**Easiest:** open the [[Web-Portal|web portal]] → **API Keys** → enter `FR24_API_KEY` and `TOMORROW_API_KEY` → **Save & restart**.
+**Easiest:** open the [[Web Portal|web portal]] → **API Keys** → enter `FR24_API_KEY` and `TOMORROW_API_KEY` → **Save & restart**.
 
 **Or edit** `config.h` in the project folder:
 
@@ -94,6 +94,6 @@ nano ~/FlightScnr_Pi/config.h
 sudo systemctl restart flightscnr
 ```
 
-Without `FR24_API_KEY`, the app still runs using **adsb.fi only** (radar positions and basic tags — no routes or rich detail screens). Set `ADSB_ENABLED=True` and your home location. See `config.h.example` and `.env.example` for all options.
+Without `FR24_API_KEY`, the app still runs using **adsb.fi only** (radar positions and basic tags - no routes or rich detail screens). Set `ADSB_ENABLED=True` and your home location. See `config.h.example` and `.env.example` for all options.
 
-API and feed details: [[Data-Sources]].
+API and feed details: [[Data Sources]].

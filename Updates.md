@@ -2,7 +2,7 @@
 
 ## From the web portal (recommended)
 
-If the Pi was installed from a **git clone**, open **Updates** in the [[Web-Portal|web portal]] → **Check Updates** → **Update Now**.
+If the Pi was installed from a **git clone**, open **Updates** in the [[Web Portal|web portal]] → **Check Updates** → **Update Now**.
 
 That runs `git pull`, refreshes Python dependencies, re-syncs assets, and restarts the service. Settings and API keys are preserved.
 

@@ -1,8 +1,8 @@
 # Features
 
-FlightScnr Pi shows live aircraft around your location on a circular radar, with rich flight details when you tap a plane. It combines **FlightRadar24 (FR24)**, live positions from **[adsb.fi](https://adsb.fi)** (free cloud feed — no local ADS-B dongle), optional **local dump1090/readsb**, **Tomorrow.io weather**, and optional **AirLabs** / **FlightAware AeroAPI** route enrichment.
+FlightScnr Pi shows live aircraft around your location on a circular radar, with rich flight details when you tap a plane. It combines **FlightRadar24 (FR24)**, live positions from **[adsb.fi](https://adsb.fi)** (free cloud feed - no local ADS-B dongle), optional **local dump1090/readsb**, **Tomorrow.io weather**, and optional **AirLabs** / **FlightAware AeroAPI** route enrichment.
 
-Settings, API keys, tracking, and updates are managed through the [[Web-Portal|web portal]]. See [[Data-Sources]] for the full source list.
+Settings, API keys, tracking, and updates are managed through the [[Web Portal|web portal]]. See [[Data Sources]] for the full source list.
 
 ## Round touch display
 
@@ -40,8 +40,8 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 
 - Animated radar sweep with configurable accent **color themes** (Red, Yellow, Green, White)
 - Optional **compass rose** and **sweep line** (toggle in portal)
-- **Facing direction** — rotate the radar so “up” on the screen matches how the Pi is physically mounted
-- **Map tile background** — dark/light CARTO street maps, or free FAA VFR sectionals (US); cached under `/var/lib/flightscnr/maps/`
+- **Facing direction** - rotate the radar so “up” on the screen matches how the Pi is physically mounted
+- **Map tile background** - dark/light CARTO street maps, or free FAA VFR sectionals (US); cached under `/var/lib/flightscnr/maps/`
 - **Aircraft-type icons** (jet, turboprop, helicopter, military, etc.) with altitude/speed tags
 - **Minimum altitude floor** to hide low aircraft (e.g. pattern traffic)
 - **Alert mode**: highlight military aircraft, emergency squawks (7700/7600/7500), or a custom watch list; optionally hide non-alerted traffic

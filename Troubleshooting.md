@@ -15,7 +15,7 @@ Current builds also fall back to the mouse path automatically when no `FINGER*` 
 
 Tracked in [issue #21](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/21).
 
-Pinch only works when SDL delivers multi-touch as `FINGERDOWN` / `FINGERMOTION` / `FINGERUP`. That is independent of `TOUCH_USE_FINGER_EVENTS` (which only chooses the tap/swipe path). Under Xwayland, touch is often pointer-emulated as a **single** mouse cursor — mouse events cannot represent two fingers, so pinch is impossible on that path. Check:
+Pinch only works when SDL delivers multi-touch as `FINGERDOWN` / `FINGERMOTION` / `FINGERUP`. That is independent of `TOUCH_USE_FINGER_EVENTS` (which only chooses the tap/swipe path). Under Xwayland, touch is often pointer-emulated as a **single** mouse cursor - mouse events cannot represent two fingers, so pinch is impossible on that path. Check:
 
 ```bash
 sudo journalctl -u flightscnr -b | grep -E 'Touch:|pinch:|FINGER'

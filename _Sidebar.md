@@ -3,13 +3,13 @@
 * [[Home]]
 * [[Features]]
 * [[Hardware]]
-* [[Hardware-Assembly]]
+* [[Hardware Assembly]]
 * [[Installation]]
-* [[Web-Portal]]
-* [[Data-Sources]]
+* [[Web Portal]]
+* [[Data Sources]]
 * [[Troubleshooting]]
 * [[Updates]]
-* [[Credits-and-License|Credits & License]]
+* [[Credits and License|Credits & License]]
 
 ---
 
