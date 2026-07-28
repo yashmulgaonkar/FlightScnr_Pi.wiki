@@ -27,6 +27,21 @@ sudo journalctl -u flightscnr -b | grep -E 'Touch:|pinch:|FINGER'
 - Free finger-drag pan of the map is not a radar gesture (swipe changes screens). Use **Settings → Recenter** for map pan calibration.
 - Optional debug: set `TOUCH_DEBUG=1` in `/etc/flightscnr.env`, restart, pinch on radar, and inspect `journalctl -u flightscnr -f | grep touch`.
 
+## Web portal stuck on “Update in progress…”
+
+Tracked in [issue #25](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/25).
+
+After an interrupted portal update, `/var/lib/flightscnr/update-status.json` can stay at `"state": "running"`. The Updates section then shows **Update in progress…** forever (including across reboots), and **Update Now** is blocked.
+
+Clear the stale flag, then install the latest build (which includes the deferred-restart fix so this should not recur):
+
+```bash
+sudo rm -f /var/lib/flightscnr/update.lock /var/lib/flightscnr/update-status.json
+cd ~/FlightScnr_Pi && bash install-pi.sh update
+```
+
+Adjust the path if your clone is not `~/FlightScnr_Pi`. Refresh the portal Updates section afterward.
+
 ## Blank Waveshare panel after boot
 
 - Confirm the correct overlay in `config.txt` / `/boot/firmware/config.txt` (see [[Installation]]).
