@@ -1,6 +1,6 @@
 # Features
 
-FlightScnr Pi shows live aircraft around your location on a circular radar, with rich flight details when you tap a plane. It combines **FlightRadar24 (FR24)**, live positions from **[adsb.fi](https://adsb.fi)** (free cloud feed - no local ADS-B dongle), optional **local dump1090/readsb**, **Tomorrow.io weather**, and optional **AirLabs** / **FlightAware AeroAPI** route enrichment.
+FlightScnr Pi shows live aircraft around your location on a circular radar, with rich flight details when you tap a plane. It combines **FlightRadar24 (FR24)**, live positions from **[adsb.fi](https://adsb.fi)** (free cloud feed - no local ADS-B dongle), optional **local dump1090/readsb**, **Tomorrow.io weather**, and optional **AirLabs** / **FlightAware AeroAPI** / **OpenSky Network** route enrichment. Optional **LiveATC** audio plays to a USB or Bluetooth speaker.
 
 Settings, API keys, tracking, and updates are managed through the [[Web Portal|web portal]]. See [[Data Sources]] for the full source list.
 
@@ -10,14 +10,14 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 
 | Screen | How to open | What you see |
 | ------ | ----------- | ------------ |
-| **Radar** | Boot / home | Live aircraft, map background, sweep line, compass rose, range label, altitude tags |
+| **Radar** | Boot / home | Live aircraft, map background, sweep line, compass rose, range label, altitude tags; optional clock HUD |
 | **Flight detail** | Tap aircraft on radar | Airline logo, route, type, altitude, speed, heading; swipe or footer to cycle aircraft |
 | **Tracked flight** | Web portal → Track, or swipe right on radar | Route header, progress bar with aircraft icon, LIVE/ETA, vertical speed ticker; pin to keep screen open |
 | **Clock and current weather** | Swipe down from radar | Time, date, current weather and conditions |
 | **Weather Forecast** | Swipe right from clock | Multi-day forecast (Tomorrow.io) |
 | **Clock settings** | Swipe left from clock | Clock format and related options on-device |
 | **About / details** | Swipe up from radar | Version, network, API status, portal URL |
-| **Settings** | Swipe left from radar | Brightness, timeouts, color theme, facing direction, display options (multi-page) |
+| **Settings** | Swipe left from radar | Brightness, timeouts, color theme, facing direction, display options, ATC audio, system (multi-page) |
 | **Wi‑Fi setup** | Automatic when offline | QR code to join the FlightScnr setup hotspot, then finish on your phone |
 
 ![Radar screen](https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/docs/images/flightscnrpi.jpg)
@@ -38,14 +38,26 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 
 ## Radar features
 
-- Animated radar sweep with configurable accent **color themes** (Red, Yellow, Green, White)
-- Optional **compass rose** and **sweep line** (toggle in portal)
+- Animated radar sweep with a configurable accent **color** (custom RGB for sweep, rings, and labels)
+- Optional **compass rose**, **range rings**, and **sweep line** (toggle in portal)
 - **Facing direction** - rotate the radar so “up” on the screen matches how the Pi is physically mounted
-- **Map tile background** - dark/light CARTO street maps, or free FAA VFR sectionals (US); cached under `/var/lib/flightscnr/maps/`
+- **Map tile background** - dark / light / Voyager CARTO street maps, or free FAA VFR sectionals (US); cached under `/var/lib/flightscnr/maps/`
+- Optional **precipitation** overlay (LibreWXR, with RainViewer fallback)
+- Optional **airport centerlines** and **airport icons** (OurAirports; skipped on VFR charts)
+- Optional **ground vehicles** when ADS-B reports GRND/GVEH/SERV-type codes
 - **Aircraft-type icons** (jet, turboprop, helicopter, military, etc.) with altitude/speed tags
-- **Minimum altitude floor** to hide low aircraft (e.g. pattern traffic)
+- **Minimum altitude floor** / ceiling and min-speed filters to declutter traffic
 - **Alert mode**: highlight military aircraft, emergency squawks (7700/7600/7500), or a custom watch list; optionally hide non-alerted traffic
-- Distance units: **km**, **statute miles**, or **nautical miles**
+- Distance / speed units: nm+kts, mi+mph, km+kph, and mixed options
+- **Favorite locations** - save up to 10 radar centers; cycle on-device under Settings → Options → Favorite Locations
+
+## Radar clock HUD
+
+Optional frosted **clock HUD** on the radar (portal → Display & screens):
+
+- Time, weather, and wind at a glance
+- Position top or bottom; adjustable opacity
+- Optional **hourly chime** (volume independent of ATC); respects off-hours quiet schedule
 
 ## Compass facing / orientation
 
@@ -67,7 +79,7 @@ Stored in `/var/lib/flightscnr/round_touch_settings.json` and survives updates.
 
 ## Tracked flight
 
-Pick any callsign in the web portal. The display shows origin → destination, aircraft type, a **progress bar** with a moving plane icon, and live stats (time remaining, distance, vertical speed). Flights not yet airborne can use **AirLabs** schedule data when configured.
+Pick any callsign in the web portal. The display shows origin → destination, aircraft type, a **progress bar** with a moving plane icon, and live stats (time remaining, distance, vertical speed). Flights not yet airborne can use **AirLabs** schedule data when configured. Route enrichment can also fall back to FlightAware and OpenSky (order configurable via `ROUTE_SOURCE_ORDER`).
 
 ## Aircraft photos and marine AIS
 
@@ -80,6 +92,18 @@ Marine traffic uses live AIS from [aisstream.io](https://aisstream.io/) when ena
 ![Marine AIS traffic on radar](https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/docs/images/marine_traffic.png)
 
 ![Marine vessel photo](https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/docs/images/marine_images1.png) · ![Marine vessel photo](https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/docs/images/marine_images2.png)
+
+## ATC audio
+
+Optional **LiveATC** streams play through `mpv` to a **USB** or **Bluetooth** speaker:
+
+- Enable and pick airport/channel in the portal (**ATC Audio**) or on-device (**Settings → ATC**)
+- Pair a Bluetooth speaker on the portal (**Bluetooth Speaker**); the on-screen ATC page can reconnect quickly
+- Channel lists load from a local seed, then refresh via LiveATC search (`curl-cffi` Cloudflare bypass)
+- Playback can resume after reboot when it was left playing; quiet hours block auto-start/resume
+- Requires: `sudo apt install mpv bluez libspa-0.2-bluetooth pulseaudio-utils` (also installed by `install-pi.sh` when available)
+
+By default audio is gated to a USB (or selected Bluetooth) sink so the Pi does not open HDMI/headphone paths with no usable speaker. See `.env.example` (`FLIGHTSCNR_REQUIRE_SPEAKER`, `FLIGHTSCNR_AUDIO_ALLOW_BUILTIN`).
 
 ## Wildfires
 

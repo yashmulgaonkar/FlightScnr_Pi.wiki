@@ -55,6 +55,12 @@ sudo bash install-pi.sh
 
 This installs system packages, creates `flightscnr-venv/`, downloads UI assets (fonts, weather icons, aircraft icons), extracts airline logos from `logo.zip`, creates `config.h` from `config.h.example`, creates `/var/lib/flightscnr/`, writes `/etc/flightscnr.env`, and registers the `flightscnr` systemd service.
 
+For optional **ATC audio** / Bluetooth speakers it also pulls in packages such as `mpv`, `bluez`, `libspa-0.2-bluetooth`, and `pulseaudio-utils` when available, and disables the Pi desktop Bluetooth panel plugin so its “Connection successful” dialog does not steal fullscreen focus. You can install those manually with:
+
+```bash
+sudo apt install mpv bluez libspa-0.2-bluetooth pulseaudio-utils
+```
+
 ## 5. First-time Wi‑Fi setup (QR + captive portal)
 
 FlightScnr can bring up its own setup hotspot when the Pi has **no Ethernet** and **no usable client Wi‑Fi** (no saved profiles, or a saved SSID that never connects - e.g. you moved the Pi to a new network). The round display shows a **FlightScnr Pi** QR screen.
@@ -95,5 +101,12 @@ sudo systemctl restart flightscnr
 ```
 
 Without `FR24_API_KEY`, the app still runs using **adsb.fi only** (radar positions and basic tags - no routes or rich detail screens). Set `ADSB_ENABLED=True` and your home location. See `config.h.example` and `.env.example` for all options.
+
+Optional next steps in the [[Web Portal|web portal]]:
+
+- **Favorite Locations** - save common radar centers
+- **ATC Audio** / **Bluetooth Speaker** - LiveATC to USB or BT
+- **Display & screens** - radar clock HUD and hourly chime
+- **System → Download settings** - backup preferences (includes API keys)
 
 API and feed details: [[Data Sources]].

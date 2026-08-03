@@ -54,6 +54,18 @@ Adjust the path if your clone is not `~/FlightScnr_Pi`. Refresh the portal Updat
 - Check the service: `sudo systemctl status flightscnr` and `sudo journalctl -u flightscnr -f`.
 - Port defaults to **80**; override with `WEB_PORT` in `/etc/flightscnr.env`.
 
+## ATC / chime has no sound
+
+- Confirm `mpv` is installed: `sudo apt install mpv`.
+- Prefer a **USB** speaker, or pair a **Bluetooth** speaker in the portal → **Bluetooth Speaker**, then **Use Bluetooth**.
+- By default the app requires a USB ALSA playback device (or the selected BT sink) so it does not open HDMI / 3.5 mm with nothing useful attached. Temporarily allow built-in sinks with `FLIGHTSCNR_AUDIO_ALLOW_BUILTIN=1`, or disable the gate with `FLIGHTSCNR_REQUIRE_SPEAKER=0`, in `/etc/flightscnr.env` (see `.env.example`).
+- If PipeWire leaves the USB gadget sink missing after reconnect, unplug/replug the speaker or relaunch the app from **System**.
+- Quiet hours (ATC) and off-hours schedule can block auto-start / chime; use Play / Preview to test.
+
+## Bluetooth “Connection successful” steals the fullscreen UI
+
+Current `install-pi.sh` disables the Pi desktop Bluetooth panel plugin for this reason. Re-run install/update, or remove/disable that panel applet manually, then restart the desktop session.
+
 ## Useful log commands
 
 ```bash

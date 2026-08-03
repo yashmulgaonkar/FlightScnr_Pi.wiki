@@ -12,18 +12,33 @@
 | **[CAL FIRE](https://www.fire.ca.gov/incidents)** | Optional (California) | Active wildfire incidents on the radar + Fire Details (counties, acres, containment); no API key |
 | **[NIFC WFIGS](https://data-nifc.opendata.arcgis.com/)** | Optional (USA/Canada) | Current wildland fire incident locations outside California (AirNow large-fire layer); no API key |
 | **[NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/api/map_key/)** | Optional (rest of world) | Satellite wildfire hotspots when the radar is outside the USA and Canada (free MAP_KEY) |
-| **[AirLabs](https://airlabs.co/signup)** | Optional | Scheduled departure info when a tracked flight is not yet airborne |
+| **[AirLabs](https://airlabs.co/signup)** | Optional | Scheduled departure info when a tracked flight is not yet airborne; route enrichment |
 | **[FlightAware AeroAPI](https://www.flightaware.com/commercial/aeroapi/)** | Optional | Route fallback when FR24/AirLabs lack origin/destination (capped monthly spend - **not** a live radar feed) |
+| **[OpenSky Network](https://opensky-network.org/)** | Optional | Further route fallback when FR24/AirLabs/FlightAware lack origin/destination; derived from position history (destination often empty while airborne) |
+| **[LiveATC](https://www.liveatc.net/)** | Optional | Manual ATC audio to a USB or Bluetooth speaker via `mpv` (portal / Settings → ATC) |
+| **[LibreWXR](https://librewxr.net/)** / **[RainViewer](https://www.rainviewer.com/)** | Optional (automatic) | Precipitation radar overlay when enabled on the Radar card |
+| **[OurAirports](https://ourairports.com/)** | Optional (automatic) | Runway centerlines and airport icons when enabled |
+
+## Route enrichment order
+
+AirLabs, FlightAware, and OpenSky are tried in an order you control with `ROUTE_SOURCE_ORDER` in `/etc/flightscnr.env` (see `.env.example`). Default when unset: `airlabs,flightaware,opensky`.
+
+Example — fully free/open-source route lookup (never calls AirLabs or FlightAware):
+
+```bash
+ROUTE_SOURCE_ORDER=opensky
+```
 
 ## Caching and offline data
 
-API responses are **cached** (e.g. FR24 feed ~90s, flight details ~30 min, weather ~1 hr) to reduce quota use during 24/7 operation.
+API responses are **cached** (e.g. FR24 feed ~90s, flight details ~30 min, weather ~1 hr) to reduce quota use during 24/7 operation. Weather refresh aligns to a :01 / :31 cadence with Tomorrow.io rate-limit hardening.
 
 Offline databases (`airports.json`, `airlines.json`, `icao_types.json`) download on first run.
 
 ## Minimal vs full setup
 
-- **Full experience:** `FR24_API_KEY` + `TOMORROW_API_KEY` (and optional keys for AIS, AirLabs, FlightAware, FIRMS).
+- **Full experience:** `FR24_API_KEY` + `TOMORROW_API_KEY` (and optional keys for AIS, AirLabs, FlightAware, OpenSky, FIRMS).
 - **adsb.fi only:** without FR24 you still get radar positions and basic tags - no routes or rich detail screens. Set `ADSB_ENABLED=True` and your home location.
+- **ATC audio:** install `mpv` (and Bluetooth packages if needed); no LiveATC API key required.
 
 Keys are entered in the [[Web Portal|web portal]] → **API Keys**, or via `config.h` / `/etc/flightscnr.env`. See `config.h.example` and `.env.example` in the repo.
