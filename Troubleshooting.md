@@ -62,6 +62,14 @@ Adjust the path if your clone is not `~/FlightScnr_Pi`. Refresh the portal Updat
 - If PipeWire leaves the USB gadget sink missing after reconnect, unplug/replug the speaker or relaunch the app from **System**.
 - Quiet hours (ATC) and off-hours schedule can block auto-start / chime; use Play / Preview to test.
 
+## ATC keeps playing after disable or airport change
+
+Fixed in firmware **2026.8.3.4**. Update from the portal (or `git pull` + restart). On older builds, toggle Play/Stop on the ATC page or relaunch the app from **System**.
+
+## Radar aircraft positions freeze / hang
+
+Fixed in firmware **2026.8.3.3** (AIS / overhead refresh could stall the radar redraw). Update to **2026.8.3.3** or newer. If you still see freezes on a current build, capture `sudo journalctl -u flightscnr -f` around the hang.
+
 ## Bluetooth “Connection successful” steals the fullscreen UI
 
 Current `install-pi.sh` disables the Pi desktop Bluetooth panel plugin for this reason. Re-run install/update, or remove/disable that panel applet manually, then restart the desktop session.

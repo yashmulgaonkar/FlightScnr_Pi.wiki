@@ -12,8 +12,15 @@ On phones, confirm with the in-page **Install & Restart** row (native browser `c
 
 - A normal git checkout under `~/FlightScnr_Pi` (or wherever you cloned) is required for portal updates to work.
 - Portal preferences live under `/var/lib/flightscnr/` and are not wiped by updates.
-- Facing direction, ATC prefs, favorites, and other on-device settings in `round_touch_settings.json` also survive updates.
+- Facing direction, ATC prefs, favorites, HUD dark mode, and other on-device settings in `round_touch_settings.json` also survive updates.
 - Before a major change you can **System → Download settings** for a backup (includes API keys — keep private).
+
+## Recent firmware (for wiki sync)
+
+| Version | Highlights |
+| ------- | ---------- |
+| **2026.8.3.4** | ATC stops cleanly when disabled or when airport/channel changes |
+| **2026.8.3.3** | Track screen great-circle route map + aircraft photo; radar map style shared with Track; airline-preferring photo lookup; radar traffic freeze fix; radar clock **HUD dark mode** |
 
 ## Stuck “Update in progress…”
 

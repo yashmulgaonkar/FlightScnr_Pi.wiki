@@ -6,8 +6,8 @@
 | **[adsb.fi](https://adsb.fi)** | Optional (on by default) | Free live positions over the internet - merges with FR24 or fills the radar when FR24 is off (`ADSB_ENABLED=True`). **Not** a USB ADS-B receiver. |
 | **Local dump1090 / readsb / tar1090** | Optional | Local `aircraft.json` positions (`DUMP1090_ENABLED` + URL). Lower latency near your antenna; preferred over adsb.fi when both match. |
 | **[aisstream.io](https://aisstream.io/)** | Optional | Live marine AIS vessel positions on the radar (set traffic mode to marine or both) |
-| **[planespotters.net](https://www.planespotters.net/)** | Optional (automatic) | Aircraft photos on flight detail (by hex / registration) |
-| **[Wikimedia Commons](https://commons.wikimedia.org/)** | Optional (automatic) | Vessel photos on marine detail; aircraft type photo fallback |
+| **[planespotters.net](https://www.planespotters.net/)** | Optional (automatic) | Aircraft photos on flight detail and Track (by hex / registration) |
+| **[Wikimedia Commons](https://commons.wikimedia.org/)** | Optional (automatic) | Vessel photos on marine detail; aircraft photos by airline+type, then generic type (generic type skipped on Track) |
 | **[Tomorrow.io](https://app.tomorrow.io/signup)** | Yes (weather) | Clock temperature and multi-day forecast |
 | **[CAL FIRE](https://www.fire.ca.gov/incidents)** | Optional (California) | Active wildfire incidents on the radar + Fire Details (counties, acres, containment); no API key |
 | **[NIFC WFIGS](https://data-nifc.opendata.arcgis.com/)** | Optional (USA/Canada) | Current wildland fire incident locations outside California (AirNow large-fire layer); no API key |

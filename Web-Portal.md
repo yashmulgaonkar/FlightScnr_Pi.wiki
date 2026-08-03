@@ -15,7 +15,7 @@ Portal preferences are stored on the Pi in `/var/lib/flightscnr/` and apply with
 | **Local ADS-B** | dump1090 / readsb / tar1090 URL and enable |
 | **Alerts** | Military, emergency squawk, watch list, hide non-alerted aircraft |
 | **Tracking** | Track a callsign; **route search** (origin + destination) for live flights |
-| **Display & screens** | Brightness, rotation, flight-detail and clock timeouts, auto-return to clock, 12-hour clock, **radar clock HUD** (position / opacity), **hourly chime** |
+| **Display & screens** | Brightness, rotation, flight-detail and clock timeouts, auto-return to clock, 12-hour clock, **radar clock HUD** (on/off, position, opacity, **dark mode**), **hourly chime** |
 | **Off-Hours** | Night schedule - dim (slider 1–100) or turn off display |
 | **Weather** | °C / °F; manual weather fetch |
 | **ATC Audio** | Enable LiveATC, airport/channel, volume, quiet hours |

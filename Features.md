@@ -12,7 +12,7 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 | ------ | ----------- | ------------ |
 | **Radar** | Boot / home | Live aircraft, map background, sweep line, compass rose, range label, altitude tags; optional clock HUD |
 | **Flight detail** | Tap aircraft on radar | Airline logo, route, type, altitude, speed, heading; swipe or footer to cycle aircraft |
-| **Tracked flight** | Web portal → Track, or swipe right on radar | Route header, progress bar with aircraft icon, LIVE/ETA, vertical speed ticker; pin to keep screen open |
+| **Tracked flight** | Web portal → Track, or swipe right on radar | Route header with aircraft photo, progress bar, **great-circle route map** on the radar basemap, LIVE/ETA, vertical speed ticker; pin to keep screen open |
 | **Clock and current weather** | Swipe down from radar | Time, date, current weather and conditions |
 | **Weather Forecast** | Swipe right from clock | Multi-day forecast (Tomorrow.io) |
 | **Clock settings** | Swipe left from clock | Clock format and related options on-device |
@@ -53,10 +53,11 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 
 ## Radar clock HUD
 
-Optional frosted **clock HUD** on the radar (portal → Display & screens):
+Optional frosted **clock HUD** on the radar (portal → Display & screens, or on-device Settings):
 
 - Time, weather, and wind at a glance
 - Position top or bottom; adjustable opacity
+- Optional **HUD dark mode** — dark pill with light glyphs (default is light frosted glass)
 - Optional **hourly chime** (volume independent of ATC); respects off-hours quiet schedule
 
 ## Compass facing / orientation
@@ -79,11 +80,27 @@ Stored in `/var/lib/flightscnr/round_touch_settings.json` and survives updates.
 
 ## Tracked flight
 
-Pick any callsign in the web portal. The display shows origin → destination, aircraft type, a **progress bar** with a moving plane icon, and live stats (time remaining, distance, vertical speed). Flights not yet airborne can use **AirLabs** schedule data when configured. Route enrichment can also fall back to FlightAware and OpenSky (order configurable via `ROUTE_SOURCE_ORDER`).
+Pick any callsign in the web portal (or swipe right on radar when a track is active). The display shows:
+
+- Origin → destination, airline / flight id, and aircraft type
+- An **aircraft photo** (or airline wordmark) beside the header when one is available
+- A **progress bar** with a moving plane icon and live stats (time remaining, distance, vertical speed)
+- A compact **great-circle route map** under the stats — flown vs remaining path over the same basemap style as the radar (dark / light / Voyager / VFR). Changing radar map style refreshes the Track map too
+- **PIN** to keep the screen open while you leave the portal
+
+Flights not yet airborne can use **AirLabs** schedule data when configured. Route enrichment can also fall back to FlightAware and OpenSky (order configurable via `ROUTE_SOURCE_ORDER`).
 
 ## Aircraft photos and marine AIS
 
-Flight detail can show a photo of the aircraft when one is available. Lookups use the public [planespotters.net](https://www.planespotters.net/) API (by ICAO hex / registration), with Wikimedia Commons as a type-based fallback. Photographer credit is shown on screen when the source provides it.
+Flight detail and the Track screen can show a photo of the aircraft when one is available. Lookup order:
+
+1. Airframe pin (manual / curated)
+2. [planespotters.net](https://www.planespotters.net/) by ICAO hex
+3. planespotters.net by registration
+4. Wikimedia Commons **airline + type** (preferred branded match)
+5. Wikimedia Commons generic type (flight detail only)
+
+On the **Track** screen, generic type Commons photos are skipped so you do not get the wrong airline livery; airline+type matches are still allowed. Photographer credit is shown on screen when the source provides it.
 
 ![Aircraft photos from planespotters.net](https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/docs/images/airplane_images.jpg)
 
@@ -101,6 +118,7 @@ Optional **LiveATC** streams play through `mpv` to a **USB** or **Bluetooth** sp
 - Pair a Bluetooth speaker on the portal (**Bluetooth Speaker**); the on-screen ATC page can reconnect quickly
 - Channel lists load from a local seed, then refresh via LiveATC search (`curl-cffi` Cloudflare bypass)
 - Playback can resume after reboot when it was left playing; quiet hours block auto-start/resume
+- Disabling ATC or changing airport/channel stops the current stream (fixed in **2026.8.3.4**)
 - Requires: `sudo apt install mpv bluez libspa-0.2-bluetooth pulseaudio-utils` (also installed by `install-pi.sh` when available)
 
 By default audio is gated to a USB (or selected Bluetooth) sink so the Pi does not open HDMI/headphone paths with no usable speaker. See `.env.example` (`FLIGHTSCNR_REQUIRE_SPEAKER`, `FLIGHTSCNR_AUDIO_ALLOW_BUILTIN`).
