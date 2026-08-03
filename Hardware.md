@@ -18,6 +18,14 @@ For physical build steps, see [[Hardware Assembly]]. For OS install, display ove
 | 0–1 | **Heatsink + fan** (optional) | Recommended for 24/7 operation on Pi 4. Bore out the screw holes on the heat sink with a 3 mm drill bit to convert them into clearance holes for the M2.5 screws. | [Waveshare](https://www.waveshare.com/pi4-fan-pwm.htm?&aff_id=108718) |
 | 1 | 90° USB-C connector | Connect to the USB-C connector on the LCD backpanel. | [Amazon](https://www.amazon.com/dp/B07JK2PM7B) |
 | 1 | USB A–C or USB C–C cable | Any generic cable will work. | |
+| 0–1 | **USB speaker** (optional) | For built-in ATC / hourly chime. See [[Hardware Assembly#Option-B-with-USB-speaker\|Hardware Assembly — Option B]]. Bluetooth is an alternative without a wired speaker. | |
+
+## Build options
+
+See [[Hardware Assembly]] for two paths:
+
+- **Without USB speaker** — base enclosure; optional Bluetooth audio later
+- **With USB speaker** — plug a compact USB audio speaker into the Pi before closing the case
 
 ## Enclosure license note
 
