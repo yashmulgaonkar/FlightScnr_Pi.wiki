@@ -23,8 +23,8 @@ sudo journalctl -u flightscnr -b | grep -E 'Touch:|pinch:|FINGER'
 
 - If you never see `FINGER events detected` / `pinch: session ARMED`, the display stack is not sending multi-touch to SDL.
 - Keep `TOUCH_USE_FINGER_EVENTS=False` for reliable taps under Xwayland; flipping it to `True` does **not** invent `FINGER*` events.
-- Change range without pinch: on-device **Settings → Options → Range** (or the portal radar range control).
-- Free finger-drag pan of the map is not a radar gesture (swipe changes screens). Use **Settings → Recenter** for map pan calibration.
+- Change range without pinch: on-device **Settings → Display → Radar Range** (or the portal radar range control).
+- To pan/recenter the map without multi-touch: **long-press then drag** on the radar (~0.5 s still hold, then move; release after moving to save), or use **Settings → Display → Click to Set Radar Center** (pan, then tap center to save / tap rim to cancel).
 - Optional debug: set `TOUCH_DEBUG=1` in `/etc/flightscnr.env`, restart, pinch on radar, and inspect `journalctl -u flightscnr -f | grep touch`.
 
 ## Web portal stuck on “Update in progress…”
@@ -61,6 +61,7 @@ Adjust the path if your clone is not `~/FlightScnr_Pi`. Refresh the portal Updat
 - By default the app requires a USB ALSA playback device (or the selected BT sink) so it does not open HDMI / 3.5 mm with nothing useful attached. Temporarily allow built-in sinks with `FLIGHTSCNR_AUDIO_ALLOW_BUILTIN=1`, or disable the gate with `FLIGHTSCNR_REQUIRE_SPEAKER=0`, in `/etc/flightscnr.env` (see `.env.example`).
 - If PipeWire leaves the USB gadget sink missing after reconnect, unplug/replug the speaker or relaunch the app from **System**.
 - Quiet hours (ATC) and off-hours schedule can block auto-start / chime; use Play / Preview to test.
+- Firmware **2026.8.5.2** routes the root-run service through the desktop user’s `pipewire-pulse` session. Update and rerun `sudo bash install-pi.sh` if audio works on the desktop but not in FlightScnr.
 
 ## ATC keeps playing after disable or airport change
 
@@ -72,7 +73,15 @@ Fixed in firmware **2026.8.3.3** (AIS / overhead refresh could stall the radar r
 
 ## Bluetooth “Connection successful” steals the fullscreen UI
 
-Current `install-pi.sh` disables the Pi desktop Bluetooth panel plugin for this reason. Re-run install/update, or remove/disable that panel applet manually, then restart the desktop session.
+Firmware **2026.8.5.4** hardens popup suppression for Wayland `wf-panel-pi`: it writes an explicit Bluetooth-free `widgets_right` list and sets `notify_enable=false`. Re-run install/update and reboot or log in again. Older lxpanel desktops have their Bluetooth plugin removed. If a legacy panel config is unwritable, installation continues with a warning.
+
+## Safety disclaimer does not auto-continue
+
+- **Don't show again** must be checked on the physical display before tapping Accept.
+- A remembered boot shows **Continuing in 8…1** and no Accept button.
+- Unchecking the box during that countdown clears the choice for the next boot.
+- Changing the disclaimer version invalidates old acceptance.
+- The portal can only clear acceptance. Uploading a settings backup also clears it and cannot restore consent.
 
 ## Useful log commands
 

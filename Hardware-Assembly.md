@@ -2,7 +2,7 @@
 
 Physical build for the [[Hardware|bill of materials]] enclosure. Software setup is on [[Installation]].
 
-![Assembled FlightScnr Pi](https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/docs/images/assembly.jpg)
+![Assembled FlightScnr Pi](assets/images/features/IMG_3336_hero.jpg)
 
 Choose a build path before you print and close the case:
 
@@ -28,20 +28,43 @@ Flash **Raspberry Pi OS (64-bit) with desktop**, then confirm you can reach the 
 Recommended for 24/7 Pi 4 use.
 
 1. Bore out the heatsink screw holes with a **3 mm** drill bit so they clear **M2.5** screws.
+
+   ![Drill heatsink clearance holes](assets/images/assembly/IMG_3154_drill_heatsink.jpg)
+
 2. Mount the [Waveshare Pi 4 fan heatsink](https://www.waveshare.com/pi4-fan-pwm.htm?&aff_id=108718) with the **2× M2.5×10mm** button-head screws.
+
+   ![Heatsink screw mount](assets/images/assembly/IMG_3236_heatsink_screw.jpg)
+
 3. Connect the fan power lead per the heatsink instructions (GPIO / fan header as supplied).
+
+   ![Fan connections](assets/images/assembly/IMG_3230_fan_connections.jpg)
 
 ### 3. Mount the Waveshare display to the Pi
 
 1. **Power off** and unplug USB-C power.
 2. Secure the display to the Pi with the **standoffs and screws included with the Waveshare kit**.
+
+   ![Pi / display screw stack](assets/images/assembly/IMG_2952_rpi_screw.jpg)
+
 3. Connect the **DSI ribbon** between the round display board and the Pi’s **DSI port** (on Pi 4: connector above the microSD slot).
+
+   ![DSI ribbon](assets/images/assembly/IMG_2969_DSI_cable.jpg) · ![DSI ribbon seated](assets/images/assembly/IMG_3237_DSI_cable2.jpg)
+
 4. Leave any **I2C address DIP switch** in the factory position.
+
+   Spring contacts / pogo pins on the board face (for reference):
+
+   ![Display pogo contacts](assets/images/assembly/pogos.jpg)
 
 ### 4. LCD power pigtail
 
 1. Fit the **90° USB-C adapter** onto the USB-C connector on the LCD backpanel.
+
+   ![90° USB-C adapter on LCD](assets/images/assembly/IMG_2958_usbc_adapter.jpg)
+
 2. Attach a **USB A–C or C–C** cable from that adapter to a free **USB-A** port on the Pi (or to a powered hub if your layout needs it). This powers the panel from the Pi.
+
+   ![USB-C cable to LCD](assets/images/assembly/IMG_2969_USBC_cable.jpg) · ![USB-A end on Pi](assets/images/assembly/IMG_3239_USBA_adapter.jpg)
 
 Do **not** power the Pi yet if you still need to install the USB speaker (Option B).
 
@@ -63,6 +86,9 @@ None beyond the base [[Hardware|BOM]].
 
 1. Complete [[#Shared-prepare-the-Pi-and-display|shared steps]] 1–5.
 2. Seat the Pi + display stack into the printed enclosure so the round panel sits flush in the bezel.
+
+   ![Seat stack / screw shell](assets/images/assembly/IMG_2970_screwshell.jpg)
+
 3. Route the **Pi USB-C power** cable (and Ethernet if used) out the rear opening. Leave USB ports free if you might add a speaker or dongle later.
 4. Fasten the display / front to the enclosure with the **4× M4×8mm** button-head screws.
 5. Close any rear / bottom cover the print provides. Do not pinch the DSI ribbon or fan wires.
@@ -91,8 +117,17 @@ Check the MakerWorld model page for any **speaker-ready** shell, baffle, or cuto
 
 1. Complete [[#Shared-prepare-the-Pi-and-display|shared steps]] 1–5.
 2. **Before** closing the case, plug the USB speaker into a free **USB-A** port on the Pi (not the port used only for the LCD pigtail if that would block the speaker).
+
+   ![USB speaker insert](assets/images/assembly/IMG_3228_speaker_insert.jpg)
+
 3. Seat the Pi + display stack in the enclosure. Route speaker cable so it cannot pull on the DSI ribbon.
+
+   ![Speaker cable routing](assets/images/assembly/IMG_3251_speaker_cable_routing.jpg)
+
 4. If the print has a speaker grille or pocket, align the speaker to it; otherwise position it where it will not rattle against the Pi or heatsink.
+
+   ![Speaker outside / grille](assets/images/assembly/IMG_3241_speaker_outside.jpg) · ![Speaker installed](assets/images/assembly/IMG_3295_speaker_outside.jpg)
+
 5. Route **Pi USB-C power** (and Ethernet if used) out the rear. Keep the speaker cable from being crushed by the cover.
 6. Fasten with the **4× M4×8mm** button-head screws and close the cover.
 7. Power with a **5 V / 3 A** USB-C supply (budget headroom for panel + USB speaker).

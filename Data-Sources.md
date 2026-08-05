@@ -9,6 +9,7 @@
 | **[planespotters.net](https://www.planespotters.net/)** | Optional (automatic) | Aircraft photos on flight detail and Track (by hex / registration) |
 | **[Wikimedia Commons](https://commons.wikimedia.org/)** | Optional (automatic) | Vessel photos on marine detail; aircraft photos by airline+type, then generic type (generic type skipped on Track) |
 | **[Tomorrow.io](https://app.tomorrow.io/signup)** | Yes (weather) | Clock temperature and multi-day forecast |
+| **[Open-Meteo Air Quality](https://open-meteo.com/en/docs/air-quality-api)** | Optional (automatic) | Current US AQI for the radar HUD; no API key required |
 | **[CAL FIRE](https://www.fire.ca.gov/incidents)** | Optional (California) | Active wildfire incidents on the radar + Fire Details (counties, acres, containment); no API key |
 | **[NIFC WFIGS](https://data-nifc.opendata.arcgis.com/)** | Optional (USA/Canada) | Current wildland fire incident locations outside California (AirNow large-fire layer); no API key |
 | **[NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/api/map_key/)** | Optional (rest of world) | Satellite wildfire hotspots when the radar is outside the USA and Canada (free MAP_KEY) |
@@ -31,7 +32,7 @@ ROUTE_SOURCE_ORDER=opensky
 
 ## Caching and offline data
 
-API responses are **cached** (e.g. FR24 feed ~90s, flight details ~30 min, weather ~1 hr) to reduce quota use during 24/7 operation. Weather refresh aligns to a :01 / :31 cadence with Tomorrow.io rate-limit hardening.
+API responses are **cached** (e.g. FR24 feed ~90s, flight details ~30 min, weather ~1 hr, Open-Meteo AQI ~30 min) to reduce quota use during 24/7 operation. Weather refresh aligns to a :01 / :31 cadence with Tomorrow.io rate-limit hardening.
 
 Offline databases (`airports.json`, `airlines.json`, `icao_types.json`) download on first run.
 

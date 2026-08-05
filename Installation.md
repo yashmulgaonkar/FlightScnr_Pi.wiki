@@ -55,7 +55,9 @@ sudo bash install-pi.sh
 
 This installs system packages, creates `flightscnr-venv/`, downloads UI assets (fonts, weather icons, aircraft icons), extracts airline logos from `logo.zip`, creates `config.h` from `config.h.example`, creates `/var/lib/flightscnr/`, writes `/etc/flightscnr.env`, and registers the `flightscnr` systemd service.
 
-For optional **ATC audio** / Bluetooth speakers it also pulls in packages such as `mpv`, `bluez`, `libspa-0.2-bluetooth`, and `pulseaudio-utils` when available, and disables the Pi desktop Bluetooth panel plugin so its “Connection successful” dialog does not steal fullscreen focus. You can install those manually with:
+For optional **ATC audio** / Bluetooth speakers it also pulls in packages such as `mpv`, `bluez`, `libspa-0.2-bluetooth`, and `pulseaudio-utils` when available. The service is configured to use the desktop user’s `pipewire-pulse` session even though FlightScnr runs as root.
+
+The installer also suppresses Raspberry Pi OS Bluetooth popups that can steal fullscreen focus. On Wayland it explicitly removes the `wf-panel-pi` Bluetooth widget and disables panel notifications; on older desktops it removes the lxpanel Bluetooth plugin. An unwritable legacy panel config now produces a warning instead of aborting installation. You can install the audio packages manually with:
 
 ```bash
 sudo apt install mpv bluez libspa-0.2-bluetooth pulseaudio-utils

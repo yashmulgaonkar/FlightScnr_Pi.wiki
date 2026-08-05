@@ -2,9 +2,9 @@
 
 A [round **4″ touch display**](https://www.waveshare.com/4inch-dsi-lcd-c.htm?&aff_id=108718) flight (and marine) tracker for Raspberry Pi. Dark radar UI, animated sweep, map tiles, gesture navigation, LiveATC audio, and a local **web portal** for setup - no SSH required for day-to-day use.
 
-Synced with firmware **2026.8.3.4** on `main`.
+Synced with firmware **2026.8.5.4** on `main`.
 
-![FlightScnr Pi on a round display](https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/docs/images/flightscnrpi.jpg)
+![FlightScnr Pi on a round display](assets/images/features/IMG_3336_hero.jpg)
 
 ## Quick start
 
@@ -17,7 +17,7 @@ Synced with firmware **2026.8.3.4** on `main`.
 
 | Page | Contents |
 | ---- | -------- |
-| [[Features]] | Screens, gestures, radar, HUD (incl. dark mode), Track route map, marine AIS, ATC audio, wildfires, photos |
+| [[Features]] | Screens, gestures, safety disclaimer, radar/HUD (incl. AQI and audio controls), Track route map, marine AIS, ATC audio, wildfires, photos |
 | [[Hardware]] | Bill of materials and links |
 | [[Hardware Assembly]] | Physical build — with or without USB speaker |
 | [[Installation]] | OS, display overlay, install script, Wi‑Fi, first config |
