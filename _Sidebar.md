@@ -4,7 +4,7 @@
 * [[Features]]
 * [[Hardware]]
 * [[Hardware Assembly]]
-* [[Installation]]
+* [[Software Setup]]
 * [[Web Portal]]
 * [[Data Sources]]
 * [[Troubleshooting]]

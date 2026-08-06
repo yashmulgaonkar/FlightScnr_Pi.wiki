@@ -1,6 +1,6 @@
 # Hardware Assembly
 
-Physical build for the [[Hardware|bill of materials]] enclosure. Software setup is on [[Installation]].
+Physical build for the [[Hardware|bill of materials]] enclosure. Software setup is on [[Software Setup]].
 
 ![Assembled FlightScnr Pi](assets/images/features/IMG_3336_hero.jpg)
 
@@ -21,7 +21,7 @@ Do this for **either** option. Work with power disconnected.
 
 ### 1. Flash the OS first
 
-Flash **Raspberry Pi OS (64-bit) with desktop**, then confirm you can reach the Pi (SSH or desktop) **before** you bury the board in the enclosure. Full steps: [[Installation]].
+Flash **Raspberry Pi OS (64-bit) with desktop**, then confirm you can reach the Pi (SSH or desktop) **before** you bury the board in the enclosure. Full steps: [[Software Setup]].
 
 ### 2. Optional heatsink + fan
 
@@ -92,7 +92,7 @@ None beyond the base [[Hardware|BOM]].
 3. Route the **Pi USB-C power** cable (and Ethernet if used) out the rear opening. Leave USB ports free if you might add a speaker or dongle later.
 4. Fasten the display / front to the enclosure with the **4× M4×8mm** button-head screws.
 5. Close any rear / bottom cover the print provides. Do not pinch the DSI ribbon or fan wires.
-6. Power the Pi with a **5 V / 3 A** USB-C supply and continue with [[Installation]] (panel overlay, `install-pi.sh`, Wi‑Fi, API keys).
+6. Power the Pi with a **5 V / 3 A** USB-C supply and continue with [[Software Setup]] (panel overlay, `install-pi.sh`, Wi‑Fi, API keys).
 
 ### Audio later (optional)
 
@@ -131,7 +131,7 @@ Check the MakerWorld model page for any **speaker-ready** shell, baffle, or cuto
 5. Route **Pi USB-C power** (and Ethernet if used) out the rear. Keep the speaker cable from being crushed by the cover.
 6. Fasten with the **4× M4×8mm** button-head screws and close the cover.
 7. Power with a **5 V / 3 A** USB-C supply (budget headroom for panel + USB speaker).
-8. Continue with [[Installation]]. After boot, confirm the speaker appears to the OS (`aplay -l` or portal audio status). Enable **ATC Audio** / chime on the [[Web Portal|web portal]].
+8. Continue with [[Software Setup]]. After boot, confirm the speaker appears to the OS (`aplay -l` or portal audio status). Enable **ATC Audio** / chime on the [[Web Portal|web portal]].
 
 ### Notes
 
@@ -143,13 +143,13 @@ Check the MakerWorld model page for any **speaker-ready** shell, baffle, or cuto
 
 ## After assembly
 
-1. Enable the Waveshare overlay and reboot — [[Installation#3-Enable-the-panel-in-firmware]].
+1. Enable the Waveshare overlay and reboot — [[Software Setup#3-Enable-the-panel-in-firmware]].
 2. Run `sudo bash install-pi.sh`.
 3. Open the portal, set location and API keys, and (Option B) verify ATC / chime playback.
 
 ## Related
 
 - [[Hardware]] — full BOM and links
-- [[Installation]] — OS, overlay, software
+- [[Software Setup]] — OS, overlay, software
 - [[Web Portal]] — ATC, Bluetooth, favorites
 - [[Credits and License]] — enclosure license

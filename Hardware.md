@@ -2,7 +2,7 @@
 
 ![Hardware assembly](https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/docs/images/assembly.jpg)
 
-For physical build steps, see [[Hardware Assembly]]. For OS install, display overlay, and software setup, see [[Installation]].
+For physical build steps, see [[Hardware Assembly]]. For OS install, display overlay, and software setup, see [[Software Setup]].
 
 ## Bill of materials
 

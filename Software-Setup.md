@@ -1,4 +1,4 @@
-# Installation
+# Software Setup
 
 Software and firmware setup after you have the [[Hardware|parts]]. For physical build steps, see [[Hardware Assembly]].
 
@@ -8,6 +8,33 @@ Software and firmware setup after you have the [[Hardware|parts]]. For physical 
 2. Flash to the microSD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
 3. In Imager **OS customisation** (recommended for first install): set hostname, enable SSH, set locale/time zone, and optionally configure Wi‑Fi so the Pi can download packages during install. You can also use Ethernet for the install step.
 4. Insert the card and boot. Confirm you can reach the Pi (SSH or desktop) before mounting the display.
+
+<details>
+<summary><strong>Step-by-step: flashing with Raspberry Pi Imager (screenshots)</strong></summary>
+
+![Raspberry Pi Imager step 1](assets/rpi_flashing/rpi_sd_1.png)
+
+![Raspberry Pi Imager step 2](assets/rpi_flashing/rpi_sd_2.png)
+
+![Raspberry Pi Imager step 3](assets/rpi_flashing/rpi_sd_3.png)
+
+![Raspberry Pi Imager step 4](assets/rpi_flashing/rpi_sd_4.png)
+
+![Raspberry Pi Imager step 5](assets/rpi_flashing/rpi_sd_5.png)
+
+![Raspberry Pi Imager step 6](assets/rpi_flashing/rpi_sd_6.png)
+
+![Raspberry Pi Imager step 7](assets/rpi_flashing/rpi_sd_7.png)
+
+![Raspberry Pi Imager step 8](assets/rpi_flashing/rpi_sd_8.png)
+
+![Raspberry Pi Imager step 9](assets/rpi_flashing/rpi_sd_9.png)
+
+![Raspberry Pi Imager step 10](assets/rpi_flashing/rpi_sd_10.png)
+
+![Raspberry Pi Imager step 11](assets/rpi_flashing/rpi_sd_11.png)
+
+</details>
 
 ## 2. Mount the display
 

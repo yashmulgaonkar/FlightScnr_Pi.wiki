@@ -44,7 +44,7 @@ Adjust the path if your clone is not `~/FlightScnr_Pi`. Refresh the portal Updat
 
 ## Blank Waveshare panel after boot
 
-- Confirm the correct overlay in `config.txt` / `/boot/firmware/config.txt` (see [[Installation]]).
+- Confirm the correct overlay in `config.txt` / `/boot/firmware/config.txt` (see [[Software Setup]]).
 - On **Pi 5 / Compute Module**, try the **DSI0** overlay line instead of DSI1.
 - Power off fully before reseating the DSI ribbon.
 
