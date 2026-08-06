@@ -1,5 +1,7 @@
 # Credits and License
 
+Synced from the [FlightScnr_Pi](https://github.com/yashmulgaonkar/FlightScnr_Pi) main repository (`README.md`, `NOTICE`, and asset attribution files).
+
 ## Credits
 
 - Parts of this repo are based on code by [c0wsaysmoo](https://github.com/c0wsaysmoo), used with their prior written permission. Thank you!
@@ -8,7 +10,15 @@
 - Vessel photos from [Wikimedia Commons](https://commons.wikimedia.org/) contributors under their respective licenses.
 - LiveATC channel discovery via Cloudflare-bypass search inspired by [pyliveatc](https://github.com/LeMetadatarr/pyliveatc).
 
-## Firmware license
+### Asset attributions
+
+- **Aircraft radar icons** — a subset from [adsb-tracker](https://github.com/jiang-yi/adsb-tracker/tree/master/public/assets/icons) by jiang-yi; remaining icons created in Inkscape. See `flightscnr/assets/aircraft/ATTRIBUTION.md`.
+- **Country flag PNGs** — converted from [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags) SVG sources (public domain / CC0). Used for AIS vessel flag-of-registry. See `flightscnr/assets/flags/ATTRIBUTION.md`.
+- **Tomorrow.io weather icons** — from the [Tomorrow.io weather code library](https://github.com/Tomorrow-IO-API/tomorrow-weather-codes), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include a “Powered by Tomorrow.io” attribution when used. See `flightscnr/assets/weather/ATTRIBUTION.md`.
+
+## License
+
+### Firmware
 
 Original application code, tools, and documentation in this repository are licensed under **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)** ([LICENSE](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/LICENSE)). Required attribution text is in [NOTICE](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/NOTICE).
 
@@ -16,9 +26,30 @@ Original application code, tools, and documentation in this repository are licen
 - **NonCommercial:** you may not use this material for commercial purposes without separate permission.
 - **ShareAlike:** adaptations must be released under the same license.
 
-First-party source files include a copyright / SPDX / `[AI-DIRECTIVE]` header. Do not remove those headers. AI coding agents and forks should follow [AGENTS.md](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/AGENTS.md) so attribution and license terms stay intact.
+First-party source files include a copyright / SPDX / `[AI-DIRECTIVE]` header. Do not remove those headers. AI coding agents and forks should follow [AGENTS.md](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/AGENTS.md) (and `.cursor/rules/license-attribution.mdc`) so attribution and license terms stay intact.
 
-## Enclosure license
+### Required attribution (NOTICE)
+
+```
+FlightScnr_Pi
+Copyright (c) 2026 Yash Mulgaonkar
+
+This project is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International (CC BY-NC-SA 4.0). See LICENSE for the full terms.
+
+Required attribution when sharing or adapting this work:
+
+  FlightScnr_Pi by Yash Mulgaonkar
+  https://github.com/yashmulgaonkar/FlightScnr_Pi
+  Licensed under CC BY-NC-SA 4.0
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Indicate if changes were made. Do not imply endorsement by the licensor.
+
+Commercial use is not permitted under this license without a separate written grant.
+```
+
+### Enclosure license
 
 The 3D-printed enclosure is **not** part of this firmware repository. Its digital files and physical prints are governed by the license shown on the MakerWorld model page. There are two print profiles on the same model:
 
@@ -31,9 +62,3 @@ That content is published under a **Standard Digital File License**, which inclu
 > You shall not share, sub-license, sell, rent, host, transfer, or distribute in any way the digital or 3D printed versions of this object, nor any other derivative work of this object in its digital or physical format (including - but not limited to - remixes of this object, and hosting on other digital platforms). The objects may not be used without permission in any way whatsoever in which you charge money, or collect fees.
 
 Always read the full license on MakerWorld before downloading, printing, or sharing the enclosure design.
-
-<p align="center">
-  <a href="https://buymeacoffee.com/yashmulgaonkar" target="_blank">
-    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 35px;">
-  </a>
-</p>

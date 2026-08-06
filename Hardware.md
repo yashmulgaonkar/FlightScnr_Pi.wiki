@@ -2,7 +2,12 @@
 
 ![Hardware assembly](https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/docs/images/assembly.jpg)
 
-For physical build steps, see [[Hardware Assembly]]. For OS install, display overlay, and software setup, see [[Software Setup]].
+**Pages in this section**
+
+- **Hardware** (this page) — bill of materials and links
+- [[Hardware Assembly|Assembly]] — physical build with or without USB speaker
+
+For OS install, display overlay, and software setup, see [[Software Setup]].
 
 ## Bill of materials
 
@@ -31,9 +36,3 @@ See [[Hardware Assembly]] for two paths:
 ## Enclosure license note
 
 The 3D-printed enclosure is **not** part of the firmware repository. See [[Credits and License]] and the license on the MakerWorld model page (both print profiles) before downloading, printing, or sharing.
-
-<p align="center">
-  <a href="https://buymeacoffee.com/yashmulgaonkar" target="_blank">
-    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 35px;">
-  </a>
-</p>

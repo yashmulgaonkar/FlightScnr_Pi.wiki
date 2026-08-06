@@ -3,7 +3,7 @@
 * [[Home]]
 * [[Features]]
 * [[Hardware]]
-* [[Hardware Assembly]]
+  * [[Hardware Assembly|Assembly]]
 * [[Software Setup]]
 * [[Web Portal]]
 * [[Data Sources]]

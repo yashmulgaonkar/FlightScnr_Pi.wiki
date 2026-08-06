@@ -8,7 +8,7 @@ Synced with firmware **2026.8.5.4** on `main`.
 
 <p align="center">
   <a href="https://buymeacoffee.com/yashmulgaonkar" target="_blank">
-    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 35px;">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="35">
   </a>
 </p>
 
@@ -24,14 +24,13 @@ Synced with firmware **2026.8.5.4** on `main`.
 | Page | Contents |
 | ---- | -------- |
 | [[Features]] | Screens, gestures, safety disclaimer, radar/HUD (incl. AQI and audio controls), Track route map, marine AIS, ATC audio, wildfires, photos |
-| [[Hardware]] | Bill of materials and links |
-| [[Hardware Assembly]] | Physical build — with or without USB speaker |
+| [[Hardware]] | Bill of materials and links · [[Hardware Assembly\|Assembly]] (with / without USB speaker) |
 | [[Software Setup]] | OS, display overlay, install script, Wi‑Fi, first config |
 | [[Web Portal]] | Portal sections, favorites, ATC, Bluetooth, settings backup |
 | [[Data Sources]] | FR24, adsb.fi, dump1090, weather, AIS, OpenSky, LiveATC, and more |
 | [[Troubleshooting]] | Touch, pinch-zoom, stuck updates, and common fixes |
 | [[Updates]] | Updating from the portal |
-| [[Credits and License]] | Credits, firmware license, enclosure license |
+| [[Credits and License]] | Credits, firmware license (NOTICE), asset attributions, enclosure license |
 
 ## Community
 

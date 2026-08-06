@@ -1,6 +1,6 @@
 # Hardware Assembly
 
-Physical build for the [[Hardware|bill of materials]] enclosure. Software setup is on [[Software Setup]].
+Part of [[Hardware]]. Physical build for the bill of materials enclosure. Software setup is on [[Software Setup]].
 
 ![Assembled FlightScnr Pi](assets/images/features/IMG_3336_hero.jpg)
 
@@ -161,8 +161,3 @@ Print the **[enclosure with speaker](https://makerworld.com/en/models/3024952-fl
 - [[Web Portal]] — ATC, Bluetooth, favorites
 - [[Credits and License]] — enclosure license
 
-<p align="center">
-  <a href="https://buymeacoffee.com/yashmulgaonkar" target="_blank">
-    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 35px;">
-  </a>
-</p>
