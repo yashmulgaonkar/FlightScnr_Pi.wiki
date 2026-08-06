@@ -6,12 +6,12 @@ Physical build for the [[Hardware|bill of materials]] enclosure. Software setup 
 
 Choose a build path before you print and close the case:
 
-| Option | Best for | Audio |
-| ------ | -------- | ----- |
-| [[#Option-A-without-USB-speaker\|A — Without USB speaker]] | Compact build; quieter desk | No onboard speaker. Use [[Web Portal\|Bluetooth Speaker]] later for ATC / chime, or skip audio. |
-| [[#Option-B-with-USB-speaker\|B — With USB speaker]] | Built-in ATC and hourly chime | Plug a compact **USB audio** speaker into the Pi before closing the enclosure. |
+| Option | Best for | Audio | Print profile |
+| ------ | -------- | ----- | ------------- |
+| [[#Option-A-without-USB-speaker\|A — Without USB speaker]] | Compact build; quieter desk | No onboard speaker. Use [[Web Portal\|Bluetooth Speaker]] later for ATC / chime, or skip audio. | [MakerWorld — no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
+| [[#Option-B-with-USB-speaker\|B — With USB speaker]] | Built-in ATC and hourly chime | Plug a compact **USB audio** speaker into the Pi before closing the enclosure. | [MakerWorld — with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
 
-Both options share the same Pi + Waveshare display stack. Only the speaker and how you close the enclosure differ.
+Both options share the same Pi + Waveshare display stack. Print the matching enclosure profile before you close the case.
 
 ---
 
@@ -70,7 +70,12 @@ Do **not** power the Pi yet if you still need to install the USB speaker (Option
 
 ### 5. Print the enclosure
 
-Print the desktop enclosure from [MakerWorld](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104). Read the model page for the current file set and print settings. Enclosure files are under a separate license — see [[Credits and License]].
+Choose the MakerWorld print profile that matches your build (same model page, different profiles). Read the model page for the current file set and print settings. Enclosure files are under a separate license — see [[Credits and License]].
+
+| Build | Print profile |
+| ----- | ------------- |
+| Option A — without USB speaker | [MakerWorld — no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
+| Option B — with USB speaker | [MakerWorld — with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
 
 ---
 
@@ -78,9 +83,11 @@ Print the desktop enclosure from [MakerWorld](https://makerworld.com/en/models/3
 
 Use when you do not want a wired speaker in the case. ATC / hourly chime can still use a **Bluetooth** speaker later via the portal, or you can leave audio disabled.
 
+Print the **[enclosure without speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104)** profile.
+
 ### Extra parts
 
-None beyond the base [[Hardware|BOM]].
+None beyond the base [[Hardware|BOM]] (no-speaker enclosure).
 
 ### Assembly
 
@@ -104,14 +111,14 @@ After software install: portal → **Bluetooth Speaker** to pair a BT speaker fo
 
 Use when you want ATC and the hourly chime through a **USB** speaker that the app can detect as an ALSA playback device (preferred default for the speaker gate).
 
+Print the **[enclosure with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792)** profile (speaker bay / baffle in the print files).
+
 ### Extra parts
 
-| Qty | Item | Notes |
-| --- | ---- | ----- |
-| 1 | Compact **USB speaker** (or USB audio adapter + small speaker) | Must enumerate as a USB sound device on the Pi. Prefer a self-powered or bus-powered unit that fits your enclosure cavity / rear clearance. |
-| — | Short USB-A cable or the speaker’s captive plug | Must reach a free **USB-A** port on the Pi without stressing the DSI cable. |
-
-Check the MakerWorld model page for any **speaker-ready** shell, baffle, or cutout in the current print files. If the base enclosure has no speaker bay, mount the speaker so a USB port stays reachable, or use a short extension to the rear opening.
+| Qty | Item | Notes | Link |
+| --- | ---- | ----- | ---- |
+| 1 | Compact **USB speaker** | Must enumerate as a USB sound device on the Pi. Fits the speaker enclosure cavity. | [HONKYOB USB Mini Speaker](https://www.amazon.com/HONKYOB-Speaker-Computer-Multimedia-Notebook/dp/B075M7FHM1) |
+| — | Short USB-A cable or the speaker’s captive plug | Must reach a free **USB-A** port on the Pi without stressing the DSI cable. | |
 
 ### Assembly
 
@@ -153,3 +160,9 @@ Check the MakerWorld model page for any **speaker-ready** shell, baffle, or cuto
 - [[Software Setup]] — OS, overlay, software
 - [[Web Portal]] — ATC, Bluetooth, favorites
 - [[Credits and License]] — enclosure license
+
+<p align="center">
+  <a href="https://buymeacoffee.com/yashmulgaonkar" target="_blank">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 35px;">
+  </a>
+</p>

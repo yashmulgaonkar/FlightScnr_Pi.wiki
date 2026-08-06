@@ -4,6 +4,12 @@ FlightScnr Pi shows live aircraft around your location on a circular radar, with
 
 Settings, API keys, tracking, and updates are managed through the [[Web Portal|web portal]]. See [[Data Sources]] for the full source list.
 
+<p align="center">
+  <a href="https://buymeacoffee.com/yashmulgaonkar" target="_blank">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 35px;">
+  </a>
+</p>
+
 ## Round touch display
 
 The UI is designed for a **4″ round LCD with touch** (default layout: **720×720**).

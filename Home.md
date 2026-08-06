@@ -6,6 +6,12 @@ Synced with firmware **2026.8.5.4** on `main`.
 
 ![FlightScnr Pi on a round display](assets/images/features/IMG_3336_hero.jpg)
 
+<p align="center">
+  <a href="https://buymeacoffee.com/yashmulgaonkar" target="_blank">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 35px;">
+  </a>
+</p>
+
 ## Quick start
 
 1. [[Hardware|Gather parts]] (bill of materials)

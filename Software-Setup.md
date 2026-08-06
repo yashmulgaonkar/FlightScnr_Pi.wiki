@@ -2,6 +2,12 @@
 
 Software and firmware setup after you have the [[Hardware|parts]]. For physical build steps, see [[Hardware Assembly]].
 
+<p align="center">
+  <a href="https://buymeacoffee.com/yashmulgaonkar" target="_blank">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 35px;">
+  </a>
+</p>
+
 ## 1. Flash Raspberry Pi OS
 
 1. Download **Raspberry Pi OS (64-bit)** with desktop from [raspberrypi.com/software](https://www.raspberrypi.com/software/).
