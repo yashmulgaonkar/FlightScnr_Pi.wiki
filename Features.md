@@ -22,11 +22,32 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 | **Wi‑Fi setup** | Automatic when offline | QR code to join the FlightScnr setup hotspot, then finish on your phone |
 | **Safety disclaimer** | Every boot, before radar | Required Accept gate; optional on-device **Don't show again** enables an eight-second countdown on later boots |
 
+<table>
+<tr>
+<td align="center" width="50%">
+
 ![Radar screen](assets/images/features/IMG_3336_hero.jpg)
 
-![Flight detail](assets/images/features/IMG_3375_flightdetails.jpg) · ![Tracked flight](assets/images/features/IMG_3377_track_flight.jpg)
+</td>
+<td align="center" width="50%">
+
+![Flight detail](assets/images/features/IMG_3375_flightdetails.jpg)
+
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+
+![Tracked flight](assets/images/features/IMG_3377_track_flight.jpg)
+
+</td>
+<td align="center" width="50%">
 
 ![Clock and weather](assets/images/features/IMG_3360_weather.jpg)
+
+</td>
+</tr>
+</table>
 
 ## Gestures and controls
 
