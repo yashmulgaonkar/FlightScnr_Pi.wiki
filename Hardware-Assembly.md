@@ -8,8 +8,8 @@ Choose a build path before you print and close the case:
 
 | Option | Best for | Audio | Print profile |
 | ------ | -------- | ----- | ------------- |
-| [[A — Without USB speaker|#Option-A-without-USB-speaker]] | Compact build; quieter desk | No onboard speaker. Use [[Bluetooth Speaker|Web Portal]] later for ATC / chime, or skip audio. | [MakerWorld — no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
-| [[B — With USB speaker|#Option-B-with-USB-speaker]] | Built-in ATC and hourly chime | Plug a compact **USB audio** speaker into the Pi before closing the enclosure. | [MakerWorld — with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
+| [[A - Without USB speaker|#Option-A-without-USB-speaker]] | Compact build; quieter desk | No onboard speaker. Use [[Bluetooth Speaker|Web Portal]] later for ATC / chime, or skip audio. | [MakerWorld - no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
+| [[B - With USB speaker|#Option-B-with-USB-speaker]] | Built-in ATC and hourly chime | Plug a compact **USB audio** speaker into the Pi before closing the enclosure. | [MakerWorld - with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
 
 Both options share the same Pi + Waveshare display stack. Print the matching enclosure profile before you close the case.
 
@@ -56,30 +56,34 @@ Recommended for 24/7 Pi 4 use.
 
    ![Display pogo contacts](assets/images/assembly/pogos.jpg)
 
-### 4. LCD power pigtail
+### 4. Power the device (display USB-C)
 
-1. Fit the **90° USB-C adapter** onto the USB-C connector on the LCD backpanel.
+Power for the **entire device** (Pi + display) comes in through the USB-C port on the display backpanel PCBA - not through a cable into the Pi’s USB-A ports.
+
+1. Fit the **90° USB-C adapter** onto the **USB-C port on the display backpanel PCBA**.
 
    ![90° USB-C adapter on LCD](assets/images/assembly/IMG_2958_usbc_adapter.jpg)
 
-2. Attach a **USB A–C or C–C** cable from that adapter to a free **USB-A** port on the Pi (or to a powered hub if your layout needs it). This powers the panel from the Pi.
+2. Connect a **USB A-C or C-C** cable to that adapter. Plug the other end into your **5 V / 3 A** USB power supply (or leave it ready to plug in after the enclosure is closed).
 
-   ![USB-C cable to LCD](assets/images/assembly/IMG_2969_USBC_cable.jpg) · ![USB-A end on Pi](assets/images/assembly/IMG_3239_USBA_adapter.jpg)
+   ![USB-C cable on display adapter](assets/images/assembly/IMG_2969_USBC_cable.jpg)
 
-Do **not** power the Pi yet if you still need to install the USB speaker (Option B).
+Do **not** apply power yet if you still need to install the USB speaker (Option B).
+
+The **180° USB-A adapter** is **only** for Option B (speaker → Pi). It is not part of this power path.
 
 ### 5. Print the enclosure
 
-Choose the MakerWorld print profile that matches your build (same model page, different profiles). Read the model page for the current file set and print settings. Enclosure files are under a separate license — see [[Credits and License]].
+Choose the MakerWorld print profile that matches your build (same model page, different profiles). Read the model page for the current file set and print settings. Enclosure files are under a separate license - see [[Credits and License]].
 
 | Build | Print profile |
 | ----- | ------------- |
-| Option A — without USB speaker | [MakerWorld — no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
-| Option B — with USB speaker | [MakerWorld — with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
+| Option A - without USB speaker | [MakerWorld - no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
+| Option B - with USB speaker | [MakerWorld - with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
 
 ---
 
-## Option A — Without USB speaker
+## Option A - Without USB speaker
 
 Use when you do not want a wired speaker in the case. ATC / hourly chime can still use a **Bluetooth** speaker later via the portal, or you can leave audio disabled.
 
@@ -96,10 +100,10 @@ None beyond the base [[BOM|Hardware]] (no-speaker enclosure).
 
    ![Seat stack / screw shell](assets/images/assembly/IMG_2970_screwshell.jpg)
 
-3. Route the **Pi USB-C power** cable (and Ethernet if used) out the rear opening. Leave USB ports free if you might add a speaker or dongle later.
+3. Route the **device power cable** from the display USB-C pigtail (and Ethernet if used) out the rear opening. Leave USB-A ports free if you might add a speaker or dongle later.
 4. Fasten the display / front to the enclosure with the **4× M4×8mm** button-head screws.
 5. Close any rear / bottom cover the print provides. Do not pinch the DSI ribbon or fan wires.
-6. Power the Pi with a **5 V / 3 A** USB-C supply and continue with [[Software Setup]] (panel overlay, `install-pi.sh`, Wi‑Fi, API keys).
+6. Power the device with a **5 V / 3 A** supply into the display USB-C cable and continue with [[Software Setup]] (panel overlay, `install-pi.sh`, Wi‑Fi, API keys).
 
 ### Audio later (optional)
 
@@ -107,7 +111,7 @@ After software install: portal → **Bluetooth Speaker** to pair a BT speaker fo
 
 ---
 
-## Option B — With USB speaker
+## Option B - With USB speaker
 
 Use when you want ATC and the hourly chime through a **USB** speaker that the app can detect as an ALSA playback device (preferred default for the speaker gate).
 
@@ -118,12 +122,14 @@ Print the **[enclosure with speaker](https://makerworld.com/en/models/3024952-fl
 | Qty | Item | Notes | Link |
 | --- | ---- | ----- | ---- |
 | 1 | Compact **USB speaker** | Must enumerate as a USB sound device on the Pi. Fits the speaker enclosure cavity. | [HONKYOB USB Mini Speaker](https://www.amazon.com/HONKYOB-Speaker-Computer-Multimedia-Notebook/dp/B075M7FHM1) |
-| — | Short USB-A cable or the speaker’s captive plug | Must reach a free **USB-A** port on the Pi without stressing the DSI cable. | |
+| 1 | **180° USB-A adapter** | Male-to-female Type-A, 180° up-angled - plugs into a Pi **USB-A** port so the speaker can connect in the tight speaker enclosure. | [Amazon B0C2CBZ28B](https://www.amazon.com/dp/B0C2CBZ28B) |
 
 ### Assembly
 
 1. Complete [[shared steps|#Shared-prepare-the-Pi-and-display]] 1–5.
-2. **Before** closing the case, plug the USB speaker into a free **USB-A** port on the Pi (not the port used only for the LCD pigtail if that would block the speaker).
+2. **Before** closing the case, plug the **180° USB-A adapter** ([Amazon B0C2CBZ28B](https://www.amazon.com/dp/B0C2CBZ28B)) into a free **USB-A** port on the Pi, then connect the USB speaker to that adapter. This path is **speaker-only** (Option B) - separate from device power on the display USB-C.
+
+   ![USB-A adapter on Pi for speaker](assets/images/assembly/IMG_3239_USBA_adapter.jpg)
 
    ![USB speaker insert](assets/images/assembly/IMG_3228_speaker_insert.jpg)
 
@@ -135,9 +141,9 @@ Print the **[enclosure with speaker](https://makerworld.com/en/models/3024952-fl
 
    ![Speaker outside / grille](assets/images/assembly/IMG_3241_speaker_outside.jpg) · ![Speaker installed](assets/images/assembly/IMG_3295_speaker_outside.jpg)
 
-5. Route **Pi USB-C power** (and Ethernet if used) out the rear. Keep the speaker cable from being crushed by the cover.
+5. Route the **device power cable** from the display USB-C pigtail (and Ethernet if used) out the rear. Keep the speaker cable from being crushed by the cover.
 6. Fasten with the **4× M4×8mm** button-head screws and close the cover.
-7. Power with a **5 V / 3 A** USB-C supply (budget headroom for panel + USB speaker).
+7. Power with a **5 V / 3 A** supply into the display USB-C cable (budget headroom for panel + USB speaker).
 8. Continue with [[Software Setup]]. After boot, confirm the speaker appears to the OS (`aplay -l` or portal audio status). Enable **ATC Audio** / chime on the [[web portal|Web Portal]].
 
 ### Notes
@@ -150,14 +156,14 @@ Print the **[enclosure with speaker](https://makerworld.com/en/models/3024952-fl
 
 ## After assembly
 
-1. Enable the Waveshare overlay and reboot — [[Software Setup#3-Enable-the-panel-in-firmware]].
+1. Enable the Waveshare overlay and reboot - [[Software Setup#3-Enable-the-panel-in-firmware]].
 2. Run `sudo bash install-pi.sh`.
 3. Open the portal, set location and API keys, and (Option B) verify ATC / chime playback.
 
 ## Related
 
-- [[Hardware]] — full BOM and links
-- [[Software Setup]] — OS, overlay, software
-- [[Web Portal]] — ATC, Bluetooth, favorites
-- [[Credits and License]] — enclosure license
+- [[Hardware]] - full BOM and links
+- [[Software Setup]] - OS, overlay, software
+- [[Web Portal]] - ATC, Bluetooth, favorites
+- [[Credits and License]] - enclosure license
 

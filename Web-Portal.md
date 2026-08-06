@@ -16,7 +16,7 @@ Portal preferences are stored on the Pi in `/var/lib/flightscnr/` and apply with
 | **Alerts** | Military, emergency squawk, flight-number / registration / aircraft-type watch lists, hide non-alerted aircraft |
 | **Tracking** | Follow one flight number or registration worldwide; **route search** (origin + destination) for live flights |
 | **Display & screens** | Brightness, rotation, flight-detail and clock timeouts, auto-return to clock, 12-hour clock, **radar clock HUD** (on/off, position, opacity, **dark mode**), **hourly chime**, tracked enter-range and military sounds with enable, volume, and preview controls |
-| **Off-Hours** | Night schedule — **dim** (slider) or **turn off** display; optional **Show clock during off-hours** (can combine with dim/off) |
+| **Off-Hours** | Night schedule - **dim** (slider) or **turn off** display; optional **Show clock during off-hours** (can combine with dim/off) |
 | **Weather** | °C / °F; manual current-weather fetch that bypasses the local cache while retaining the last good reading if the provider rate-limits |
 | **ATC Audio** | Enable LiveATC, airport/channel, volume, quiet hours |
 | **Bluetooth Speaker** | Scan, pair, select, and **Forget** a speaker for ATC and chime; switch USB vs Bluetooth output |
@@ -36,7 +36,7 @@ Portal preferences are stored on the Pi in `/var/lib/flightscnr/` and apply with
 
 ## Settings backup
 
-**System → Download settings** exports portal preferences (radar, display, alerts, weather, off-hours, favourites, location, ATC, and API keys) as a `.config` file. The file includes secrets — keep it private. It does **not** include map caches, photos, or `/etc/flightscnr.env`.
+**System → Download settings** exports portal preferences (radar, display, alerts, weather, off-hours, favourites, location, ATC, and API keys) as a `.config` file. The file includes secrets - keep it private. It does **not** include map caches, photos, or `/etc/flightscnr.env`.
 
 **Upload & apply** restores a previous export and relaunches the app. Remembered safety-disclaimer acceptance is intentionally not restored from backups.
 

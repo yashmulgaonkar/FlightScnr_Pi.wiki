@@ -24,7 +24,7 @@
 
 AirLabs, FlightAware, and OpenSky are tried in an order you control with `ROUTE_SOURCE_ORDER` in `/etc/flightscnr.env` (see `.env.example`). Default when unset: `airlabs,flightaware,opensky`.
 
-Example — fully free/open-source route lookup (never calls AirLabs or FlightAware):
+Example - fully free/open-source route lookup (never calls AirLabs or FlightAware):
 
 ```bash
 ROUTE_SOURCE_ORDER=opensky

@@ -12,9 +12,9 @@ Synced from the [FlightScnr_Pi](https://github.com/yashmulgaonkar/FlightScnr_Pi)
 
 ### Asset attributions
 
-- **Aircraft radar icons** — a subset from [adsb-tracker](https://github.com/jiang-yi/adsb-tracker/tree/master/public/assets/icons) by jiang-yi; remaining icons created in Inkscape. See `flightscnr/assets/aircraft/ATTRIBUTION.md`.
-- **Country flag PNGs** — converted from [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags) SVG sources (public domain / CC0). Used for AIS vessel flag-of-registry. See `flightscnr/assets/flags/ATTRIBUTION.md`.
-- **Tomorrow.io weather icons** — from the [Tomorrow.io weather code library](https://github.com/Tomorrow-IO-API/tomorrow-weather-codes), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include a “Powered by Tomorrow.io” attribution when used. See `flightscnr/assets/weather/ATTRIBUTION.md`.
+- **Aircraft radar icons** - a subset from [adsb-tracker](https://github.com/jiang-yi/adsb-tracker/tree/master/public/assets/icons) by jiang-yi; remaining icons created in Inkscape. See `flightscnr/assets/aircraft/ATTRIBUTION.md`.
+- **Country flag PNGs** - converted from [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags) SVG sources (public domain / CC0). Used for AIS vessel flag-of-registry. See `flightscnr/assets/flags/ATTRIBUTION.md`.
+- **Tomorrow.io weather icons** - from the [Tomorrow.io weather code library](https://github.com/Tomorrow-IO-API/tomorrow-weather-codes), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include a “Powered by Tomorrow.io” attribution when used. See `flightscnr/assets/weather/ATTRIBUTION.md`.
 
 ## License
 

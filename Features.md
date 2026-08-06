@@ -46,9 +46,9 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 
 After a long-press map pan (or **Settings → Display → Click to Set Radar Center**, which pans with **tap-center to save / tap-rim to cancel**), a **Center saved** dialog lets you:
 
-- **Update &lt;favorite&gt;** — overwrite the active favorite location
-- **Save as Home** — make it the home center
-- **Tap the rim** — keep it as a one-off custom center
+- **Update &lt;favorite&gt;** - overwrite the active favorite location
+- **Save as Home** - make it the home center
+- **Tap the rim** - keep it as a one-off custom center
 
 ## On-device Settings pages
 
@@ -56,7 +56,7 @@ Swipe up from Radar to **About**, then swipe left into Settings. Settings is a p
 
 | Page | Contents |
 | ---- | -------- |
-| **Main** | Status hub — IP address, portal URL, CPU / RAM / temperature, latitude/longitude, and which API keys are present |
+| **Main** | Status hub - IP address, portal URL, CPU / RAM / temperature, latitude/longitude, and which API keys are present |
 | **ATC** | LiveATC enable, volume, airport, channel, output (USB / Bluetooth), status; Play / Stop |
 | **Quiet** | LiveATC quiet-hours window (start / end) |
 | **Display** | Facing calibrate, **Click to Set Radar Center**, compass, range rings, sweep, units, radar range, rotation, brightness |
@@ -80,10 +80,10 @@ Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] 
 - Optional **precipitation** overlay (LibreWXR, with RainViewer fallback)
 - Optional **airport centerlines** and **airport icons** (OurAirports; skipped on VFR charts)
 - Optional **ground vehicles** when ADS-B reports GRND/GVEH/SERV-type codes
-- **Aircraft-type icons** (jet, turboprop, helicopter, military, light single/twin props, etc.) with altitude/speed tags — type→icon mappings expand with firmware releases
+- **Aircraft-type icons** (jet, turboprop, helicopter, military, light single/twin props, etc.) with altitude/speed tags - type→icon mappings expand with firmware releases
 - **Minimum altitude floor** / ceiling and min-speed filters to declutter traffic
 - **Alert mode**: highlight military aircraft, emergency squawks (7700/7600/7500), or a custom watch list; optionally hide non-alerted traffic. A pulsing **alert rim flash** around the bezel signals when an alerted aircraft is in range
-- **Traffic labels**: choose which tags are drawn — aircraft, marine, both, or off (Settings → Options, or the portal)
+- **Traffic labels**: choose which tags are drawn - aircraft, marine, both, or off (Settings → Options, or the portal)
 - Distance / speed units: nm+kts, mi+mph, km+kph, and mixed options
 - **Favorite locations** - save up to 10 radar centers; cycle on-device under Settings → Options → Favorite Locations
 
@@ -93,7 +93,7 @@ Optional frosted **clock HUD** on the radar (portal → Display & screens, or on
 
 - Time, weather, wind, and color-coded **US AQI** at a glance. AQI comes from Open-Meteo, needs no API key, and is cached for about 30 minutes
 - Position top or bottom; adjustable opacity
-- Optional **HUD dark mode** — dark pill with light glyphs (default is light frosted glass)
+- Optional **HUD dark mode** - dark pill with light glyphs (default is light frosted glass)
 - Optional **hourly chime**, **tracked-flight enter-range sound**, and **military-aircraft sound**, each with its own enable switch and volume
 - Tap a HUD audio icon (master, chime, alert, or ATC) to open its volume popover; drag the slider to set level. Master volume scales all HUD audio paths
 - **Long-press** a HUD audio icon to mute or unmute that channel without changing its saved volume
@@ -128,7 +128,7 @@ Pick any callsign in the web portal (or swipe right on radar when a track is act
 - Origin → destination, airline / flight id, and aircraft type
 - An **aircraft photo** (or airline wordmark) beside the header when one is available
 - A **progress bar** with a moving plane icon and live stats (time remaining, distance, vertical speed)
-- A compact **great-circle route map** under the stats — flown vs remaining path over the same basemap style as the radar (dark / light / Voyager / VFR). Changing radar map style refreshes the Track map too
+- A compact **great-circle route map** under the stats - flown vs remaining path over the same basemap style as the radar (dark / light / Voyager / VFR). Changing radar map style refreshes the Track map too
 - **PIN** to keep the screen open while you leave the portal
 
 Flights not yet airborne can use **AirLabs** schedule data when configured. Route enrichment can also fall back to FlightAware and OpenSky (order configurable via `ROUTE_SOURCE_ORDER`).
