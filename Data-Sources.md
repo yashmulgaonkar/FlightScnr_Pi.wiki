@@ -42,4 +42,4 @@ Offline databases (`airports.json`, `airlines.json`, `icao_types.json`) download
 - **adsb.fi only:** without FR24 you still get radar positions and basic tags - no routes or rich detail screens. Set `ADSB_ENABLED=True` and your home location.
 - **ATC audio:** install `mpv` (and Bluetooth packages if needed); no LiveATC API key required.
 
-Keys are entered in the [[Web Portal|web portal]] → **API Keys**, or via `config.h` / `/etc/flightscnr.env`. See `config.h.example` and `.env.example` in the repo.
+Keys are entered in the [[web portal|Web Portal]] → **API Keys**, or via `config.h` / `/etc/flightscnr.env`. See `config.h.example` and `.env.example` in the repo.

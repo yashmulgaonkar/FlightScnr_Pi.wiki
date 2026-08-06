@@ -1,6 +1,6 @@
 # Software Setup
 
-Software and firmware setup after you have the [[Hardware|parts]]. For physical build steps, see [[Hardware Assembly]].
+Software and firmware setup after you have the [[parts|Hardware]]. For physical build steps, see [[Hardware Assembly]].
 
 ## 1. Flash Raspberry Pi OS
 
@@ -120,7 +120,7 @@ If touch or pinch-zoom misbehaves, see [[Troubleshooting]].
 
 ## 7. Configure
 
-**Easiest:** open the [[Web Portal|web portal]] → **API Keys** → enter `FR24_API_KEY` and `TOMORROW_API_KEY` → **Save & restart**.
+**Easiest:** open the [[web portal|Web Portal]] → **API Keys** → enter `FR24_API_KEY` and `TOMORROW_API_KEY` → **Save & restart**.
 
 **Or edit** `config.h` in the project folder:
 
@@ -131,7 +131,7 @@ sudo systemctl restart flightscnr
 
 Without `FR24_API_KEY`, the app still runs using **adsb.fi only** (radar positions and basic tags - no routes or rich detail screens). Set `ADSB_ENABLED=True` and your home location. See `config.h.example` and `.env.example` for all options.
 
-Optional next steps in the [[Web Portal|web portal]]:
+Optional next steps in the [[web portal|Web Portal]]:
 
 - **Favorite Locations** - save common radar centers
 - **ATC Audio** / **Bluetooth Speaker** - LiveATC to USB or BT

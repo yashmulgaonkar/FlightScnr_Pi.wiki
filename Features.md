@@ -2,7 +2,7 @@
 
 FlightScnr Pi shows live aircraft around your location on a circular radar, with rich flight details when you tap a plane. It combines **FlightRadar24 (FR24)**, live positions from **[adsb.fi](https://adsb.fi)** (free cloud feed - no local ADS-B dongle), optional **local dump1090/readsb**, **Tomorrow.io weather**, and optional **AirLabs** / **FlightAware AeroAPI** / **OpenSky Network** route enrichment. Optional **LiveATC** audio plays to a USB or Bluetooth speaker.
 
-Settings, API keys, tracking, and updates are managed through the [[Web Portal|web portal]]. See [[Data Sources]] for the full source list.
+Settings, API keys, tracking, and updates are managed through the [[web portal|Web Portal]]. See [[Data Sources]] for the full source list.
 
 ## Round touch display
 
@@ -66,7 +66,7 @@ Swipe up from Radar to **About**, then swipe left into Settings. Settings is a p
 | **Theme** | Accent color (RGB) and runway centerline color (RGB) |
 | **System** | Relaunch app, Reboot, Shutdown (with confirm) |
 
-Flight-detail and clock **timeouts** are set from the [[Web Portal|web portal]] (**Display & screens**), not on-device.
+Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] (**Display & screens**), not on-device.
 
 ## Radar features
 
@@ -177,7 +177,7 @@ The safety disclaimer is shown before any operational feature at every boot:
 - Later boots show **Continuing in 8…1** with no Accept button and unlock automatically when the countdown ends.
 - Unchecking the box during that countdown clears the remembered choice for the next boot.
 - A disclaimer text/version change invalidates the saved choice.
-- The [[Web Portal|web portal]] System card can clear saved acceptance, but cannot enable or restore it.
+- The [[web portal|Web Portal]] System card can clear saved acceptance, but cannot enable or restore it.
 
 ## Update-available notices
 

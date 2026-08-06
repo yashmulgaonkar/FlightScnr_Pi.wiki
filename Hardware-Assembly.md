@@ -8,8 +8,8 @@ Choose a build path before you print and close the case:
 
 | Option | Best for | Audio | Print profile |
 | ------ | -------- | ----- | ------------- |
-| [[#Option-A-without-USB-speaker\|A — Without USB speaker]] | Compact build; quieter desk | No onboard speaker. Use [[Web Portal\|Bluetooth Speaker]] later for ATC / chime, or skip audio. | [MakerWorld — no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
-| [[#Option-B-with-USB-speaker\|B — With USB speaker]] | Built-in ATC and hourly chime | Plug a compact **USB audio** speaker into the Pi before closing the enclosure. | [MakerWorld — with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
+| [[A — Without USB speaker|#Option-A-without-USB-speaker]] | Compact build; quieter desk | No onboard speaker. Use [[Bluetooth Speaker|Web Portal]] later for ATC / chime, or skip audio. | [MakerWorld — no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
+| [[B — With USB speaker|#Option-B-with-USB-speaker]] | Built-in ATC and hourly chime | Plug a compact **USB audio** speaker into the Pi before closing the enclosure. | [MakerWorld — with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
 
 Both options share the same Pi + Waveshare display stack. Print the matching enclosure profile before you close the case.
 
@@ -87,11 +87,11 @@ Print the **[enclosure without speaker](https://makerworld.com/en/models/3024952
 
 ### Extra parts
 
-None beyond the base [[Hardware|BOM]] (no-speaker enclosure).
+None beyond the base [[BOM|Hardware]] (no-speaker enclosure).
 
 ### Assembly
 
-1. Complete [[#Shared-prepare-the-Pi-and-display|shared steps]] 1–5.
+1. Complete [[shared steps|#Shared-prepare-the-Pi-and-display]] 1–5.
 2. Seat the Pi + display stack into the printed enclosure so the round panel sits flush in the bezel.
 
    ![Seat stack / screw shell](assets/images/assembly/IMG_2970_screwshell.jpg)
@@ -103,7 +103,7 @@ None beyond the base [[Hardware|BOM]] (no-speaker enclosure).
 
 ### Audio later (optional)
 
-After software install: portal → **Bluetooth Speaker** to pair a BT speaker for LiveATC and the hourly chime. See [[Features#ATC-audio|ATC audio]] and [[Troubleshooting#ATC--chime-has-no-sound|Troubleshooting]].
+After software install: portal → **Bluetooth Speaker** to pair a BT speaker for LiveATC and the hourly chime. See [[ATC audio|Features#ATC-audio]] and [[Troubleshooting|Troubleshooting#ATC--chime-has-no-sound]].
 
 ---
 
@@ -122,7 +122,7 @@ Print the **[enclosure with speaker](https://makerworld.com/en/models/3024952-fl
 
 ### Assembly
 
-1. Complete [[#Shared-prepare-the-Pi-and-display|shared steps]] 1–5.
+1. Complete [[shared steps|#Shared-prepare-the-Pi-and-display]] 1–5.
 2. **Before** closing the case, plug the USB speaker into a free **USB-A** port on the Pi (not the port used only for the LCD pigtail if that would block the speaker).
 
    ![USB speaker insert](assets/images/assembly/IMG_3228_speaker_insert.jpg)
@@ -138,13 +138,13 @@ Print the **[enclosure with speaker](https://makerworld.com/en/models/3024952-fl
 5. Route **Pi USB-C power** (and Ethernet if used) out the rear. Keep the speaker cable from being crushed by the cover.
 6. Fasten with the **4× M4×8mm** button-head screws and close the cover.
 7. Power with a **5 V / 3 A** USB-C supply (budget headroom for panel + USB speaker).
-8. Continue with [[Software Setup]]. After boot, confirm the speaker appears to the OS (`aplay -l` or portal audio status). Enable **ATC Audio** / chime on the [[Web Portal|web portal]].
+8. Continue with [[Software Setup]]. After boot, confirm the speaker appears to the OS (`aplay -l` or portal audio status). Enable **ATC Audio** / chime on the [[web portal|Web Portal]].
 
 ### Notes
 
 - Firmware prefers a USB (or selected Bluetooth) sink for ATC / chime. See `.env.example` (`FLIGHTSCNR_REQUIRE_SPEAKER`, `FLIGHTSCNR_AUDIO_ALLOW_BUILTIN`).
 - You can still switch to Bluetooth later from the portal; use **Use USB** to return to the wired speaker.
-- If sound is missing after reconnect, see [[Troubleshooting#ATC--chime-has-no-sound|Troubleshooting]].
+- If sound is missing after reconnect, see [[Troubleshooting|Troubleshooting#ATC--chime-has-no-sound]].
 
 ---
 
