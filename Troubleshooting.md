@@ -1,6 +1,9 @@
 # Troubleshooting
 
-## Touch works in `evtest` / `i2cdetect` but taps do nothing in the app
+Expand a topic below that matches what you are seeing.
+
+<details>
+<summary><strong>1. Touch works in <code>evtest</code> / <code>i2cdetect</code> but taps do nothing in the app</strong></summary>
 
 On Raspberry Pi OS Bookworm with labwc/Wayland, Xwayland usually delivers **mouse** events for the panel, not SDL `FINGER*` events. If `/etc/flightscnr.env` has `TOUCH_USE_FINGER_EVENTS=True`, taps can be dropped on older builds:
 
@@ -11,7 +14,10 @@ sudo systemctl restart flightscnr
 
 Current builds also fall back to the mouse path automatically when no `FINGER*` events arrive (see [issue #14](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/14)).
 
-## Pinch-to-zoom does nothing
+</details>
+
+<details>
+<summary><strong>2. Pinch-to-zoom does nothing</strong></summary>
 
 Tracked in [issue #21](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/21).
 
@@ -27,7 +33,10 @@ sudo journalctl -u flightscnr -b | grep -E 'Touch:|pinch:|FINGER'
 - To pan/recenter the map without multi-touch: **long-press then drag** on the radar (~0.5 s still hold, then move; release after moving to save), or use **Settings → Display → Click to Set Radar Center** (pan, then tap center to save / tap rim to cancel).
 - Optional debug: set `TOUCH_DEBUG=1` in `/etc/flightscnr.env`, restart, pinch on radar, and inspect `journalctl -u flightscnr -f | grep touch`.
 
-## Web portal stuck on “Update in progress…”
+</details>
+
+<details>
+<summary><strong>3. Web portal stuck on “Update in progress…”</strong></summary>
 
 Tracked in [issue #25](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/25).
 
@@ -42,19 +51,28 @@ cd ~/FlightScnr_Pi && bash install-pi.sh update
 
 Adjust the path if your clone is not `~/FlightScnr_Pi`. Refresh the portal Updates section afterward.
 
-## Blank Waveshare panel after boot
+</details>
+
+<details>
+<summary><strong>4. Blank Waveshare panel after boot</strong></summary>
 
 - Confirm the correct overlay in `config.txt` / `/boot/firmware/config.txt` (see [[Software Setup]]).
 - On **Pi 5 / Compute Module**, try the **DSI0** overlay line instead of DSI1.
 - Power off fully before reseating the DSI ribbon.
 
-## Web portal not reachable
+</details>
 
-- Confirm the Pi is on the same LAN and try `http://<hostname>.local` (default hostname from Imager).
+<details>
+<summary><strong>5. Web portal not reachable</strong></summary>
+
+- Confirm the Pi is on the same LAN and try `http://&lt;hostname&gt;.local` (default hostname from Imager).
 - Check the service: `sudo systemctl status flightscnr` and `sudo journalctl -u flightscnr -f`.
 - Port defaults to **80**; override with `WEB_PORT` in `/etc/flightscnr.env`.
 
-## ATC / chime has no sound
+</details>
+
+<details>
+<summary><strong>6. ATC / chime has no sound</strong></summary>
 
 - Confirm `mpv` is installed: `sudo apt install mpv`.
 - Prefer a **USB** speaker, or pair a **Bluetooth** speaker in the portal → **Bluetooth Speaker**, then **Use Bluetooth**.
@@ -63,19 +81,31 @@ Adjust the path if your clone is not `~/FlightScnr_Pi`. Refresh the portal Updat
 - Quiet hours (ATC) and off-hours schedule can block auto-start / chime; use Play / Preview to test.
 - Firmware **2026.8.5.2** routes the root-run service through the desktop user’s `pipewire-pulse` session. Update and rerun `sudo bash install-pi.sh` if audio works on the desktop but not in FlightScnr.
 
-## ATC keeps playing after disable or airport change
+</details>
+
+<details>
+<summary><strong>7. ATC keeps playing after disable or airport change</strong></summary>
 
 Fixed in firmware **2026.8.3.4**. Update from the portal (or `git pull` + restart). On older builds, toggle Play/Stop on the ATC page or relaunch the app from **System**.
 
-## Radar aircraft positions freeze / hang
+</details>
+
+<details>
+<summary><strong>8. Radar aircraft positions freeze / hang</strong></summary>
 
 Fixed in firmware **2026.8.3.3** (AIS / overhead refresh could stall the radar redraw). Update to **2026.8.3.3** or newer. If you still see freezes on a current build, capture `sudo journalctl -u flightscnr -f` around the hang.
 
-## Bluetooth “Connection successful” steals the fullscreen UI
+</details>
+
+<details>
+<summary><strong>9. Bluetooth “Connection successful” steals the fullscreen UI</strong></summary>
 
 Firmware **2026.8.5.4** hardens popup suppression for Wayland `wf-panel-pi`: it writes an explicit Bluetooth-free `widgets_right` list and sets `notify_enable=false`. Re-run install/update and reboot or log in again. Older lxpanel desktops have their Bluetooth plugin removed. If a legacy panel config is unwritable, installation continues with a warning.
 
-## Safety disclaimer does not auto-continue
+</details>
+
+<details>
+<summary><strong>10. Safety disclaimer does not auto-continue</strong></summary>
 
 - **Don't show again** must be checked on the physical display before tapping Accept.
 - A remembered boot shows **Continuing in 8…1** and no Accept button.
@@ -83,9 +113,14 @@ Firmware **2026.8.5.4** hardens popup suppression for Wayland `wf-panel-pi`: it 
 - Changing the disclaimer version invalidates old acceptance.
 - The portal can only clear acceptance. Uploading a settings backup also clears it and cannot restore consent.
 
-## Useful log commands
+</details>
+
+<details>
+<summary><strong>11. Useful log commands</strong></summary>
 
 ```bash
 sudo journalctl -u flightscnr -f
 sudo journalctl -u flightscnr -b | grep -E 'Touch:|pinch:|FINGER'
 ```
+
+</details>
