@@ -24,7 +24,7 @@ Synced with firmware **2026.8.5.4** on `main`.
 | Page | Contents |
 | ---- | -------- |
 | [[Features]] | Screens, gestures, safety disclaimer, radar/HUD (incl. AQI and audio controls), Track route map, marine AIS, ATC audio, wildfires, photos |
-| [[Hardware]] | Bill of materials and links · [[Assembly|Hardware Assembly]] (with / without USB speaker) |
+| [[Hardware]] | Bill of materials and links · [[Hardware Assembly]] (with / without USB speaker) |
 | [[Software Setup]] | OS, display overlay, install script, Wi‑Fi, first config |
 | [[Web Portal]] | Portal sections, favorites, ATC, Bluetooth, settings backup |
 | [[Data Sources]] | FR24, adsb.fi, dump1090, weather, AIS, OpenSky, LiveATC, and more |

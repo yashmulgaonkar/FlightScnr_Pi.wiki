@@ -8,8 +8,8 @@ Choose a build path before you print and close the case:
 
 | Option | Best for | Audio | Print profile |
 | ------ | -------- | ----- | ------------- |
-| [[A - Without USB speaker|#Option-A-without-USB-speaker]] | Compact build; quieter desk | No onboard speaker. Use [[Bluetooth Speaker|Web Portal]] later for ATC / chime, or skip audio. | [MakerWorld - no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
-| [[B - With USB speaker|#Option-B-with-USB-speaker]] | Built-in ATC and hourly chime | Plug a compact **USB audio** speaker into the Pi before closing the enclosure. | [MakerWorld - with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
+| [A - Without USB speaker](#Option-A---Without-USB-speaker) | Compact build; quieter desk | No onboard speaker. Use the [[Web Portal]] Bluetooth Speaker card later for ATC / chime, or skip audio. | [MakerWorld - no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
+| [B - With USB speaker](#Option-B---With-USB-speaker) | Built-in ATC and hourly chime | Plug a compact **USB audio** speaker into the Pi before closing the enclosure. | [MakerWorld - with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
 
 Both options share the same Pi + Waveshare display stack. Print the matching enclosure profile before you close the case.
 
@@ -95,7 +95,7 @@ None beyond the base [[BOM|Hardware]] (no-speaker enclosure).
 
 ### Assembly
 
-1. Complete [[shared steps|#Shared-prepare-the-Pi-and-display]] 1–5.
+1. Complete [shared steps](#Shared-prepare-the-Pi-and-display) 1–5.
 2. Seat the Pi + display stack into the printed enclosure so the round panel sits flush in the bezel.
 
    ![Seat stack / screw shell](assets/images/assembly/IMG_2970_screwshell.jpg)
@@ -126,7 +126,7 @@ Print the **[enclosure with speaker](https://makerworld.com/en/models/3024952-fl
 
 ### Assembly
 
-1. Complete [[shared steps|#Shared-prepare-the-Pi-and-display]] 1–5.
+1. Complete [shared steps](#Shared-prepare-the-Pi-and-display) 1–5.
 2. **Before** closing the case, plug the **180° USB-A adapter** ([Amazon B0C2CBZ28B](https://www.amazon.com/dp/B0C2CBZ28B)) into a free **USB-A** port on the Pi, then connect the USB speaker to that adapter. This path is **speaker-only** (Option B) - separate from device power on the display USB-C.
 
    ![USB-A adapter on Pi for speaker](assets/images/assembly/IMG_3239_USBA_adapter.jpg)

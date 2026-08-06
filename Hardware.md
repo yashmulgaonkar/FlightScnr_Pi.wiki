@@ -24,7 +24,7 @@ For OS install, display overlay, and software setup, see [[Software Setup]].
 | 0–1 | **Heatsink + fan** (optional) | Recommended for 24/7 operation on Pi 4. Bore out the screw holes on the heat sink with a 3 mm drill bit to convert them into clearance holes for the M2.5 screws. | [Waveshare](https://www.waveshare.com/pi4-fan-pwm.htm?&aff_id=108718) |
 | 1 | 90° USB-C connector | Onto the **USB-C port on the display backpanel PCBA** - device power input. | [Amazon](https://www.amazon.com/dp/B07JK2PM7B) |
 | 1 | USB A-C or USB C-C cable | From the 90° USB-C adapter to the **5 V / 3 A** power supply (powers the entire device). | |
-| 0–1 | **USB speaker** (optional) | For built-in ATC / hourly chime with the speaker enclosure. Tested: [HONKYOB USB Mini Speaker](https://www.amazon.com/HONKYOB-Speaker-Computer-Multimedia-Notebook/dp/B075M7FHM1). See [[Hardware Assembly - Option B|Hardware Assembly#Option-B-with-USB-speaker]]. Bluetooth is an alternative without a wired speaker. | [Amazon](https://www.amazon.com/HONKYOB-Speaker-Computer-Multimedia-Notebook/dp/B075M7FHM1) |
+| 0–1 | **USB speaker** (optional) | For built-in ATC / hourly chime with the speaker enclosure. Tested: [HONKYOB USB Mini Speaker](https://www.amazon.com/HONKYOB-Speaker-Computer-Multimedia-Notebook/dp/B075M7FHM1). See [Hardware Assembly - Option B](Hardware-Assembly#Option-B---With-USB-speaker). Bluetooth is an alternative without a wired speaker. | [Amazon](https://www.amazon.com/HONKYOB-Speaker-Computer-Multimedia-Notebook/dp/B075M7FHM1) |
 | 0–1 | **180° USB-A adapter** (Option B only) | Male-to-female Type-A, 180° up-angled - connects the **USB speaker** to a Pi USB-A port. Not used for device power. | [Amazon B0C2CBZ28B](https://www.amazon.com/dp/B0C2CBZ28B) |
 
 ## Build options
