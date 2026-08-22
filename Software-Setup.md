@@ -82,6 +82,17 @@ sudo bash install-pi.sh
 
 This installs system packages, creates `flightscnr-venv/`, downloads UI assets (fonts, weather icons, aircraft icons), extracts airline logos from `logo.zip`, creates `config.h` from `config.h.example`, creates `/var/lib/flightscnr/`, writes `/etc/flightscnr.env`, and registers the `flightscnr` systemd service.
 
+**What the installer also does (current builds):**
+
+- Forces the desktop to **X11** (LightDM Pi X11 session) so pinch-to-zoom can receive multi-touch; **reboots automatically** when that switch is pending
+- Hides Openbox title / menu chrome for an edge-to-edge round kiosk UI
+- Forces the Waveshare panel to **720×720**
+- Enables the enclosure cooling fan via the kernel `gpio-fan` overlay (**GPIO 14**, on at **60°C**)
+- Disables Wi‑Fi IEEE 802.11 **power save** on NetworkManager profiles (wall-powered kiosk / hotspot reliability)
+- Enables **Bluetooth** (`rfkill` unblock + `bluetooth.service`) for speaker pairing
+- Leaves **local dump1090** disabled by default (`DUMP1090_ENABLED=False`) until you turn it on in the portal
+- Works for non-`pi` usernames on install / OTA
+
 For optional **ATC audio** / Bluetooth speakers it also pulls in packages such as `mpv`, `bluez`, `libspa-0.2-bluetooth`, and `pulseaudio-utils` when available. The service is configured to use the desktop user’s `pipewire-pulse` session even though FlightScnr runs as root.
 
 The installer also suppresses Raspberry Pi OS Bluetooth popups that can steal fullscreen focus. On Wayland it explicitly removes the `wf-panel-pi` Bluetooth widget and disables panel notifications; on older desktops it removes the lxpanel Bluetooth plugin. An unwritable legacy panel config now produces a warning instead of aborting installation. You can install the audio packages manually with:
@@ -89,6 +100,8 @@ The installer also suppresses Raspberry Pi OS Bluetooth popups that can steal fu
 ```bash
 sudo apt install mpv bluez libspa-0.2-bluetooth pulseaudio-utils
 ```
+
+**Upgrading from older builds:** one portal **Update Now** is usually enough. If an OTA pulled a newer installer but did not finish, use **Finish install** (or let auto-resync run after reboot). If stuck on `2026.8.5.x`, see [[Updates]] and [[Troubleshooting]].
 
 ## 5. First-time Wi‑Fi setup (QR + captive portal)
 
@@ -133,9 +146,11 @@ Without `FR24_API_KEY`, the app still runs using **adsb.fi only** (radar positio
 
 Optional next steps in the [[web portal|Web Portal]]:
 
-- **Favorite Locations** - save common radar centers
+- **Favorite Locations** - save common radar centers (swipe left on radar to cycle)
 - **ATC Audio** / **Bluetooth Speaker** - LiveATC to USB or BT
-- **Display & screens** - radar clock HUD and hourly chime
+- **Display & screens** - radar clock HUD, chime, and optional earthquake voice
+- **Radar** - map style (incl. Dark Flat), wildfires, earthquakes, tag leaders
+- **Route Sources** / **Position Sources** - enrichment and Follow / Live fallbacks
 - **System → Download settings** - backup preferences (includes API keys)
 
 API and feed details: [[Data Sources]].

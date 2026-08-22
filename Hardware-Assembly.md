@@ -35,7 +35,7 @@ Recommended for 24/7 Pi 4 use.
 
    ![Heatsink screw mount](assets/images/assembly/IMG_3236_heatsink_screw.jpg)
 
-3. Connect the fan power lead per the heatsink instructions (GPIO / fan header as supplied).
+3. Connect the fan power lead per the heatsink instructions (GPIO / fan header as supplied). After software install, `install-pi.sh` enables the kernel `gpio-fan` overlay (**GPIO 14**, fan on at **60°C**) for the enclosure cooling fan.
 
    ![Fan connections](assets/images/assembly/IMG_3230_fan_connections.jpg)
 

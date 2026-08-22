@@ -2,7 +2,7 @@
 
 A [round **4″ touch display**](https://www.waveshare.com/4inch-dsi-lcd-c.htm?&aff_id=108718) flight (and marine) tracker for Raspberry Pi. Dark radar UI, animated sweep, map tiles, gesture navigation, LiveATC audio, and a local **web portal** for setup - no SSH required for day-to-day use.
 
-Synced with firmware **2026.8.5.4** on `main`.
+Synced with firmware **2026.8.21.2** on `main`.
 
 ![FlightScnr Pi on a round display](assets/images/features/IMG_3336_hero.jpg)
 
@@ -23,13 +23,13 @@ Synced with firmware **2026.8.5.4** on `main`.
 
 | Page | Contents |
 | ---- | -------- |
-| [[Features]] | Screens, gestures, safety disclaimer, radar/HUD (incl. AQI and audio controls), Track route map, marine AIS, ATC audio, wildfires, photos |
+| [[Features]] | Screens, gestures, safety disclaimer, radar/HUD (incl. AQI and audio), Track / Follow, marine AIS, ATC, wildfires, earthquakes, photos |
 | [[Hardware]] | Bill of materials and links · [[Hardware Assembly]] (with / without USB speaker) |
-| [[Software Setup]] | OS, display overlay, install script, Wi‑Fi, first config |
-| [[Web Portal]] | Portal sections, favorites, ATC, Bluetooth, settings backup |
-| [[Data Sources]] | FR24, adsb.fi, dump1090, weather, AIS, OpenSky, LiveATC, and more |
-| [[Troubleshooting]] | Touch, pinch-zoom, stuck updates, and common fixes |
-| [[Updates]] | Updating from the portal |
+| [[Software Setup]] | OS, display overlay, install script, X11 / fan, Wi‑Fi, first config |
+| [[Web Portal]] | Portal sections, favorites, ATC, Bluetooth, route/position sources, OTA, settings backup |
+| [[Data Sources]] | FR24, adsb.fi, dump1090, weather, AIS, USGS, OpenSky, LiveATC, map tiles, and more |
+| [[Troubleshooting]] | Touch, pinch-zoom (X11), stuck updates / repair-ota, and common fixes |
+| [[Updates]] | Update Now, Later tonight, off-hours auto-install, Finish install, repair |
 | [[Credits and License]] | Credits, firmware license (NOTICE), asset attributions, enclosure license |
 
 ## Community

@@ -14,6 +14,8 @@ sudo systemctl restart flightscnr
 
 Current builds also fall back to the mouse path automatically when no `FINGER*` events arrive (see [issue #14](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/14)).
 
+Current `install-pi.sh` switches LightDM to the **Pi X11** session (needed for pinch-zoom) and may reboot. After that switch, taps use SDL mouse emulation; Motif/cursor retries run on the SDL thread so touch-as-mouse is not wedged after restart.
+
 </details>
 
 <details>
@@ -21,17 +23,21 @@ Current builds also fall back to the mouse path automatically when no `FINGER*` 
 
 Tracked in [issue #21](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/21).
 
-Pinch only works when SDL delivers multi-touch as `FINGERDOWN` / `FINGERMOTION` / `FINGERUP`. That is independent of `TOUCH_USE_FINGER_EVENTS` (which only chooses the tap/swipe path). Under Xwayland, touch is often pointer-emulated as a **single** mouse cursor - mouse events cannot represent two fingers, so pinch is impossible on that path. Check:
+Pinch only works when SDL delivers multi-touch as `FINGERDOWN` / `FINGERMOTION` / `FINGERUP`. Under **Wayland / Xwayland**, touch is often pointer-emulated as a **single** mouse cursor - mouse events cannot represent two fingers, so pinch is impossible on that path.
+
+**Current installs force X11** via `install-pi.sh` (LightDM Pi X11 session) and reboot when that switch is pending. After Update / Finish install / a fresh install, confirm you are on X11, then:
 
 ```bash
 sudo journalctl -u flightscnr -b | grep -E 'Touch:|pinch:|FINGER'
 ```
 
 - If you never see `FINGER events detected` / `pinch: session ARMED`, the display stack is not sending multi-touch to SDL.
-- Keep `TOUCH_USE_FINGER_EVENTS=False` for reliable taps under Xwayland; flipping it to `True` does **not** invent `FINGER*` events.
+- Keep `TOUCH_USE_FINGER_EVENTS=False` for reliable taps under pointer emulation; flipping it to `True` does **not** invent `FINGER*` events.
 - Change range without pinch: on-device **Settings → Display → Radar Range** (or the portal radar range control).
 - To pan/recenter the map without multi-touch: **long-press then drag** on the radar (~0.5 s still hold, then move; release after moving to save), or use **Settings → Display → Click to Set Radar Center** (pan, then tap center to save / tap rim to cancel).
 - Optional debug: set `TOUCH_DEBUG=1` in `/etc/flightscnr.env`, restart, pinch on radar, and inspect `journalctl -u flightscnr -f | grep touch`.
+
+If you are still on labwc/Wayland, run **Update Now** or `sudo bash install-pi.sh` so the installer can switch to X11 (automatic reboot).
 
 </details>
 
@@ -42,70 +48,89 @@ Tracked in [issue #25](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/25
 
 After an interrupted portal update, `/var/lib/flightscnr/update-status.json` can stay at `"state": "running"`. The Updates section then shows **Update in progress…** forever (including across reboots), and **Update Now** is blocked.
 
-Clear the stale flag, then install the latest build (which includes the deferred-restart fix so this should not recur):
+Current firmware clears stale “running” state when no update worker is alive. If you are still stuck on an older build:
 
 ```bash
 sudo rm -f /var/lib/flightscnr/update.lock /var/lib/flightscnr/update-status.json
 cd ~/FlightScnr_Pi && bash install-pi.sh update
 ```
 
-Adjust the path if your clone is not `~/FlightScnr_Pi`. Refresh the portal Updates section afterward.
+Or use the portal **Repair & Update** button when shown. Adjust the path if your clone is not `~/FlightScnr_Pi`. Refresh the portal Updates section afterward.
 
 </details>
 
 <details>
-<summary><strong>4. Blank Waveshare panel after boot</strong></summary>
+<summary><strong>4. Update fails / stuck on 2026.8.5.x / detached HEAD</strong></summary>
+
+Try **Update Now** once more from the portal. Older installs could leave `scripts/release.sh` mode-dirty, which used to block `git pull`; that file is frozen upstream so a second Update often succeeds.
+
+If the portal shows **Repair & Update**, use it. If that button is missing:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-ota.sh | bash
+```
+
+Use `| bash -s -- --hard` only if other local edits also block the pull.
+
+Detached HEAD (e.g. after checking out a release tag) is fixed by Update / Repair by fetching and checking out `main` from `origin/main`. If **Finish install** appears after an OTA, tap it (or reboot and let auto-resync finish). See [[Updates]].
+
+</details>
+
+<details>
+<summary><strong>5. Blank Waveshare panel after boot</strong></summary>
 
 - Confirm the correct overlay in `config.txt` / `/boot/firmware/config.txt` (see [[Software Setup]]).
 - On **Pi 5 / Compute Module**, try the **DSI0** overlay line instead of DSI1.
 - Power off fully before reseating the DSI ribbon.
+- Fresh installs force 720×720 panel mode via kanshi / display setup; re-run install if the desktop is letterboxed.
 
 </details>
 
 <details>
-<summary><strong>5. Web portal not reachable</strong></summary>
+<summary><strong>6. Web portal not reachable</strong></summary>
 
 - Confirm the Pi is on the same LAN and try `http://&lt;hostname&gt;.local` (default hostname from Imager).
 - Check the service: `sudo systemctl status flightscnr` and `sudo journalctl -u flightscnr -f`.
 - Port defaults to **80**; override with `WEB_PORT` in `/etc/flightscnr.env`.
+- Kiosk installs disable Wi‑Fi power save to reduce hotspot stalls and flaky links; if Wi‑Fi still drops, check `nmcli` / router, or use Ethernet for setup.
 
 </details>
 
 <details>
-<summary><strong>6. ATC / chime has no sound</strong></summary>
+<summary><strong>7. ATC / chime has no sound</strong></summary>
 
 - Confirm `mpv` is installed: `sudo apt install mpv`.
-- Prefer a **USB** speaker, or pair a **Bluetooth** speaker in the portal → **Bluetooth Speaker**, then **Use Bluetooth**.
+- Prefer a **USB** speaker, or pair a **Bluetooth** speaker in the portal → **Bluetooth Speaker**, then **Use Bluetooth**. Fresh installs enable Bluetooth (rfkill unblock + `bluetooth.service`).
 - By default the app requires a USB ALSA playback device (or the selected BT sink) so it does not open HDMI / 3.5 mm with nothing useful attached. Temporarily allow built-in sinks with `FLIGHTSCNR_AUDIO_ALLOW_BUILTIN=1`, or disable the gate with `FLIGHTSCNR_REQUIRE_SPEAKER=0`, in `/etc/flightscnr.env` (see `.env.example`).
 - If PipeWire leaves the USB gadget sink missing after reconnect, unplug/replug the speaker or relaunch the app from **System**.
-- Quiet hours (ATC) and off-hours schedule can block auto-start / chime; use Play / Preview to test.
+- Quiet hours (ATC) and off-hours schedule can block auto-start / chime / earthquake voice; use Play / Preview to test.
 - Firmware **2026.8.5.2** routes the root-run service through the desktop user’s `pipewire-pulse` session. Update and rerun `sudo bash install-pi.sh` if audio works on the desktop but not in FlightScnr.
 
 </details>
 
 <details>
-<summary><strong>7. ATC keeps playing after disable or airport change</strong></summary>
+<summary><strong>8. ATC keeps playing after disable or airport change</strong></summary>
 
 Fixed in firmware **2026.8.3.4**. Update from the portal (or `git pull` + restart). On older builds, toggle Play/Stop on the ATC page or relaunch the app from **System**.
 
 </details>
 
 <details>
-<summary><strong>8. Radar aircraft positions freeze / hang</strong></summary>
+<summary><strong>9. Radar aircraft positions freeze / hang</strong></summary>
 
 Fixed in firmware **2026.8.3.3** (AIS / overhead refresh could stall the radar redraw). Update to **2026.8.3.3** or newer. If you still see freezes on a current build, capture `sudo journalctl -u flightscnr -f` around the hang.
 
 </details>
 
 <details>
-<summary><strong>9. Bluetooth “Connection successful” steals the fullscreen UI</strong></summary>
+<summary><strong>10. Bluetooth “Connection successful” steals the fullscreen UI</strong></summary>
 
-Firmware **2026.8.5.4** hardens popup suppression for Wayland `wf-panel-pi`: it writes an explicit Bluetooth-free `widgets_right` list and sets `notify_enable=false`. Re-run install/update and reboot or log in again. Older lxpanel desktops have their Bluetooth plugin removed. If a legacy panel config is unwritable, installation continues with a warning.
+Firmware **2026.8.5.4** hardens popup suppression for Wayland `wf-panel-pi`: it writes an explicit Bluetooth-free `widgets_right` list and sets `notify_enable=false`. Re-run install/update and reboot or log in again. Older lxpanel desktops have their Bluetooth plugin removed. If a legacy panel config is unwritable, installation continues with a warning. On X11 kiosk installs, Openbox title / menu chrome is also suppressed for an edge-to-edge round UI.
 
 </details>
 
 <details>
-<summary><strong>10. Safety disclaimer does not auto-continue</strong></summary>
+<summary><strong>11. Safety disclaimer does not auto-continue</strong></summary>
 
 - **Don't show again** must be checked on the physical display before tapping Accept.
 - A remembered boot shows **Continuing in 8…1** and no Accept button.
@@ -116,7 +141,14 @@ Firmware **2026.8.5.4** hardens popup suppression for Wayland `wf-panel-pi`: it 
 </details>
 
 <details>
-<summary><strong>11. Useful log commands</strong></summary>
+<summary><strong>12. Wipe &amp; reinstall fails with sudo error</strong></summary>
+
+Portal **Master Caution → Wipe & reinstall** needs an updated sudoers entry. Tap **Update Now** or **Finish install** once, then try Wipe again. Download settings from **System** first if you want to keep prefs and API keys. Wipe does not touch Wi‑Fi or dump1090.
+
+</details>
+
+<details>
+<summary><strong>13. Useful log commands</strong></summary>
 
 ```bash
 sudo journalctl -u flightscnr -f
