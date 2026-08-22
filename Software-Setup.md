@@ -2,6 +2,12 @@
 
 Software and firmware setup after you have the [[parts|Hardware]]. For physical build steps, see [[Hardware Assembly]].
 
+## Video walkthrough
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Vo4P6Pkn6P8" title="FlightScnrPi - Flashing Raspberry Pi OS &amp; Setup Guide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+[Watch on YouTube](https://youtu.be/Vo4P6Pkn6P8)
+
 ## 1. Flash Raspberry Pi OS
 
 1. Download **Raspberry Pi OS (64-bit)** with desktop from [raspberrypi.com/software](https://www.raspberrypi.com/software/).

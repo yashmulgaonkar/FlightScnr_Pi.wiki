@@ -15,8 +15,8 @@ Synced with firmware **2026.8.21.2** on `main`.
 ## Quick start
 
 1. [[Gather parts|Hardware]] (bill of materials)
-2. [[Assemble the hardware|Hardware Assembly]]
-3. [[Install software & configure|Software Setup]]
+2. [[Assemble the hardware|Hardware Assembly]] — [assembly video](https://youtu.be/EPVG67AKtqQ)
+3. [[Install software & configure|Software Setup]] — [OS flash & setup video](https://youtu.be/Vo4P6Pkn6P8)
 4. Open the [[web portal|Web Portal]] and add API keys
 
 ## Wiki pages
