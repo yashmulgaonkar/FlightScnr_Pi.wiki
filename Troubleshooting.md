@@ -148,7 +148,32 @@ Portal **Master Caution → Wipe & reinstall** needs an updated sudoers entry. T
 </details>
 
 <details>
-<summary><strong>13. Useful log commands</strong></summary>
+<summary><strong>13. Marine (AIS) traffic not visible on radar</strong></summary>
+
+Marine positions come from [aisstream.io](https://aisstream.io/) over WebSocket. That service is **known to be unreliable** — outages, silent failures (connected but no vessel data), and auth issues are common and are not a FlightScnr Pi bug.
+
+**On the Pi first**
+
+- Portal → **Radar** → **Radar traffic** set to **Marine (AIS) only** or **Aircraft and marine**.
+- Portal → **API Keys** → valid **aisstream.io** key saved; **Use aisstream.io API key** enabled.
+- Relaunch the app from **System** after changing keys or traffic mode.
+
+**Check upstream status**
+
+- Live (unofficial) monitor: [AIS Stream Uptime](https://aisuptime.buttermilkgreen.fyi/) — checks `stream.aisstream.io` about every 30 seconds.
+- Official issue tracker: [aisstream/issues on GitHub](https://github.com/aisstream/issues/issues) — many open reports of outages and zero-data WebSocket connections.
+- If the dashboard shows **Down**, **Silent Failure**, or **Connectivity Issue** (often an expired/invalid key), wait for aisstream.io to recover or fix the key; vessel icons may stay empty until the stream sends positions again.
+
+```bash
+sudo journalctl -u flightscnr -f | grep -iE 'ais|marine|websocket'
+```
+
+Aircraft-only mode or a missing/disabled key will look like “no marine traffic” even when aisstream.io is fine.
+
+</details>
+
+<details>
+<summary><strong>14. Useful log commands</strong></summary>
 
 ```bash
 sudo journalctl -u flightscnr -f
