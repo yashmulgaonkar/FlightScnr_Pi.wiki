@@ -6,9 +6,9 @@ Part of [[Hardware]]. Physical build for the bill of materials enclosure. Softwa
 
 ## Video walkthrough
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/EPVG67AKtqQ" title="FlightScnrPi - Round Touchscreen Aircraft &amp; Marine Tracker powered by Raspberry Pi - Assembly" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+[![FlightScnrPi - Assembly](https://i.ytimg.com/vi/EPVG67AKtqQ/hqdefault.jpg)](https://youtu.be/EPVG67AKtqQ)
 
-[Watch on YouTube](https://youtu.be/EPVG67AKtqQ)
+**[Watch on YouTube — Assembly walkthrough](https://youtu.be/EPVG67AKtqQ)**
 
 Choose a build path before you print and close the case:
 

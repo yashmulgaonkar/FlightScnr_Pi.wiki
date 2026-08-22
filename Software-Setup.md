@@ -4,9 +4,9 @@ Software and firmware setup after you have the [[parts|Hardware]]. For physical 
 
 ## Video walkthrough
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/Vo4P6Pkn6P8" title="FlightScnrPi - Flashing Raspberry Pi OS &amp; Setup Guide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+[![FlightScnrPi - Flashing Raspberry Pi OS & Setup Guide](https://i.ytimg.com/vi/Vo4P6Pkn6P8/hqdefault.jpg)](https://youtu.be/Vo4P6Pkn6P8)
 
-[Watch on YouTube](https://youtu.be/Vo4P6Pkn6P8)
+**[Watch on YouTube — Flashing Raspberry Pi OS & Setup Guide](https://youtu.be/Vo4P6Pkn6P8)**
 
 ## 1. Flash Raspberry Pi OS
 
