@@ -19,9 +19,13 @@
 | **[OpenSky Network](https://opensky-network.org/)** | Optional | Further route fallback; also a position fallback for extended Follow / Live tracking |
 | **ADS-B Exchange (RapidAPI)** | Optional | Optional live-position fallback for extended tracking when configured |
 | **[LiveATC](https://www.liveatc.net/)** | Optional | Manual ATC audio to a USB or Bluetooth speaker via `mpv` (portal / Settings → ATC) |
-| **[LibreWXR](https://librewxr.net/)** / **[RainViewer](https://www.rainviewer.com/)** | Optional (automatic) | Precipitation radar overlay when enabled on the Radar card |
+| **[LibreWXR](https://librewxr.net/)** / **[RainViewer](https://www.rainviewer.com/)** | Optional (automatic) | Precipitation radar overlay when enabled on the Radar card. **LibreWXR** first ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) API data from [`api.librewxr.net`](https://api.librewxr.net/)); **RainViewer** fallback. See [Credits and License](Credits-and-License) and [`PRECIP_ATTRIBUTION.md`](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/flightscnr/display/round_touch/PRECIP_ATTRIBUTION.md). |
 | **[OurAirports](https://ourairports.com/)** | Optional (automatic) | Runway centerlines and airport icons when enabled |
 | **Map tiles** | Optional (automatic) | CARTO dark/light/Voyager, OSM dark, Esri streets/satellite, FAA VFR, Dark Flat (no tiles). **Stadia** dark + Toner need a free `STADIA_MAPS_API_KEY` |
+
+## Precipitation overlay
+
+When **Show precipitation** is enabled, FlightScnr Pi prefers **[LibreWXR](https://librewxr.net/)** (Joshua Kimsey; public API [`api.librewxr.net`](https://api.librewxr.net/)). LibreWXR API data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — credit LibreWXR. If LibreWXR is unavailable, the overlay falls back to the [RainViewer](https://www.rainviewer.com/) Weather Maps API. The map corner shows `© LibreWXR` or `© RainViewer` for the active provider. Details: [`PRECIP_ATTRIBUTION.md`](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/flightscnr/display/round_touch/PRECIP_ATTRIBUTION.md).
 
 ## Route enrichment order
 

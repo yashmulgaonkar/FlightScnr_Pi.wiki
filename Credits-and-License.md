@@ -9,12 +9,14 @@ Synced from the [FlightScnr_Pi](https://github.com/yashmulgaonkar/FlightScnr_Pi)
 - Aircraft photos courtesy of [planespotters.net](https://www.planespotters.net/) contributors (when credited on screen).
 - Vessel photos from [Wikimedia Commons](https://commons.wikimedia.org/) contributors under their respective licenses.
 - LiveATC channel discovery via Cloudflare-bypass search inspired by [pyliveatc](https://github.com/LeMetadatarr/pyliveatc).
+- Precipitation radar tiles primarily from **[LibreWXR](https://librewxr.net/)** by Joshua Kimsey (public API [`api.librewxr.net`](https://api.librewxr.net/)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fallback: [RainViewer](https://www.rainviewer.com/). See [`flightscnr/display/round_touch/PRECIP_ATTRIBUTION.md`](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/flightscnr/display/round_touch/PRECIP_ATTRIBUTION.md).
 
 ### Asset attributions
 
 - **Aircraft radar icons** - a subset from [adsb-tracker](https://github.com/jiang-yi/adsb-tracker/tree/master/public/assets/icons) by jiang-yi; remaining icons created in Inkscape. See `flightscnr/assets/aircraft/ATTRIBUTION.md`.
 - **Country flag PNGs** - converted from [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags) SVG sources (public domain / CC0). Used for AIS vessel flag-of-registry. See `flightscnr/assets/flags/ATTRIBUTION.md`.
 - **Tomorrow.io weather icons** - from the [Tomorrow.io weather code library](https://github.com/Tomorrow-IO-API/tomorrow-weather-codes), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include a “Powered by Tomorrow.io” attribution when used. See `flightscnr/assets/weather/ATTRIBUTION.md`.
+- **Precipitation radar (LibreWXR / RainViewer)** - live tiles; LibreWXR API data is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). On-device corner credit shows `© LibreWXR` or `© RainViewer`. See `flightscnr/display/round_touch/PRECIP_ATTRIBUTION.md`.
 
 ## License
 
