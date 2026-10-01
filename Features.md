@@ -34,64 +34,57 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 <tr>
 <td align="center" width="50%">
 
-![Radar screen](assets/images/features/IMG_3336_hero.jpg)
-
 **Radar**
+
+![Radar screen](assets/images/features/IMG_3336_hero.jpg)
 
 </td>
 <td align="center" width="50%">
-
-![Flight detail](assets/images/features/IMG_3375_flightdetails.jpg)
 
 **Flight detail**
 
+![Flight detail](assets/images/features/IMG_3375_flightdetails.jpg)
+
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
-
-![Tracked flight](assets/images/features/IMG_3377_track_flight.jpg)
 
 **Tracked flight**
 
+![Tracked flight](assets/images/features/IMG_4947_tracked_flight.jpg)
+
 </td>
 <td align="center" width="50%">
 
-![Follow / Live screen](assets/images/placeholder.png)
+**Follow / Live**
 
-**Follow / Live** *(placeholder)*
+![Follow / Live screen](assets/images/features/IMG_4898_follow_live.jpg)
 
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
-
-![Clock and weather](assets/images/features/IMG_3360_weather.jpg)
 
 **Clock & weather**
 
+![Clock and weather](assets/images/features/IMG_3360_weather.jpg)
+
 </td>
 <td align="center" width="50%">
 
-![Earthquake detail](assets/images/placeholder.png)
+**Earthquake detail**
 
-**Earthquake detail** *(placeholder)*
+![Earthquake detail](assets/images/features/IMG_4902_earthquake_detail.jpg)
 
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
 
-![Fire detail](assets/images/placeholder.png)
+**Fire detail**
 
-**Fire detail** *(placeholder)*
-
-</td>
-<td align="center" width="50%">
-
-![Settings list picker](assets/images/placeholder.png)
-
-**Settings list picker** *(placeholder)*
+![Fire detail](assets/images/features/IMG_4905_fire_detail.jpg)
 
 </td>
 </tr>
@@ -112,9 +105,6 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 - **Breadcrumb tap** (top label) navigates back one level on screens that show one
 - **Finger-drag** scrolls long Settings, ATC / list pickers, and detail lists. A flick that already scrolled the list does not also activate the row under the finger. Overflow shows a curved right-rim scroll arc
 - **List pickers** — multi-option Settings rows (favorites, range, map style, language, clock face, HUD position/style, quiet times, units, altitude/speed floors, traffic labels, aircraft ID, ATC airport/channel, and more) open a scrollable overlay
-
-  ![Settings list picker overlay](assets/images/placeholder.png)
-
 - **Auto-return** to the chosen clock when no aircraft are visible (optional). **Smart AutoFloor** can lower the altitude floor first; see below
 - **Off-hours** schedule can dim the panel, turn it off, or force the clock screen at night. Daytime and off-hours can use different clock faces
 - **Settings navigation** starts beside About: swipe up from Radar to **About**, then swipe left
@@ -174,80 +164,89 @@ Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] 
 <tr>
 <td align="center" width="50%">
 
-![CARTO dark map](assets/images/features/IMG_3367_carto_darkmap.jpg)
-
 **Dark: Carto**
+
+![CARTO dark map](assets/images/features/IMG_3367_carto_darkmap.jpg)
 
 </td>
 <td align="center" width="50%">
 
-![Voyager map](assets/images/features/IMG_3401_voyager_map.jpg)
+**Dark: OSM**
 
-**Street: Voyager**
+![Dark OSM basemap](assets/images/features/IMG_4909_dark_OSM.jpg)
 
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
 
-![FAA VFR sectional](assets/images/features/IMG_3411_VFR_map.jpg)
+**Dark: Stadia**
+
+![Dark Stadia basemap](assets/images/features/IMG_4910_dark_stadia.jpg)
+
+</td>
+<td align="center" width="50%">
+
+**Dark: Flat**
+
+![Dark Flat basemap](assets/images/features/IMG_4908_dark_flat.jpg)
+
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+
+**Light: Carto**
+
+![Light Carto basemap](assets/images/features/IMG_4911_light_carto.jpg)
+
+</td>
+<td align="center" width="50%">
+
+**Light: Toner**
+
+![Light Toner basemap](assets/images/features/IMG_4912_light_toner.jpg)
+
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
 
 **Light: VFR**
 
-</td>
-<td align="center" width="50%">
-
-![Dark Flat basemap](assets/images/placeholder.png)
-
-**Dark: Flat** *(placeholder)*
-
-</td>
-</tr>
-<tr>
-<td align="center" width="50%">
-
-![Dark OSM basemap](assets/images/placeholder.png)
-
-**Dark: OSM** *(placeholder)*
+![FAA VFR sectional](assets/images/features/IMG_3411_VFR_map.jpg)
 
 </td>
 <td align="center" width="50%">
 
-![Dark Stadia basemap](assets/images/placeholder.png)
+**Nautical: Seamap**
 
-**Dark: Stadia** *(placeholder)*
+![Nautical Seamap](assets/images/features/IMG_4917_nautical_seamap.jpg)
 
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
 
-![Light Carto basemap](assets/images/placeholder.png)
+**Street: Esri**
 
-**Light: Carto** *(placeholder)*
+![Street Esri basemap](assets/images/features/IMG_4913_street_ESRI.jpg)
 
 </td>
 <td align="center" width="50%">
 
-![Light Toner basemap](assets/images/placeholder.png)
+**Street: Voyager**
 
-**Light: Toner** *(placeholder)*
+![Voyager map](assets/images/features/IMG_3401_voyager_map.jpg)
 
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
 
-![Street Esri basemap](assets/images/placeholder.png)
+**Satellite: Esri**
 
-**Street: Esri** *(placeholder)*
-
-</td>
-<td align="center" width="50%">
-
-![Satellite Esri basemap](assets/images/placeholder.png)
-
-**Satellite: Esri** *(placeholder)*
+![Satellite Esri basemap](assets/images/features/IMG_4914_satellite_ESRI.jpg)
 
 </td>
 </tr>
@@ -255,7 +254,9 @@ Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] 
 
 - Optional **precipitation** overlay (LibreWXR, with RainViewer fallback)
 
-  ![Precipitation overlay](assets/images/placeholder.png)
+  **Precipitation overlay**
+
+  ![Precipitation overlay](assets/images/features/IMG_4918_precipitation_overlay.jpg)
 
 - Optional **airport centerlines** and **airport icons** (OurAirports; chart style also uses FAA NASR services in the US, with a tower-frequency fallback). Classic pins are the default; sectional-chart symbols are the other style. A **minimum airport size** filter thins the overlay. Icons are skipped on VFR charts. Tap an icon for a METAR card
 - Optional **ground vehicles** when ADS-B reports GRND/GVEH/SERV-type codes
@@ -264,26 +265,26 @@ Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] 
 - Optional **tag leaders** (“hockey sticks”) — diagonal leader + underline from the identity line to the blip, same color as the blip; only drawn when traffic labels are on
 - Optional **rim targets**: out-of-range aircraft on the bezel as a small plane (default) or a dot
 - Aircraft heard on a local dump1090/readsb feed show a `*` before the identity on the tag
-
-  ![Airport pin callout](assets/images/placeholder.png)
-
-
-  ![Tag leaders / hockey sticks](assets/images/placeholder.png)
-
 - Optional **color by altitude** - ADS-B Exchange–style altitude color gradient
 
-  ![Color by altitude](assets/images/placeholder.png)
+  **Color by altitude**
+
+  ![Color by altitude](assets/images/features/IMG_4926_color_by_altitude.jpg)
 
 - **Minimum altitude floor** / ceiling and min-speed filters to declutter traffic
 - **Alert mode**: highlight military aircraft, emergency squawks (7700/7600/7500), or a custom watch list; optionally hide non-alerted traffic. Paint priority: emergency solid red → watch aqua → military flash (watchlisted military pulses aqua↔red). A pulsing **alert rim flash** around the bezel signals when an alerted aircraft is in range
 
-  ![Alert mode / rim flash](assets/images/placeholder.png)
+  **Alert rim flash**
+
+  ![Alert mode / rim flash](assets/images/features/IMG_4932_alert_rim_flash.jpg)
 
 - **Traffic labels**: choose which tags are drawn - aircraft, marine, both, or off (Settings → Options, or the portal)
 - Distance / speed units: nm+kts, mi+mph, km+kph, and mixed options
 - **Favorite locations** — save up to 10 radar centers. Open them from the HUD **Home** icon or Settings → Options → Favorite Locations. Saved favorites that duplicate Home are skipped. A short name confirms the new center
 
-  ![Favorite locations](assets/images/placeholder.png)
+  **Favorite locations**
+
+  ![Favorite locations](assets/images/features/IMG_4946_favorite_locations.jpg)
 
 ## Language and region
 
@@ -387,7 +388,7 @@ Pick any callsign in the web portal (or swipe right on radar when a track is act
 
 Swipe right again, or tap **Follow this Flight** on the detail screen, for **Follow / Live**: a live-centered map for that aircraft. Position fallbacks are ordered under portal → **Position Sources**. The live pin keeps updating while Follow is open (faster poll on that screen). Zoom follows ground speed between portal min/max bounds, and the map can optionally rotate to heading. If the flight disappears, tracking clears and a popup says so. Airport symbols on Follow use the same icon style and minimum size as the radar.
 
-![Follow / Live map](assets/images/placeholder.png)
+![Follow / Live map](assets/images/features/IMG_4898_follow_live.jpg)
 
 Flights not yet airborne can use **AirLabs** schedule data when configured. Route enrichment order is set under portal → **Route Sources** (or `ROUTE_SOURCE_ORDER`).
 
@@ -466,7 +467,24 @@ Optional **wildfire** markers on the radar:
 
 Fire Details shows name, county, acres, containment, and admin units when the source provides them. Enable **Show wildfires** (Radar card or Settings → Layers). Tap a fire icon for its detail screen. Data refreshes every 15 minutes and immediately after recenter or boot.
 
-![Wildfires on radar](assets/images/placeholder.png) · ![Fire detail](assets/images/placeholder.png)
+<table>
+<tr>
+<td align="center" width="50%">
+
+**Wildfire marker**
+
+![Wildfires on radar](assets/images/features/wildfire_marker.png)
+
+</td>
+<td align="center" width="50%">
+
+**Fire detail**
+
+![Fire detail](assets/images/features/IMG_4905_fire_detail.jpg)
+
+</td>
+</tr>
+</table>
 
 ## Earthquakes
 
@@ -478,7 +496,24 @@ Optional **USGS** earthquake markers on the radar:
 - Refresh about every minute and on recenter; events older than about **36 hours** are dropped
 - Optional **Earthquake alert** voice (portal Display, screens & volume, or Settings → HUD & Volume): once per new **M3.0+** event in radar range. Not early warning — catalog events can be minutes old. Needs the layer on plus a USB or Bluetooth speaker; silent during quiet hours and display off-hours
 
-![Earthquakes on radar](assets/images/placeholder.png) · ![Earthquake detail](assets/images/placeholder.png)
+<table>
+<tr>
+<td align="center" width="50%">
+
+**Earthquake marker**
+
+![Earthquakes on radar](assets/images/features/earthquake_marker.png)
+
+</td>
+<td align="center" width="50%">
+
+**Earthquake detail**
+
+![Earthquake detail](assets/images/features/IMG_4902_earthquake_detail.jpg)
+
+</td>
+</tr>
+</table>
 
 ## Email alerts (optional)
 
