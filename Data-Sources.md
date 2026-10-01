@@ -5,7 +5,8 @@
 | **[FR24 API](https://fr24api.flightradar24.com/docs/getting-started)** | Yes (full app) | Routes, airlines, flight details, tracked flights, enriched radar |
 | **[adsb.fi](https://adsb.fi)** | Optional (on by default) | Free live positions over the internet - merges with FR24 or fills the radar when FR24 is off (`ADSB_ENABLED=True`). **Not** a USB ADS-B receiver. |
 | **Local dump1090 / readsb / tar1090** | Optional (off by default on fresh install) | Local `aircraft.json` positions (`DUMP1090_ENABLED` + URL). Lower latency near your antenna; preferred over adsb.fi when both match. |
-| **[aisstream.io](https://aisstream.io/)** | Optional | Live marine AIS vessel positions on the radar (set traffic mode to marine or both) |
+| **[aisstream.io](https://aisstream.io/)** | Optional | Live marine AIS when an API key is set (traffic mode marine or both). If the key is missing, the socket fails, or the feed stays silent, the client falls back to Open Waters |
+| **[Open Waters AIS](https://openwaters.io/api/ais/)** | Optional (automatic fallback) | Anonymous AIS stream used when aisstream.io is unavailable. An optional `OPENWATERS_AIS_API_KEY` raises the subscription area cap |
 | **[planespotters.net](https://www.planespotters.net/)** | Optional (automatic) | Aircraft photos on flight detail and Track (by hex / registration) |
 | **[Wikimedia Commons](https://commons.wikimedia.org/)** | Optional (automatic) | Vessel photos on marine detail; aircraft photos by airline+type, then generic type (generic type skipped on Track) |
 | **[Tomorrow.io](https://app.tomorrow.io/signup)** | Yes (weather) | Clock temperature and multi-day forecast |
@@ -20,8 +21,9 @@
 | **ADS-B Exchange (RapidAPI)** | Optional | Optional live-position fallback for extended tracking when configured |
 | **[LiveATC](https://www.liveatc.net/)** | Optional | Manual ATC audio to a USB or Bluetooth speaker via `mpv` (portal / Settings → ATC) |
 | **[LibreWXR](https://librewxr.net/)** / **[RainViewer](https://www.rainviewer.com/)** | Optional (automatic) | Precipitation radar overlay when enabled on the Radar card. **LibreWXR** first ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) API data from [`api.librewxr.net`](https://api.librewxr.net/)); **RainViewer** fallback. See [Credits and License](Credits-and-License) and [`PRECIP_ATTRIBUTION.md`](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/flightscnr/display/round_touch/PRECIP_ATTRIBUTION.md). |
-| **[OurAirports](https://ourairports.com/)** | Optional (automatic) | Runway centerlines and airport icons when enabled |
-| **Map tiles** | Optional (automatic) | CARTO dark/light/Voyager, OSM dark, Esri streets/satellite, FAA VFR, Dark Flat (no tiles). **Stadia** dark + Toner need a free `STADIA_MAPS_API_KEY` |
+| **[OurAirports](https://ourairports.com/)** | Optional (automatic) | Runway centerlines and airport icons when enabled. US chart-style icons also use FAA NASR services |
+| **[aviationweather.gov](https://aviationweather.gov/)** METAR | Optional (automatic) | Airport info tile when you tap a pin. No API key; cached for a few minutes |
+| **Map tiles** | Optional (automatic) | CARTO dark/light/Voyager need a free `CARTO_BASEMAPS_API_KEY` (watermark without it). OSM dark, Esri streets/satellite, FAA VFR, and Dark Flat need no key. **Stadia** dark + Toner need `STADIA_MAPS_API_KEY`. **Nautical: Seamap** is [Open Waters Seamap](https://openwaters.io/charts/seamap) (depths and seamarks — not for navigation) |
 
 ## Precipitation overlay
 
@@ -41,7 +43,11 @@ Omitting a source from the list disables it entirely.
 
 ## Position sources (Track / Follow / Live)
 
-For the live-centered map after Track (Follow / Live), the portal **Position Sources** card sets the fallback order (default roughly: dump1090 → adsb.fi → OpenSky → ADS-B Exchange → FR24). Drag to reorder. A source with no key/URL configured is skipped automatically. Optional **Rotate map to heading** is on that card.
+For the live-centered map after Track (Follow / Live), the portal **Position Sources** card sets the fallback order (default roughly: dump1090 → adsb.fi → OpenSky → ADS-B Exchange → FR24). Drag to reorder. A source with no key/URL configured is skipped automatically. Optional **Rotate map to heading** and the speed-based zoom floor/ceiling are on that card.
+
+## Marine AIS order
+
+aisstream.io is tried first when its key is enabled. After a failure or a silent socket (about 45 seconds with nothing, then a cooldown of about 3 minutes), the client uses Open Waters. Anonymous Open Waters subscriptions are capped near 90 square degrees; a token raises that cap. Ships drop out of the table after about 12 minutes without a report.
 
 ## FR24 and ADS-B merge
 
@@ -57,7 +63,7 @@ Offline databases (`airports.json`, `airlines.json`, `icao_types.json`) download
 
 ## Minimal vs full setup
 
-- **Full experience:** `FR24_API_KEY` + `TOMORROW_API_KEY` (and optional keys for AIS, AirLabs, FlightAware, OpenSky, FIRMS, Stadia, ADS-B Exchange).
+- **Full experience:** `FR24_API_KEY` + `TOMORROW_API_KEY` (and optional keys for AIS, AirLabs, FlightAware, OpenSky, FIRMS, CARTO, Stadia, ADS-B Exchange). CARTO is required if you want the Carto or Voyager basemaps without a watermark.
 - **adsb.fi only:** without FR24 you still get radar positions and basic tags - no routes or rich detail screens. Set `ADSB_ENABLED=True` and your home location.
 - **ATC audio:** install `mpv` (and Bluetooth packages if needed); no LiveATC API key required.
 

@@ -79,10 +79,11 @@ Detached HEAD (e.g. after checking out a release tag) is fixed by Update / Repai
 <details>
 <summary><strong>5. Blank Waveshare panel after boot</strong></summary>
 
-- Confirm the correct overlay in `config.txt` / `/boot/firmware/config.txt` (see [[Software Setup]]).
-- On **Pi 5 / Compute Module**, try the **DSI0** overlay line instead of DSI1.
+- Confirm the overlay matches the **panel**, not just the Pi. The original **4inch DSI LCD (C)** uses `vc4-kms-dsi-waveshare-panel,4_0_inchC`. The newer **4-DSI-TOUCH-C** stays black on that line — it needs `vc4-kms-dsi-waveshare-panel-v2,4_0_inch_c`, and its **power cable** must be connected (DSI power alone is not enough). See [[Software Setup]] and [#207](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/207).
+- On **Pi 5 / Compute Module**, try the **DSI0** form of the same overlay instead of DSI1.
 - Power off fully before reseating the DSI ribbon.
 - Fresh installs force 720×720 panel mode via kanshi / display setup; re-run install if the desktop is letterboxed.
+- Carto / Voyager tiles that say **API key required** need a free `CARTO_BASEMAPS_API_KEY` in the portal (API Keys). OSM, Esri, Flat, VFR, and Seamap do not.
 
 </details>
 
@@ -150,12 +151,12 @@ Portal **Master Caution → Wipe & reinstall** needs an updated sudoers entry. T
 <details>
 <summary><strong>13. Marine (AIS) traffic not visible on radar</strong></summary>
 
-Marine positions come from [aisstream.io](https://aisstream.io/) over WebSocket. That service is **known to be unreliable** — outages, silent failures (connected but no vessel data), and auth issues are common and are not a FlightScnr Pi bug.
+Marine positions come from [aisstream.io](https://aisstream.io/) when a key is set, with an automatic fallback to anonymous [Open Waters AIS](https://openwaters.io/api/ais/) if the key is missing, the socket fails, or the feed stays silent (about 45 seconds, then a cooldown of about 3 minutes). aisstream.io is **known to be unreliable** — outages and silent sockets are common and are not a FlightScnr Pi bug. Open Waters covers that gap; if both are down, the radar still looks empty.
 
 **On the Pi first**
 
 - Portal → **Radar** → **Radar traffic** set to **Marine (AIS) only** or **Aircraft and marine**.
-- Portal → **API Keys** → valid **aisstream.io** key saved; **Use aisstream.io API key** enabled.
+- Portal → **API Keys** → valid **aisstream.io** key saved and **Use aisstream.io API key** enabled, if you want that feed. Open Waters works without a key. An optional Open Waters token only raises the area cap.
 - Relaunch the app from **System** after changing keys or traffic mode.
 
 **Check upstream status**
@@ -173,7 +174,17 @@ Aircraft-only mode or a missing/disabled key will look like “no marine traffic
 </details>
 
 <details>
-<summary><strong>14. Useful log commands</strong></summary>
+<summary><strong>14. Text stays in English after choosing a language</strong></summary>
+
+- Confirm the language appears under portal **Language and Region** or **Settings → Display → Language**. English is the fallback for a missing message, a bad placeholder, an empty value, an incompatible revision, or an unsafe character.
+- A structurally invalid pack is skipped as a whole. A failed refresh keeps the last good catalog. Check the log for `Skipping language pack` or `Catalog refresh rejected`.
+- Language changes that are already installed apply live. Newly added catalog files need a normal `flightscnr` restart. The portal does not accept catalog uploads — packs ship with the firmware.
+- **System** is opt-in. It is not selected on its own, and `LC_TIME` does not choose the UI language.
+
+</details>
+
+<details>
+<summary><strong>15. Useful log commands</strong></summary>
 
 ```bash
 sudo journalctl -u flightscnr -f

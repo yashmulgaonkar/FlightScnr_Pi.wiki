@@ -17,7 +17,7 @@ Choose a build path before you print and close the case:
 | [A - Without USB speaker](#Option-A---Without-USB-speaker) | Compact build; quieter desk | No onboard speaker. Use the [[Web Portal]] Bluetooth Speaker card later for ATC / chime, or skip audio. | [MakerWorld - no speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
 | [B - With USB speaker](#Option-B---With-USB-speaker) | Built-in ATC and hourly chime | Plug a compact **USB audio** speaker into the Pi before closing the enclosure. | [MakerWorld - with speaker](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3532792) |
 
-Both options share the same Pi + Waveshare display stack. Print the matching enclosure profile before you close the case.
+Both options share the same Pi + Waveshare display stack. Either the original **4inch DSI LCD (C)** or the newer **4-DSI-TOUCH-C** fits this housing. Print the matching enclosure profile before you close the case. The newer panel will not light from the DSI ribbon alone — its power cable is required, and the boot overlay is different ([[Software Setup#3-Enable-the-panel-in-firmware]]).
 
 ---
 

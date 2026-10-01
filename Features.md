@@ -1,6 +1,6 @@
 # Features
 
-FlightScnr Pi shows live aircraft around your location on a circular radar, with rich flight details when you tap a plane. It combines **FlightRadar24 (FR24)**, live positions from **[adsb.fi](https://adsb.fi)** (free cloud feed - no local ADS-B dongle), optional **local dump1090/readsb**, **Tomorrow.io weather**, and optional **AirLabs** / **FlightAware AeroAPI** / **OpenSky Network** route enrichment. Optional **LiveATC** audio plays to a USB or Bluetooth speaker. Optional layers include **wildfires** and **USGS earthquakes**.
+FlightScnr Pi shows live aircraft around your location on a circular radar, with rich flight details when you tap a plane. It combines **FlightRadar24 (FR24)**, live positions from **[adsb.fi](https://adsb.fi)** (free cloud feed - no local ADS-B dongle), optional **local dump1090/readsb**, **Tomorrow.io weather**, and optional **AirLabs** / **FlightAware AeroAPI** / **OpenSky Network** route enrichment. Optional **LiveATC** audio plays to a USB or Bluetooth speaker, with an optional **LoFi** bed under that stream. Optional layers include **wildfires**, **USGS earthquakes**, and a split-flap **arrivals / departures** board for airports in range. The clock, forecast, settings, and portal can run in English, Dutch, German, French, Spanish, or Hungarian.
 
 Settings, API keys, tracking, and updates are managed through the [[web portal|Web Portal]]. See [[Data Sources]] for the full source list.
 
@@ -10,18 +10,24 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 
 | Screen | How to open | What you see |
 | ------ | ----------- | ------------ |
-| **Radar** | Boot / home | Live aircraft, map background, sweep line, compass rose, range label, altitude tags; optional clock HUD |
-| **Flight / vessel detail** | Tap traffic on radar | Airline logo or aircraft photo, route, type, altitude, speed, heading (vessel: name, type, photo); PREV / NEXT / RADAR footer; finger-scroll when content overflows |
+| **Radar** | Boot / home | Live aircraft, map background, sweep, compass, range rings at round distances, altitude tags; optional clock HUD with Home and LoFi controls; on-screen zoom **− / +** |
+| **Flight / vessel detail** | Tap traffic on radar | Airline logo or aircraft photo, route, type, altitude, speed, heading (vessel: name, type, photo); **Follow this Flight**; PREV / NEXT / RADAR; finger-scroll when content overflows |
+| **Airport METAR** | Tap an airport pin | Frosted card: ident, flight category, wind, visibility, sky, temperature, altimeter. A board pill opens that field’s arrivals board. Airports without a METAR still show identity and service chips |
+| **Radial target menu** | Tap when aircraft and airports stack | Wedges for each nearby target, with distance and bearing from home. Tap a wedge to open it |
 | **Fire detail** | Tap a wildfire marker | Name, county, acres, containment, admin units (wrapped), and a location map; PREV / NEXT / RADAR footer |
 | **Earthquake detail** | Tap a quake marker | Magnitude, depth, place, PAGER / tsunami when present; PREV / NEXT / RADAR footer |
-| **Tracked flight** | Web portal → Track, or swipe right on radar | Route header with aircraft photo, progress bar, **great-circle route map** on the radar basemap (incl. long-haul framing), LIVE/ETA, vertical speed ticker; pin to keep screen open |
-| **Follow / Live** | Swipe right again from Tracked | Live-centered map for the tracked aircraft (position source fallbacks); pin updates while the screen is open |
-| **Clock and current weather** | Swipe down from radar | Time, date, current weather and conditions |
-| **Weather Forecast** | Swipe right from clock | Multi-day forecast (Tomorrow.io) |
-| **Clock settings** | Swipe left from clock | Clock format and related options on-device |
-| **About / details** | Swipe up from radar | Version, network, API status, portal URL |
-| **Settings** | Swipe left from About | Multi-page settings (see below): status, ATC, quiet hours, display, HUD, options, layers, theme, system |
-| **Wi‑Fi setup** | Automatic when offline | QR code to join the FlightScnr setup hotspot, then finish on your phone |
+| **Tracked flight** | Web portal → Track, or swipe right on radar | Route header with aircraft photo, progress bar, **great-circle route map** (including long-haul framing), LIVE/ETA, vertical speed ticker; pin to keep the screen open |
+| **Follow / Live** | Swipe right again from Tracked, or **Follow this Flight** | Live-centered map. Shows **Following / Locating flight** while the pin resolves. A vanished flight clears tracking and shows a popup. Speed-based zoom is configurable |
+| **Digital clock** | Swipe down from radar (or the chosen daytime / off-hours face) | Time, date, current weather. Footer power icon |
+| **Analog clocks** | Swipe left from the digital clock | Standard analog face, then an altimeter-style night face |
+| **Flieger chronograph** | Swipe left again | Chronograph clock with weather wells and the FLIGHTSCNRPI brand |
+| **Moon** | Swipe left from Flieger | Moon phase, with moonrise / moonset. Swipe up returns to radar |
+| **Weather Forecast** | Swipe right from the digital clock | Multi-day forecast (Tomorrow.io) |
+| **Arrivals / departures** | Swipe left on radar, or the METAR board pill | Split-flap board for airports in radar range (one field per page). Tap to switch arrivals and departures. Built from aircraft the radar already sees — no schedule API |
+| **About / details** | Swipe up from radar | Version, network, API status, portal URL. Footer power icon |
+| **Update notes** | Tap the firmware-update bubble | Stacked GitHub **What’s Changed** notes, with **Update Now** on the device |
+| **Settings** | Swipe left from About | Paged settings (see below), including Language, Targets, and clock faces |
+| **Wi‑Fi setup** | First boot with no network, or when automatic hotspot is on and the link stays down | QR code to join the FlightScnr setup hotspot, then finish on your phone |
 | **Safety disclaimer** | Every boot, before radar | Required Accept gate; optional on-device **Don't show again** enables an eight-second countdown on later boots |
 
 <table>
@@ -93,23 +99,26 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 
 ## Gestures and controls
 
-- **Tap** an aircraft, vessel, fire, or earthquake marker → its detail screen. Tap an **airport** pin for a short ICAO / name / IATA callout (flights and fires win when overlapping)
-- **Two-finger pinch** → zoom radar range in and out (requires multi-touch on **X11**; see [[Troubleshooting]] and [[Software Setup]])
+- **Tap** an aircraft, vessel, fire, or earthquake marker → its detail screen. Tap an **airport** pin for a METAR card (flights and fires win when overlapping). When several targets sit under the finger, a **radial menu** asks which one you meant
+- **Two-finger pinch** or the on-screen **− / +** buttons → zoom radar range (pinch needs multi-touch on **X11**; see [[Troubleshooting]] and [[Software Setup]]). Range steps follow the display unit (nm, mi, or km) and land on round distances
 - **Swipe** between screens (see table above)
-- **Swipe left on radar** → cycle **Home ↔ saved favorite locations** (up to 10). A brief name toast confirms the new center
-- **Swipe right on radar** → Tracked (when a track is active), then again → Follow / Live
+- **Swipe left on radar** → **arrivals / departures** board. Swipe right from the board returns to radar
+- **Swipe right on radar** → Tracked (when a track is active), then again → Follow / Live. Swipe left from Tracked returns to radar
+- **Favorite locations** are not on a swipe. Tap the HUD **Home** icon for a card listing Custom, Home, and saved favorites (up to 10). Settings → Options → Favorite Locations does the same
 - **Long-press then drag** on the radar (~0.5 s still hold, then move) → **pan the map** to a new center. Release after moving to save; release without moving cancels
-- **Footer buttons** appear per screen: flight/fire/quake detail (PREV / NEXT / RADAR), Tracked (PIN / RADAR), About and Settings (PREV / NEXT / RADAR), clock/forecast (RADAR)
-- **Breadcrumb tap** (top label) navigates back one level
-- **Finger-drag** scrolls long Settings, ATC / list pickers, and detail lists; overflowing pages show a thin right-edge **scrollbar**
-- **List pickers** - multi-option Settings rows (favorites, range, map style, HUD position/style, quiet times, units, altitude/speed floors, traffic labels, ATC airport/channel, and more) open a scrollable overlay instead of tap-to-cycle
+- **Clock chain** from the digital clock: swipe **left** through analog → night altimeter → Flieger → moon; swipe **right** to the forecast. Swipe **up** from analog, Flieger, moon, or forecast returns to radar. The digital clock has no breadcrumb; spacing is the clock itself
+- **Power icon** on the digital-clock footer and on About opens **Screen off**, **Reboot**, **Shut down**, and **Restart app**. Screen off blanks the backlight until the next touch. Reboot, shutdown, and restart ask for confirm. The radar rim stays clear of this glyph
+- **Footer buttons** appear per screen: flight/fire/quake detail (PREV / NEXT / RADAR), Tracked (PIN / RADAR), the arrivals board (PIN / PREV / RADAR / NEXT / identity), About and Settings
+- **Breadcrumb tap** (top label) navigates back one level on screens that show one
+- **Finger-drag** scrolls long Settings, ATC / list pickers, and detail lists. A flick that already scrolled the list does not also activate the row under the finger. Overflow shows a curved right-rim scroll arc
+- **List pickers** — multi-option Settings rows (favorites, range, map style, language, clock face, HUD position/style, quiet times, units, altitude/speed floors, traffic labels, aircraft ID, ATC airport/channel, and more) open a scrollable overlay
 
   ![Settings list picker overlay](assets/images/placeholder.png)
 
-- **Auto-return** to clock when no aircraft are visible (optional, portal setting)
-- **Off-hours** schedule can dim the panel, turn it off, or force the clock screen at night
+- **Auto-return** to the chosen clock when no aircraft are visible (optional). **Smart AutoFloor** can lower the altitude floor first; see below
+- **Off-hours** schedule can dim the panel, turn it off, or force the clock screen at night. Daytime and off-hours can use different clock faces
 - **Settings navigation** starts beside About: swipe up from Radar to **About**, then swipe left
-- **Secondary screens** (flight/fire/quake detail, settings, etc.) show a perimeter **timeout ring** that counts down before returning to radar
+- **Secondary screens** (flight/fire/quake detail, settings, and others) show a perimeter **timeout ring** that counts down before returning to radar
 
 ### Recenter the radar
 
@@ -125,17 +134,18 @@ Swipe up from Radar to **About**, then swipe left into Settings. Settings is a p
 
 | Page | Contents |
 | ---- | -------- |
-| **Main** | Status hub - IP address, portal URL, CPU / RAM / temperature, latitude/longitude, and which API keys are present |
-| **ATC** | LiveATC enable (unified power), volume, airport, channel, output (USB / Bluetooth), status; Play / Stop — airport/channel via list pickers |
-| **Quiet** | LiveATC quiet-hours window (start / end) |
-| **Display** | Facing calibrate, **Click to Set Radar Center**, compass, range rings, sweep, **tag leaders**, **color by altitude**, units, radar range, rotation, brightness |
-| **HUD** | Radar clock HUD on/off, position, dark mode, opacity, and chime / tracked / military / **earthquake voice** volumes |
-| **Options** | Traffic labels, favorite-location cycle, min/max altitude, aircraft/vessel min speed, **basemap style**, VFR opacity |
-| **Layers** | Traffic mode, precipitation, wildfires, **earthquakes**, airport centerlines, airport icons, ground vehicles, auto-idle clock, alert toggles (military / emergency / hide non-alerted) |
-| **Theme** | Accent color (RGB) and runway centerline color (RGB) |
-| **System** | Relaunch app, Reboot, Shutdown (with confirm) |
+| **Main** | Status hub — IP address, portal URL, CPU / RAM / temperature, latitude/longitude, and which API keys are present |
+| **ATC** | LiveATC enable, volume, **Background Lofi Beats** (volume, prev/next, title scroll — shown once tracks exist), airport, channel, output (USB / Bluetooth), status. Airport and channel use list pickers |
+| **Quiet** | LiveATC quiet-hours window (start / end) and a quiet-hours **dim** slider, including a screen-off control on that row |
+| **Display** | **Language**, **date order** (month-day or day-month), facing calibrate, **Click to Set Radar Center**, compass, range rings, sweep, **tag leaders**, **color by altitude**, rim targets (plane or dot), units, radar range, zoom **− / +** and zoom position, rotation, background texture, brightness |
+| **HUD & Volume** | Radar clock HUD on/off, position, dark mode, opacity, and chime / tracked / military / **earthquake voice** volumes, plus **board flip sound** |
+| **Options** | Traffic labels, **aircraft ID** (flight number, callsign, tail, or alternate), favorite locations, min/max altitude, aircraft/vessel min speed, **basemap style**, VFR opacity |
+| **Layers** | Traffic mode, precipitation, wildfires, **earthquakes**, airport centerlines, airport icons and icon style (classic pin or sectional chart), minimum airport size, ground vehicles, auto-idle clock, **Smart AutoFloor**, **daytime clock** and **off-hours clock**, alert toggles (military / emergency / hide non-alerted) |
+| **Theme** | Accent color; runway centerline color for dark maps and for light maps; flight-number color for dark maps and for light maps. Type and altitude rows, and HUD chrome, stay on the theme |
+| **Targets** | Per-category color, size, and symbol for planes, helicopters, drones, and vessels, plus compass rose and blip styling. **Auto** keeps the default look |
+| **System** | **Start Wi‑Fi Setup**, Relaunch app, Reboot, Shutdown (with confirm). Icons match the power menu |
 
-Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] (**Display & screens**), not on-device.
+Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] (**Display, screens & volume**), not on-device. Language and date order are also on the portal **Language and Region** card. Clock format (12/24) and measurement units stay in their own controls and are not inferred from the language.
 
 ## Radar features
 
@@ -153,11 +163,12 @@ Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] 
   | `light` | Light: Carto |
   | `toner` | Light: Toner (needs `STADIA_MAPS_API_KEY`) |
   | `vfr` | Light: VFR (FAA sectionals, US) |
+  | `seamap` | Nautical: Seamap (Open Waters depths and seamarks — not for navigation) |
   | `streets` | Street: Esri |
   | `voyager` | Street: Voyager (CARTO) |
   | `satellite` | Satellite: Esri |
 
-  Cached under `/var/lib/flightscnr/maps/`
+  **Dark: Carto**, **Light: Carto**, and **Street: Voyager** need a free `CARTO_BASEMAPS_API_KEY`. Without it those tiles show an “API key required” watermark. **Dark: Stadia** and **Light: Toner** need `STADIA_MAPS_API_KEY`. OSM, Esri, Flat, VFR, and Seamap need no key. VFR and Seamap each have an opacity slider (lower = paler). Cached under `/var/lib/flightscnr/maps/`
 
 <table>
 <tr>
@@ -246,13 +257,16 @@ Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] 
 
   ![Precipitation overlay](assets/images/placeholder.png)
 
-- Optional **airport centerlines** and **airport icons** (OurAirports; skipped on VFR charts); tap an icon for a short callout
+- Optional **airport centerlines** and **airport icons** (OurAirports; chart style also uses FAA NASR services in the US, with a tower-frequency fallback). Classic pins are the default; sectional-chart symbols are the other style. A **minimum airport size** filter thins the overlay. Icons are skipped on VFR charts. Tap an icon for a METAR card
+- Optional **ground vehicles** when ADS-B reports GRND/GVEH/SERV-type codes
+- **Aircraft-type icons** (jet, turboprop, helicopter, military, light single/twin props, and more). Helicopter rotors spin while that type is on screen. Tracked and alerted blips get a soft pulsing halo
+- **Aircraft ID** on the tag: flight number (default), ATC callsign, tail number, or alternate (cycles the ones that differ, about every 2.5 s). Light and dark flight-number colors are tunable; type and altitude rows stay on the theme
+- Optional **tag leaders** (“hockey sticks”) — diagonal leader + underline from the identity line to the blip, same color as the blip; only drawn when traffic labels are on
+- Optional **rim targets**: out-of-range aircraft on the bezel as a small plane (default) or a dot
+- Aircraft heard on a local dump1090/readsb feed show a `*` before the identity on the tag
 
   ![Airport pin callout](assets/images/placeholder.png)
 
-- Optional **ground vehicles** when ADS-B reports GRND/GVEH/SERV-type codes
-- **Aircraft-type icons** (jet, turboprop, helicopter, military, light single/twin props, etc.) with altitude/speed tags - type→icon mappings expand with firmware releases (e.g. V10 / S2T)
-- Optional **tag leaders** (“hockey sticks”) - diagonal leader + underline from callsign to blip, same color as the blip; only drawn when traffic labels are on (control is inert when labels are off)
 
   ![Tag leaders / hockey sticks](assets/images/placeholder.png)
 
@@ -267,19 +281,75 @@ Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] 
 
 - **Traffic labels**: choose which tags are drawn - aircraft, marine, both, or off (Settings → Options, or the portal)
 - Distance / speed units: nm+kts, mi+mph, km+kph, and mixed options
-- **Favorite locations** - save up to 10 radar centers; cycle with **swipe left** on radar, or Settings → Options → Favorite Locations
+- **Favorite locations** — save up to 10 radar centers. Open them from the HUD **Home** icon or Settings → Options → Favorite Locations. Saved favorites that duplicate Home are skipped. A short name confirms the new center
 
-  ![Favorite location swipe cycle](assets/images/placeholder.png)
+  ![Favorite locations](assets/images/placeholder.png)
+
+## Language and region
+
+The clock, date, forecast, Tomorrow.io weather descriptions, on-device settings, and the web portal can use **English**, **Nederlands**, **Deutsch**, **Français**, **Español**, or **Magyar**. English is the default and the per-message fallback.
+
+Choose **Language** and **Date order** on the device under **Settings → Display**, or in the portal **Language and Region** card. Saving redraws the display and portal without requesting new weather. **System** language is an explicit choice: it reads `FLIGHTSCNR_SYSTEM_LOCALE`, then the host locale (`LC_ALL`, `LC_MESSAGES`, `LANG`). It is never selected automatically. Date order and the 12/24-hour clock stay independent of language. Provider names, airport codes, route-source identifiers, units, and anything you type stay in English.
+
+A missing or damaged translation falls back to English for that string. New languages ship as firmware files (`flightscnr/i18n/locales/<locale>/`); the portal has no catalog upload. See the [translation guide](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/flightscnr/docs/i18n.md).
+
+## Clock faces and the moon
+
+Swipe down from the radar to the clock you chose for this time of day. **Settings → Layers** (and the portal display card) set a **daytime clock** and a separate **off-hours clock**:
+
+| Face | What it is |
+| ---- | ---------- |
+| **Digital** | Time, date, and current weather |
+| **Analog** | Classic analog dial |
+| **Analog (altimeter, night)** | Night altimeter-style face |
+| **Flieger chronograph** | Chronograph with weather wells |
+
+Swipe left from the digital clock to walk the other faces, then the **moon** screen (phase, moonrise, moonset). Forecast is a swipe right from the digital clock only.
+
+## Arrivals and departures board
+
+Swipe left on the radar, or tap the board pill on an airport METAR card. The board lists arrivals or departures for airports inside the current radar range, one airport per page. Rows come from aircraft the radar is already tracking, so there is no schedule API and no extra key. The altitude floor does not hide board rows.
+
+- Footer arrows change airport; a tap morphs the flaps between arrivals and departures
+- Tap a row for an aircraft tile (identity and photo when one exists)
+- **PIN** holds the board open
+- The identity control chooses tail number, flight number, or callsign
+- Optional **board flip sound** (HUD & Volume, or the portal) plays a split-flap clatter while tiles turn. It follows the master sound switch and off-hours
+
+## LoFi beats
+
+Optional background music under LiveATC. It plays only while ATC audio is on, so it follows ATC quiet hours.
+
+- Portal **LoFi Beats** card, or **Settings → ATC** once tracks are installed
+- Download the starter playlist from the portal (about 190 MB, from a GitHub Release pack — the audio is not stored in git). You can turn individual built-in tracks off, preview them, or upload your own MP3s
+- Volume, prev/next rim pill, and scrolling track name are separate switches
+- Tap the LoFi name on the radar HUD for a play / disable tile
+
+## Smart AutoFloor
+
+**Smart AutoFloor** (portal Radar card, or Settings → Layers) needs **Auto Idle Clock**.
+
+When the radar has no visible aircraft for about five seconds, the floor drops one 500 ft step, repeating down to 0 ft. The saved **Min altitude** stays the standard and is restored as soon as traffic at that floor is back. A higher step is tried only while the current floor already has traffic, and never above the saved standard. Vessels do not count. If the floor reaches 0 ft and the picture is still empty, Auto Idle Clock opens as usual.
+
+## Power menu
+
+The digital clock footer and the About screen show a power icon (the radar rim does not). It opens:
+
+- **Screen off** — backlight off until the next touch. This overrides the off-hours schedule until you wake the panel
+- **Reboot**, **Shut down**, and **Restart app** — each confirms before it runs
+
+The same actions are on **Settings → System** and the portal **System** card.
 
 ## Radar clock HUD
 
-Optional frosted **clock HUD** on the radar (portal → Display & screens, or on-device Settings):
+Optional frosted **clock HUD** on the radar (portal → Display, screens & volume, or on-device Settings):
 
 - Time, weather, wind, and color-coded **US AQI** at a glance. AQI comes from Open-Meteo, needs no API key, and is cached for about 30 minutes
+- **Home** icon opens the favorite-location card. A **LoFi** control shows while background beats are enabled
 - Position top or bottom; adjustable opacity
-- Optional **HUD dark mode** - dark pill with light glyphs (default is light frosted glass)
-- Optional **hourly chime**, **tracked-flight enter-range sound**, **military-aircraft sound**, and **earthquake voice alert**, each with its own enable switch and volume
-- Tap a HUD audio icon (master, chime, alert, or ATC) to open its volume popover; drag the slider to set level. Master volume scales all HUD audio paths
+- Optional **HUD dark mode** — dark pill with light glyphs (default is light frosted glass)
+- Optional **hourly chime**, **tracked-flight enter-range sound**, **military-aircraft sound**, **earthquake voice alert**, and **board flip sound**, each with its own enable switch and volume
+- Tap a HUD audio icon (master, chime, alert, ATC, or LoFi) to open its volume popover; drag the slider to set level. Master volume scales all HUD audio paths
 - **Long-press** a HUD audio icon to mute or unmute that channel without changing its saved volume
 - Sound alerts respect display off-hours and ATC quiet hours where applicable; preview controls can still be used for testing
 
@@ -315,7 +385,7 @@ Pick any callsign in the web portal (or swipe right on radar when a track is act
 - A compact **great-circle route map** under the stats - flown vs remaining path over the same basemap style as the radar (including long-haul routes). Changing radar map style refreshes the Track map too
 - **PIN** to keep the screen open while you leave the portal
 
-Swipe right again for **Follow / Live**: a live-centered map for that aircraft. Position fallbacks are ordered under portal → **Position Sources**. The live pin keeps updating while Follow is open (faster poll on that screen).
+Swipe right again, or tap **Follow this Flight** on the detail screen, for **Follow / Live**: a live-centered map for that aircraft. Position fallbacks are ordered under portal → **Position Sources**. The live pin keeps updating while Follow is open (faster poll on that screen). Zoom follows ground speed between portal min/max bounds, and the map can optionally rotate to heading. If the flight disappears, tracking clears and a popup says so. Airport symbols on Follow use the same icon style and minimum size as the radar.
 
 ![Follow / Live map](assets/images/placeholder.png)
 
@@ -331,11 +401,11 @@ Flight detail and the Track screen can show a photo of the aircraft when one is 
 4. Wikimedia Commons **airline + type** (preferred branded match)
 5. Wikimedia Commons generic type (flight detail only)
 
-On the **Track** screen, generic type Commons photos are skipped so you do not get the wrong airline livery; airline+type matches are still allowed. Photographer credit is shown on screen when the source provides it.
+On the **Track** screen, generic type Commons photos are skipped so you do not get the wrong airline livery; airline+type matches are still allowed. Photographer credit is shown on screen when the source provides it. Balloons do not get an aircraft photo. Inactive airline records are filtered out; military traffic can show its callsign.
 
 ![Aircraft / flight detail](assets/images/features/IMG_3375_flightdetails.jpg)
 
-Marine traffic uses live AIS from [aisstream.io](https://aisstream.io/) when enabled (portal → Radar → traffic mode, plus an API key). Vessels appear on the same radar as aircraft. Vessel detail photos are fetched from [Wikimedia Commons](https://commons.wikimedia.org/) by ship name / IMO when possible.
+Marine traffic uses live AIS when the radar traffic mode is marine or both. [aisstream.io](https://aisstream.io/) is used when its API key is set. If that key is missing, the socket fails, or the feed stays silent, positions fall back to the anonymous [Open Waters AIS](https://openwaters.io/api/ais/) stream (an optional Open Waters token raises the area cap). Vessels appear on the same radar as aircraft. Vessel detail photos are fetched from [Wikimedia Commons](https://commons.wikimedia.org/) by ship name / IMO when possible. aisstream.io is still often unreliable — see [[Troubleshooting]].
 
 ![Marine AIS traffic on radar](assets/images/features/IMG_3391_marinetraffic.jpg)
 
@@ -374,9 +444,11 @@ The safety disclaimer is shown before any operational feature at every boot:
 The display checks for releases about every eight hours. When a newer release is found:
 
 - The splash and About screens show the available version.
-- Radar shows a dismissible **Firmware Update Available** bubble opposite the HUD (reappears after reboot until that version is installed or dismissed).
+- Radar shows a dismissible **Firmware Update Available** bubble opposite the HUD (reappears after reboot until that version is installed or dismissed). Tap it for on-device **What’s Changed** notes and **Update Now**.
 - Dismissal lasts for that release; a newer release makes the notice appear again.
 - Dismissing also skips **auto-install during off-hours** for that version.
+- **Hide update banner** (portal Updates) suppresses the on-screen bubble without turning on auto-install.
+- While **Auto-install during off-hours** is on, the banner stays hidden and the install is silent. A dedicated **auto-update time** (HH:MM or HH:MM:SS) runs in a window about an hour after that clock time instead of the Off-Hours window.
 
 ![Firmware update available bubble](assets/images/placeholder.png)
 
@@ -404,7 +476,7 @@ Optional **USGS** earthquake markers on the radar:
 - Global **M2.5+** epicenters from the [USGS catalog](https://earthquake.usgs.gov/) — **no API key**
 - Tap a marker for magnitude, depth, place, and PAGER / tsunami when present
 - Refresh about every minute and on recenter; events older than about **36 hours** are dropped
-- Optional **Earthquake alert** voice (portal Display & screens, or Settings → HUD): once per new **M3.0+** event in radar range. Not early warning — catalog events can be minutes old. Needs the layer on plus a USB or Bluetooth speaker; silent during quiet hours and display off-hours
+- Optional **Earthquake alert** voice (portal Display, screens & volume, or Settings → HUD & Volume): once per new **M3.0+** event in radar range. Not early warning — catalog events can be minutes old. Needs the layer on plus a USB or Bluetooth speaker; silent during quiet hours and display off-hours
 
 ![Earthquakes on radar](assets/images/placeholder.png) · ![Earthquake detail](assets/images/placeholder.png)
 

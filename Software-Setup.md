@@ -49,7 +49,7 @@ Software and firmware setup after you have the [[parts|Hardware]]. For physical 
 3. Connect the **DSI ribbon cable** between the round display board and the Pi’s **DSI port** (on Pi 4, the DSI connector above the micro SD card).
 4. If your board has an **I2C address DIP switch**, leave it in the factory position.
 
-Full enclosure steps will live on [[Hardware Assembly]].
+Full enclosure steps are on [[Hardware Assembly]]. The newer **4-DSI-TOUCH-C** panel uses the same housing but a different overlay and a mandatory power cable — see the next section.
 
 ## 3. Enable the panel in firmware
 
@@ -60,7 +60,14 @@ On the Pi, edit the boot `config.txt` (not in the FlightScnr repo):
 | Older releases | `/boot/config.txt` |
 | Bookworm+ | typically `/boot/firmware/config.txt` |
 
-Add these lines:
+Add `dtoverlay=vc4-kms-v3d`, then **one** panel overlay:
+
+| Panel | Product page | Overlay (DSI1 / typical Pi 4) |
+| ----- | ------------ | ----------------------------- |
+| **4inch DSI LCD (C)** (original) | [waveshare.com/4inch-dsi-lcd-c.htm](https://www.waveshare.com/4inch-dsi-lcd-c.htm?&aff_id=108718) | `dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC` |
+| **4-DSI-TOUCH-C** (newer look; same housing) | [waveshare.com/4-dsi-touch-c.htm](https://www.waveshare.com/4-dsi-touch-c.htm?&aff_id=108718) | `dtoverlay=vc4-kms-dsi-waveshare-panel-v2,4_0_inch_c` |
+
+Example for the original panel:
 
 ```ini
 dtoverlay=vc4-kms-v3d
@@ -70,7 +77,7 @@ dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC
 #dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC,dsi0
 ```
 
-On **Pi 4**, use the **DSI1** line as shown. On **Pi 5 / Compute Module**, if the screen stays blank, comment out the DSI1 overlay and uncomment the **DSI0** line instead.
+On **Pi 4**, use the **DSI1** line. On **Pi 5 / Compute Module**, if the screen stays blank, use the DSI0 form of the **same** overlay (for the v2 panel, the DSI0 variant of `vc4-kms-dsi-waveshare-panel-v2`). On **4-DSI-TOUCH-C**, connect the display **power cable** — the panel will not run from the DSI ribbon alone. Thanks to [@Matzebhv](https://github.com/Matzebhv) for the newer-panel overlay in [#207](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/207).
 
 Reboot and confirm the desktop fills the round panel and touch works:
 
@@ -152,11 +159,15 @@ Without `FR24_API_KEY`, the app still runs using **adsb.fi only** (radar positio
 
 Optional next steps in the [[web portal|Web Portal]]:
 
-- **Favorite Locations** - save common radar centers (swipe left on radar to cycle)
+- **Favorite Locations** - save common radar centers (HUD **Home** icon on the radar, or Settings → Options)
 - **ATC Audio** / **Bluetooth Speaker** - LiveATC to USB or BT
-- **Display & screens** - radar clock HUD, chime, and optional earthquake voice
-- **Radar** - map style (incl. Dark Flat), wildfires, earthquakes, tag leaders
+- **Language and Region** - display language and date order
+- **Display, screens & volume** - clock face, radar clock HUD, chime, board flip sound, and optional earthquake voice
+- **LoFi Beats** - background music under LiveATC (download the starter playlist first)
+- **Radar** - map style (including Dark Flat and Seamap), Smart AutoFloor, wildfires, earthquakes, tag leaders
 - **Route Sources** / **Position Sources** - enrichment and Follow / Live fallbacks
-- **System → Download settings** - backup preferences (includes API keys)
+- **System → Download settings** - backup preferences (includes API keys). **Download diagnostics** if you need a support bundle
+
+English is used until you pick another language. **System** is opt-in and is never the automatic default. See [[Features#Language-and-region]].
 
 API and feed details: [[Data Sources]].

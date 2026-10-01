@@ -2,7 +2,7 @@
 
 A [round **4″ touch display**](https://www.waveshare.com/4inch-dsi-lcd-c.htm?&aff_id=108718) flight (and marine) tracker for Raspberry Pi. Dark radar UI, animated sweep, map tiles, gesture navigation, LiveATC audio, and a local **web portal** for setup - no SSH required for day-to-day use.
 
-Synced with firmware **2026.8.21.2** on `main`.
+Synced with firmware **2026.10.1.1** on `main`.
 
 ![FlightScnr Pi on a round display](assets/images/features/IMG_3336_hero.jpg)
 
@@ -23,14 +23,14 @@ Synced with firmware **2026.8.21.2** on `main`.
 
 | Page | Contents |
 | ---- | -------- |
-| [[Features]] | Screens, gestures, safety disclaimer, radar/HUD (incl. AQI and audio), Track / Follow, marine AIS, ATC, wildfires, earthquakes, photos |
-| [[Hardware]] | Bill of materials and links · [[Hardware Assembly]] (with / without USB speaker) |
-| [[Software Setup]] | OS, display overlay, install script, X11 / fan, Wi‑Fi, first config |
-| [[Web Portal]] | Portal sections, favorites, ATC, Bluetooth, route/position sources, OTA, settings backup |
-| [[Data Sources]] | FR24, adsb.fi, dump1090, weather, AIS, USGS, OpenSky, LiveATC, map tiles, and more |
-| [[Troubleshooting]] | Touch, pinch-zoom (X11), stuck updates / repair-ota, and common fixes |
-| [[Updates]] | Update Now, Later tonight, off-hours auto-install, Finish install, repair |
-| [[Credits and License]] | Credits, firmware license (NOTICE), asset attributions, enclosure license |
+| [[Features]] | Screens and gestures, languages, clocks and moon, arrivals board, radar/HUD, Track / Follow, marine AIS, LoFi, ATC, wildfires, earthquakes |
+| [[Hardware]] | Bill of materials (both Waveshare 4″ panels) · [[Hardware Assembly]] (with / without USB speaker) |
+| [[Software Setup]] | OS, panel overlay (LCD C and 4-DSI-TOUCH-C), install script, X11 / fan, Wi‑Fi, first config |
+| [[Web Portal]] | Language, radar, LoFi, Targets, favorites, ATC, Bluetooth, route/position sources, OTA, backup, diagnostics |
+| [[Data Sources]] | FR24, adsb.fi, dump1090, weather, METAR, AIS (aisstream and Open Waters), USGS, maps including Seamap |
+| [[Troubleshooting]] | Touch, pinch-zoom (X11), blank newer panel, language fallback, AIS, stuck updates |
+| [[Updates]] | Update Now, Later tonight, dedicated auto-update time, hide banner, Finish install, repair |
+| [[Credits and License]] | Credits, translations, firmware license (NOTICE), asset attributions, enclosure license |
 
 ## Community
 
@@ -39,5 +39,22 @@ Join the [FlightScnrPi community on **Discord**](https://discord.gg/wjqgUjv8Re) 
 ## Contributing
 
 Contributions are welcome. Open a [pull request](https://github.com/yashmulgaonkar/FlightScnr_Pi/pulls), or an [issue](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues) first for larger changes.
+
+Thank you to the people who have contributed code, translations, and fixes.
+
+<table>
+<tr>
+<td><a href="https://github.com/canuk"><strong>canuk</strong></a><br>Reuben Thiessen</td>
+<td><a href="https://github.com/jmwijnholds"><strong>jmwijnholds</strong></a><br>Jan-Martijn Wijnholds</td>
+<td><a href="https://github.com/hallard"><strong>hallard</strong></a><br>Charles</td>
+<td><a href="https://github.com/trickily459"><strong>trickily459</strong></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/stewartallen"><strong>stewartallen</strong></a><br>Stewart Allen</td>
+<td><a href="https://github.com/IronIBot"><strong>IronIBot</strong></a><br>Tobias Jödicke</td>
+<td><a href="https://github.com/RussP1953"><strong>RussP1953</strong></a></td>
+<td><a href="https://github.com/dsayed"><strong>dsayed</strong></a></td>
+</tr>
+</table>
 
 Source code: [yashmulgaonkar/FlightScnr_Pi](https://github.com/yashmulgaonkar/FlightScnr_Pi) · Related desktop project: [FlightScnr](https://github.com/yashmulgaonkar/FlightScnr)

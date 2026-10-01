@@ -14,7 +14,7 @@ For OS install, display overlay, and software setup, see [[Software Setup]].
 | Qty | Item | Notes | Link |
 | --- | ---- | ----- | ---- |
 | 1 | **Raspberry Pi 4 Model B** (2 GB or 4 GB RAM) | Tested on Pi 4; Pi 3B+/Pi 5 also work with the Waveshare panel. Needs desktop OS for pygame/X11. | [raspberrypi.com](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) |
-| 1 | **Waveshare 4″ DSI LCD (C)** | 720×720 round IPS, **10-point capacitive** touch, DSI + I2C. Part of Waveshare “4inch DSI LCD (C)” line - not the 480×800 or HDMI round variants. | [Waveshare](https://www.waveshare.com/4inch-dsi-lcd-c.htm?&aff_id=108718) |
+| 1 | **Waveshare 4″ round DSI panel** | 720×720, capacitive touch. Either the original [4inch DSI LCD (C)](https://www.waveshare.com/4inch-dsi-lcd-c.htm?&aff_id=108718) or the newer [4-DSI-TOUCH-C](https://www.waveshare.com/4-dsi-touch-c.htm?&aff_id=108718) (different bezel, same housing). Not the 480×800 or HDMI round variants. The newer panel needs a different boot overlay and its **power cable is mandatory**. See [[Software Setup#3-Enable-the-panel-in-firmware]]. | [LCD (C)](https://www.waveshare.com/4inch-dsi-lcd-c.htm?&aff_id=108718) · [4-DSI-TOUCH-C](https://www.waveshare.com/4-dsi-touch-c.htm?&aff_id=108718) |
 | 1 | **microSD card** (32 GB+, A2 recommended) | Flash **Raspberry Pi OS (64-bit) with desktop**. | |
 | 1 | **USB-C power supply** (5 V, **3 A** minimum) | Official Pi 4 PSU or equivalent. Plugs into the cable on the display USB-C pigtail to power the **entire device**. | |
 | 1 | **Enclosure / Stand** (no speaker) | 3D-printed desktop enclosure **without** USB-speaker bay. | [MakerWorld](https://makerworld.com/en/models/3024952-flightscnrpi-large-ads-b-traffic-sweeping-radar#profileId-3399104) |
