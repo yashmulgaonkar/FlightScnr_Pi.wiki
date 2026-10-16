@@ -55,6 +55,11 @@ Thank you to the people who have contributed code, translations, and fixes.
 <td><a href="https://github.com/RussP1953"><strong>RussP1953</strong></a></td>
 <td><a href="https://github.com/dsayed"><strong>dsayed</strong></a></td>
 </tr>
+<tr>
+<td><a href="https://github.com/ajanvier"><strong>ajanvier</strong></a><br>Aurélien</td>
+<td><a href="https://github.com/cscsanaki"><strong>cscsanaki</strong></a><br>Csaba Csanaki</td>
+<td><a href="https://github.com/Matzebhv"><strong>Matzebhv</strong></a></td>
+</tr>
 </table>
 
 Source code: [yashmulgaonkar/FlightScnr_Pi](https://github.com/yashmulgaonkar/FlightScnr_Pi) · Related desktop project: [FlightScnr](https://github.com/yashmulgaonkar/FlightScnr)
