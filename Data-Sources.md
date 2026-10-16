@@ -7,11 +7,13 @@
 | **Local dump1090 / readsb / tar1090** | Optional (off by default on fresh install) | Local `aircraft.json` positions (`DUMP1090_ENABLED` + URL). Lower latency near your antenna; preferred over adsb.fi when both match. |
 | **[aisstream.io](https://aisstream.io/)** | Optional | Live marine AIS when an API key is set (traffic mode marine or both). If the key is missing, the socket fails, or the feed stays silent, the client falls back to Open Waters |
 | **[Open Waters AIS](https://openwaters.io/api/ais/)** | Optional (automatic fallback) | Anonymous AIS stream used when aisstream.io is unavailable. An optional `OPENWATERS_AIS_API_KEY` raises the subscription area cap |
-| **[planespotters.net](https://www.planespotters.net/)** | Optional (automatic) | Aircraft photos on flight detail and Track (by hex / registration) |
+| **[planespotters.net](https://www.planespotters.net/)** | Optional (automatic) | Aircraft photos on flight detail and Track (by hex / registration). Balloons do not get a photo |
 | **[Wikimedia Commons](https://commons.wikimedia.org/)** | Optional (automatic) | Vessel photos on marine detail; aircraft photos by airline+type, then generic type (generic type skipped on Track) |
-| **[Tomorrow.io](https://app.tomorrow.io/signup)** | Yes (weather) | Clock temperature and multi-day forecast |
+| **[Tomorrow.io](https://app.tomorrow.io/signup)** | Optional (preferred) | Clock temperature, wind, and multi-day forecast when a key is set and the source is enabled |
+| **[Open-Meteo](https://open-meteo.com/)** | Automatic | Current weather and daily forecast when Tomorrow.io is missing, switched off, over quota, or failing. No API key. Public API is non-commercial ([CC BY 4.0](https://open-meteo.com/en/terms)) |
 | **[Open-Meteo Air Quality](https://open-meteo.com/en/docs/air-quality-api)** | Optional (automatic) | Current US AQI for the radar HUD; no API key required |
-| **[USGS Earthquake Catalog](https://earthquake.usgs.gov/)** | Optional (automatic) | Global M2.5+ epicenters on the radar + detail (magnitude, depth, place, PAGER, tsunami); no API key |
+| **[USGS Earthquake Catalog](https://earthquake.usgs.gov/)** | Optional (automatic) | Global M2.5+ epicenters on the radar + detail (magnitude, depth, place, PAGER, tsunami). The on-screen count is Did You Feel It **reports**, not a census of people who felt the quake. No API key |
+| **[Where the ISS at?](https://wheretheiss.at/)** / **[open-notify](http://open-notify.org/)** | Automatic | ISS position. Crew list from [people in space](https://corquaid.github.io/international-space-station-APIs/). No API key |
 | **[CAL FIRE](https://www.fire.ca.gov/incidents)** | Optional (California) | Active wildfire incidents on the radar + Fire Details (counties, acres, containment); no API key |
 | **[NIFC WFIGS](https://data-nifc.opendata.arcgis.com/)** | Optional (USA/Canada) | Current wildland fire incident locations outside California (AirNow large-fire layer); no API key |
 | **[NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/api/map_key/)** | Optional (rest of world) | Satellite wildfire hotspots when the radar is outside the USA and Canada (free MAP_KEY) |
@@ -55,7 +57,7 @@ Local dump1090 / adsb.fi positions merge with FR24. Recent firmware prefers FR24
 
 ## Caching and offline data
 
-API responses are **cached** (e.g. FR24 feed ~90s, flight details ~30 min, weather ~1 hr, Open-Meteo AQI ~30 min) to reduce quota use during 24/7 operation. Weather refresh aligns to a :01 / :31 cadence with Tomorrow.io rate-limit hardening. Manual weather refresh bypasses local cache/rate gates but **keeps the last good reading** if the provider still returns 429.
+API responses are **cached** (e.g. FR24 feed ~90s, flight details ~30 min, weather about 30 minutes, Open-Meteo AQI ~30 min) to reduce quota use during 24/7 operation. Current weather and wind refresh at `:01` and `:31`; the daily forecast uses the `:01` slot. Tomorrow.io stays preferred and is tried again on the next allowed refresh. Manual weather refresh bypasses local cache/rate gates but **keeps the last good reading** if the provider still returns 429.
 
 Earthquake markers refresh about every minute (and on recenter); events older than about **36 hours** are dropped.
 
@@ -63,7 +65,7 @@ Offline databases (`airports.json`, `airlines.json`, `icao_types.json`) download
 
 ## Minimal vs full setup
 
-- **Full experience:** `FR24_API_KEY` + `TOMORROW_API_KEY` (and optional keys for AIS, AirLabs, FlightAware, OpenSky, FIRMS, CARTO, Stadia, ADS-B Exchange). CARTO is required if you want the Carto or Voyager basemaps without a watermark.
+- **Full experience:** `FR24_API_KEY` plus a Tomorrow.io key if you want that weather provider (Open-Meteo covers weather with no key). Optional keys for AIS, AirLabs, FlightAware, OpenSky, FIRMS, CARTO, Stadia, and ADS-B Exchange. CARTO is required if you want the Carto or Voyager basemaps without a watermark.
 - **adsb.fi only:** without FR24 you still get radar positions and basic tags - no routes or rich detail screens. Set `ADSB_ENABLED=True` and your home location.
 - **ATC audio:** install `mpv` (and Bluetooth packages if needed); no LiveATC API key required.
 

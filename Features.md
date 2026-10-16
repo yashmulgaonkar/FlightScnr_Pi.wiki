@@ -1,6 +1,6 @@
 # Features
 
-FlightScnr Pi shows live aircraft around your location on a circular radar, with rich flight details when you tap a plane. It combines **FlightRadar24 (FR24)**, live positions from **[adsb.fi](https://adsb.fi)** (free cloud feed - no local ADS-B dongle), optional **local dump1090/readsb**, **Tomorrow.io weather**, and optional **AirLabs** / **FlightAware AeroAPI** / **OpenSky Network** route enrichment. Optional **LiveATC** audio plays to a USB or Bluetooth speaker, with an optional **LoFi** bed under that stream. Optional layers include **wildfires**, **USGS earthquakes**, and a split-flap **arrivals / departures** board for airports in range. The clock, forecast, settings, and portal can run in English, Dutch, German, French, Spanish, or Hungarian.
+FlightScnr Pi shows live aircraft around your location on a circular radar, with rich flight details when you tap a plane. It combines **FlightRadar24 (FR24)**, live positions from **[adsb.fi](https://adsb.fi)** (free cloud feed - no local ADS-B dongle), optional **local dump1090/readsb**, **Tomorrow.io** weather with an automatic **Open-Meteo** fallback, and optional **AirLabs** / **FlightAware AeroAPI** / **OpenSky Network** route enrichment. Optional **LiveATC** audio plays to a USB or Bluetooth speaker, with an optional **LoFi** bed under that stream. Optional layers include **wildfires**, **USGS earthquakes**, and a split-flap **arrivals / departures** board for airports in range. An **ISS tracker** sits to the left of that board. The clock, forecast, settings, and portal can run in English, Dutch, German, French, Spanish, or Hungarian.
 
 Settings, API keys, tracking, and updates are managed through the [[web portal|Web Portal]]. See [[Data Sources]] for the full source list.
 
@@ -10,7 +10,7 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 
 | Screen | How to open | What you see |
 | ------ | ----------- | ------------ |
-| **Radar** | Boot / home | Live aircraft, map background, sweep, compass, range rings at round distances, altitude tags; optional clock HUD with Home and LoFi controls; on-screen zoom **− / +** |
+| **Radar** | Boot / home | Live aircraft, map background, sweep, compass, range rings at round distances, altitude tags; optional clock HUD with Home and LoFi controls; on-screen zoom **− / +**. The ISS icon appears when the station’s ground track is inside the visible disc |
 | **Flight / vessel detail** | Tap traffic on radar | Airline logo or aircraft photo, route, type, altitude, speed, heading (vessel: name, type, photo); **Follow this Flight**; PREV / NEXT / RADAR; finger-scroll when content overflows |
 | **Airport METAR** | Tap an airport pin | Frosted card: ident, flight category, wind, visibility, sky, temperature, altimeter. A board pill opens that field’s arrivals board. Airports without a METAR still show identity and service chips |
 | **Radial target menu** | Tap when aircraft and airports stack | Wedges for each nearby target, with distance and bearing from home. Tap a wedge to open it |
@@ -22,8 +22,9 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 | **Analog clocks** | Swipe left from the digital clock | Standard analog face, then an altimeter-style night face |
 | **Flieger chronograph** | Swipe left again | Chronograph clock with weather wells and the FLIGHTSCNRPI brand |
 | **Moon** | Swipe left from Flieger | Moon phase, with moonrise / moonset. Swipe up returns to radar |
-| **Weather Forecast** | Swipe right from the digital clock | Multi-day forecast (Tomorrow.io) |
+| **Weather Forecast** | Swipe right from the digital clock | Multi-day forecast (Tomorrow.io, or Open-Meteo when Tomorrow.io is unavailable) |
 | **Arrivals / departures** | Swipe left on radar, or the METAR board pill | Split-flap board for airports in radar range (one field per page). Tap to switch arrivals and departures. Built from aircraft the radar already sees — no schedule API |
+| **ISS** | Swipe left from the arrivals board | Flat world map, past track, future orbit, position, and the next pass. An astronaut button opens the crew list; the same button returns to the map |
 | **About / details** | Swipe up from radar | Version, network, API status, portal URL. Footer power icon |
 | **Update notes** | Tap the firmware-update bubble | Stacked GitHub **What’s Changed** notes, with **Update Now** on the device |
 | **Settings** | Swipe left from About | Paged settings (see below), including Language, Targets, and clock faces |
@@ -95,7 +96,7 @@ The UI is designed for a **4″ round LCD with touch** (default layout: **720×7
 - **Tap** an aircraft, vessel, fire, or earthquake marker → its detail screen. Tap an **airport** pin for a METAR card (flights and fires win when overlapping). When several targets sit under the finger, a **radial menu** asks which one you meant
 - **Two-finger pinch** or the on-screen **− / +** buttons → zoom radar range (pinch needs multi-touch on **X11**; see [[Troubleshooting]] and [[Software Setup]]). Range steps follow the display unit (nm, mi, or km) and land on round distances
 - **Swipe** between screens (see table above)
-- **Swipe left on radar** → **arrivals / departures** board. Swipe right from the board returns to radar
+- **Swipe left on radar** → **arrivals / departures** board, then the **ISS tracker**. Swipe right from the ISS tracker returns to the board, then to radar
 - **Swipe right on radar** → Tracked (when a track is active), then again → Follow / Live. Swipe left from Tracked returns to radar
 - **Favorite locations** are not on a swipe. Tap the HUD **Home** icon for a card listing Custom, Home, and saved favorites (up to 10). Settings → Options → Favorite Locations does the same
 - **Long-press then drag** on the radar (~0.5 s still hold, then move) → **pan the map** to a new center. Release after moving to save; release without moving cancels
@@ -128,12 +129,12 @@ Swipe up from Radar to **About**, then swipe left into Settings. Settings is a p
 | **ATC** | LiveATC enable, volume, **Background Lofi Beats** (volume, prev/next, title scroll — shown once tracks exist), airport, channel, output (USB / Bluetooth), status. Airport and channel use list pickers |
 | **Quiet** | LiveATC quiet-hours window (start / end) and a quiet-hours **dim** slider, including a screen-off control on that row |
 | **Display** | **Language**, **date order** (month-day or day-month), facing calibrate, **Click to Set Radar Center**, compass, range rings, sweep, **tag leaders**, **color by altitude**, rim targets (plane or dot), units, radar range, zoom **− / +** and zoom position, rotation, background texture, brightness |
-| **HUD & Volume** | Radar clock HUD on/off, position, dark mode, opacity, and chime / tracked / military / **earthquake voice** volumes, plus **board flip sound** |
+| **HUD & Volume** | Radar clock HUD on/off, position, dark mode, opacity, and chime / tracked / military / **ISS** / **earthquake voice** volumes, plus **board flip sound** |
 | **Options** | Traffic labels, **aircraft ID** (flight number, callsign, tail, or alternate), favorite locations, min/max altitude, aircraft/vessel min speed, **basemap style**, VFR opacity |
 | **Layers** | Traffic mode, precipitation, wildfires, **earthquakes**, airport centerlines, airport icons and icon style (classic pin or sectional chart), minimum airport size, ground vehicles, auto-idle clock, **Smart AutoFloor**, **daytime clock** and **off-hours clock**, alert toggles (military / emergency / hide non-alerted) |
 | **Theme** | Accent color; runway centerline color for dark maps and for light maps; flight-number color for dark maps and for light maps. Type and altitude rows, and HUD chrome, stay on the theme |
 | **Targets** | Per-category color, size, and symbol for planes, helicopters, drones, and vessels, plus compass rose and blip styling. **Auto** keeps the default look |
-| **System** | **Start Wi‑Fi Setup**, Relaunch app, Reboot, Shutdown (with confirm). Icons match the power menu |
+| **System** | **Start Wi‑Fi Setup**, screen off (tap to wake), relaunch app, reboot, shutdown (with confirm). Icons match the power menu |
 
 Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] (**Display, screens & volume**), not on-device. Language and date order are also on the portal **Language and Region** card. Clock format (12/24) and measurement units stay in their own controls and are not inferred from the language.
 
@@ -271,7 +272,7 @@ Flight-detail and clock **timeouts** are set from the [[web portal|Web Portal]] 
 
   ![Color by altitude](assets/images/features/IMG_4926_color_by_altitude.jpg)
 
-- **Minimum altitude floor** / ceiling and min-speed filters to declutter traffic
+- **Minimum altitude floor** / ceiling and min-speed filters to declutter traffic. Optional **Smart AutoFloor** (needs Auto Idle Clock) lowers the saved floor by 500 ft after 5 seconds with no visible aircraft, down to 0 ft, then restores it as traffic climbs back. AIS vessels do not affect AutoFloor
 - **Alert mode**: highlight military aircraft, emergency squawks (7700/7600/7500), or a custom watch list; optionally hide non-alerted traffic. Paint priority: emergency solid red → watch aqua → military flash (watchlisted military pulses aqua↔red). A pulsing **alert rim flash** around the bezel signals when an alerted aircraft is in range
 
   **Alert rim flash**
@@ -349,7 +350,7 @@ Optional frosted **clock HUD** on the radar (portal → Display, screens & volum
 - **Home** icon opens the favorite-location card. A **LoFi** control shows while background beats are enabled
 - Position top or bottom; adjustable opacity
 - Optional **HUD dark mode** — dark pill with light glyphs (default is light frosted glass)
-- Optional **hourly chime**, **tracked-flight enter-range sound**, **military-aircraft sound**, **earthquake voice alert**, and **board flip sound**, each with its own enable switch and volume
+- Optional **hourly chime**, **tracked-flight enter-range sound**, **military-aircraft sound**, **ISS enter sound**, **earthquake voice alert**, and **board flip sound**, each with its own enable switch and volume. The ISS tone plays once when the station enters the radar disc and the rim flashes white; turning the sound off does not disable that flash
 - Tap a HUD audio icon (master, chime, alert, ATC, or LoFi) to open its volume popover; drag the slider to set level. Master volume scales all HUD audio paths
 - **Long-press** a HUD audio icon to mute or unmute that channel without changing its saved volume
 - Sound alerts respect display off-hours and ATC quiet hours where applicable; preview controls can still be used for testing
@@ -455,6 +456,18 @@ The display checks for releases about every eight hours. When a newer release is
 
 Install updates from the portal’s **Updates** card (**Update Now**, **Later tonight**, or off-hours auto-install). See [[Updates]].
 
+## Weather
+
+Tomorrow.io is the preferred source for current conditions and the daily forecast. **Open-Meteo takes over automatically** when the Tomorrow.io key is missing, its portal switch is off, its quota is reached, or a request fails. No Open-Meteo key is required. Tomorrow.io is tried again on the next allowed refresh. If both services fail, the clock and forecast keep the last readings. The on-screen credit names whichever provider supplied the data; Tomorrow.io icon artwork stays credited separately.
+
+## ISS tracker
+
+Swipe left from the arrivals board. The screen shows a flat world map in the tracked-flight map style, the station icon, a solid track behind it, and a dashed future orbit. Telemetry under the map includes position, altitude, speed, how fresh the fix is (**UPDATED**), and the next pass over home. The astronaut button opens **IN SPACE**; the same button, then showing a world map, returns to the ISS map. Pin holds the screen; otherwise it times out like the arrivals board.
+
+When the ISS ground track enters the visible radar disc, the same icon is drawn with the other aircraft. That entry plays Quindar tones once and flashes the rim white. Leave and re-enter to hear it again. The first look after boot does not chime if the station is already overhead. **Settings → HUD** and the portal **Display** card have an **ISS sound** switch, volume slider, and preview.
+
+Position comes from [Where the ISS at?](https://wheretheiss.at/), then [open-notify](http://open-notify.org/) if that fails. The crew list comes from the [international-space-station-APIs](https://corquaid.github.io/international-space-station-APIs/) people-in-space feed. No API key is required.
+
 ## Wildfires
 
 Optional **wildfire** markers on the radar:
@@ -492,7 +505,7 @@ Optional **USGS** earthquake markers on the radar:
 
 - Enable **Show earthquakes** (portal Radar card or Settings → Layers)
 - Global **M2.5+** epicenters from the [USGS catalog](https://earthquake.usgs.gov/) — **no API key**
-- Tap a marker for magnitude, depth, place, and PAGER / tsunami when present
+- Tap a marker for magnitude, depth, place, and PAGER / tsunami when present. The count on that screen is the number of [Did You Feel It](https://earthquake.usgs.gov/data/dyfi/) **reports**, not a census of people who felt the shaking. The same row can show estimated intensity (MMI)
 - Refresh about every minute and on recenter; events older than about **36 hours** are dropped
 - Optional **Earthquake alert** voice (portal Display, screens & volume, or Settings → HUD & Volume): once per new **M3.0+** event in radar range. Not early warning — catalog events can be minutes old. Needs the layer on plus a USB or Bluetooth speaker; silent during quiet hours and display off-hours
 

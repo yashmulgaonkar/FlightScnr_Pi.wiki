@@ -51,6 +51,8 @@ Use `| bash -s -- --hard` only if other local edits also block the pull. See [[T
 
 | Version | Highlights |
 | ------- | ---------- |
+| **2026.10.15.2** | ISS icon, Quindar tone, and white rim flash when the station enters the radar; ISS sound switch and volume; Open-Meteo weather fallback; earthquake detail counts Did You Feel It reports |
+| **2026.10.15.1** | ISS tracker to the left of the arrivals board: world map, orbit, next pass, and crew list |
 | **2026.10.1.1** | Arrivals board morphs cleanly when switching between arrivals and departures |
 | **2026.9.30.1** | Smart AutoFloor; Hungarian; on-device power menu (screen off / reboot / shutdown / restart); balloon photos skipped; military callsigns |
 | **2026.9.24.1** | Open Waters AIS fallback; Nautical: Seamap chart (not for navigation) |

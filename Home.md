@@ -2,7 +2,7 @@
 
 A [round **4″ touch display**](https://www.waveshare.com/4inch-dsi-lcd-c.htm?&aff_id=108718) flight (and marine) tracker for Raspberry Pi. Dark radar UI, animated sweep, map tiles, gesture navigation, LiveATC audio, and a local **web portal** for setup - no SSH required for day-to-day use.
 
-Synced with firmware **2026.10.1.1** on `main`.
+Synced with firmware **2026.10.15.2** on `main`.
 
 ![FlightScnr Pi on a round display](assets/images/features/IMG_3336_hero.jpg)
 
@@ -23,11 +23,11 @@ Synced with firmware **2026.10.1.1** on `main`.
 
 | Page | Contents |
 | ---- | -------- |
-| [[Features]] | Screens and gestures, languages, clocks and moon, arrivals board, radar/HUD, Track / Follow, marine AIS, LoFi, ATC, wildfires, earthquakes |
+| [[Features]] | Screens and gestures, languages, clocks and moon, arrivals board, ISS tracker, radar/HUD, Track / Follow, marine AIS, LoFi, ATC, wildfires, earthquakes |
 | [[Hardware]] | Bill of materials (both Waveshare 4″ panels) · [[Hardware Assembly]] (with / without USB speaker) |
 | [[Software Setup]] | OS, panel overlay (LCD C and 4-DSI-TOUCH-C), install script, X11 / fan, Wi‑Fi, first config |
 | [[Web Portal]] | Language, radar, LoFi, Targets, favorites, ATC, Bluetooth, route/position sources, OTA, backup, diagnostics |
-| [[Data Sources]] | FR24, adsb.fi, dump1090, weather, METAR, AIS (aisstream and Open Waters), USGS, maps including Seamap |
+| [[Data Sources]] | FR24, adsb.fi, dump1090, weather (Tomorrow.io and Open-Meteo), METAR, AIS, ISS, USGS, maps including Seamap |
 | [[Troubleshooting]] | Touch, pinch-zoom (X11), blank newer panel, language fallback, AIS, stuck updates |
 | [[Updates]] | Update Now, Later tonight, dedicated auto-update time, hide banner, Finish install, repair |
 | [[Credits and License]] | Credits, translations, firmware license (NOTICE), asset attributions, enclosure license |
