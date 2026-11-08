@@ -51,6 +51,7 @@ Use `| bash -s -- --hard` only if other local edits also block the pull. See [[T
 
 | Version | Highlights |
 | ------- | ---------- |
+| **2026.11.8.1** | Waveshare **7″ 1080×1080** HDMI round display: auto-detected panel profile (`DISPLAY_PROFILE`), separate radar HUD layout per panel |
 | **2026.10.15.2** | ISS icon, Quindar tone, and white rim flash when the station enters the radar; ISS sound switch and volume; Open-Meteo weather fallback; earthquake detail counts Did You Feel It reports |
 | **2026.10.15.1** | ISS tracker to the left of the arrivals board: world map, orbit, next pass, and crew list |
 | **2026.10.1.1** | Arrivals board morphs cleanly when switching between arrivals and departures |

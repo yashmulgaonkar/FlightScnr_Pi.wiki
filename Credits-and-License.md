@@ -13,6 +13,7 @@ Synced from the [FlightScnr_Pi](https://github.com/yashmulgaonkar/FlightScnr_Pi)
 - Nautical **Seamap** tiles and the AIS fallback stream are from [Open Waters](https://openwaters.io/) ([Seamap style](https://github.com/openwatersio/seamap)). Seamap is not for navigation. On-chart credit: © Open Waters: Seamap.
 - Translation catalogs are adaptations of FlightScnr Pi and stay under CC BY-NC-SA 4.0. Shipped manifests: Dutch, German, French, and Spanish coordinated by jmwijnholds (machine-assisted draft); Hungarian by [Csaba Csanaki](https://github.com/cscsanaki). Commercial use of the catalogs is prohibited without separate permission from the original author. Contributor guide: [`flightscnr/docs/i18n.md`](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/flightscnr/docs/i18n.md).
 - Newer-panel overlay (`4-DSI-TOUCH-C`) contributed by [@Matzebhv](https://github.com/Matzebhv) in [#207](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/207).
+- Burn-in protection (idle auto-dim, idle screen-off, and pixel shift), a Wi-Fi probe fix, and test fixes contributed by [@mattbaylisFL](https://github.com/mattbaylisFL) in [#273](https://github.com/yashmulgaonkar/FlightScnr_Pi/pull/273), [#274](https://github.com/yashmulgaonkar/FlightScnr_Pi/pull/274), [#275](https://github.com/yashmulgaonkar/FlightScnr_Pi/pull/275), [#276](https://github.com/yashmulgaonkar/FlightScnr_Pi/pull/276).
 
 ### Asset attributions
 

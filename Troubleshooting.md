@@ -83,6 +83,7 @@ Detached HEAD (e.g. after checking out a release tag) is fixed by Update / Repai
 - On **Pi 5 / Compute Module**, try the **DSI0** form of the same overlay instead of DSI1.
 - Power off fully before reseating the DSI ribbon.
 - Fresh installs force 720×720 panel mode via kanshi / display setup; re-run install if the desktop is letterboxed.
+- **7″ 1080×1080 (HDMI):** no DSI overlay applies. Check the HDMI timings block in `config.txt` ([[Software Setup#7-inch-1080x1080-HDMI-panel]]) and that `DISPLAY_WIDTH=1080` / `DISPLAY_HEIGHT=1080` are set in `/etc/flightscnr.env`. If the radar is drawn at 720 in a corner, or the HUD icons sit in the wrong place, the resolution or profile is wrong; set `DISPLAY_PROFILE=7in` to override detection.
 - Carto / Voyager tiles that say **API key required** need a free `CARTO_BASEMAPS_API_KEY` in the portal (API Keys). OSM, Esri, Flat, VFR, and Seamap do not.
 
 </details>

@@ -6,7 +6,7 @@ Settings, API keys, tracking, and updates are managed through the [[web portal|W
 
 ## Round touch display
 
-The UI is designed for a **4″ round LCD with touch** (default layout: **720×720**).
+The UI is designed for a round touch LCD: the **4″** Waveshare DSI panel (**720×720**, default) or the **7″** Waveshare HDMI panel (**1080×1080**). FlightScnr detects which panel is attached and keeps a separate radar HUD layout for each, so one SD card works on both.
 
 | Screen | How to open | What you see |
 | ------ | ----------- | ------------ |

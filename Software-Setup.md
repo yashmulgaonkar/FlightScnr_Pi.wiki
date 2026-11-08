@@ -51,6 +51,8 @@ Software and firmware setup after you have the [[parts|Hardware]]. For physical 
 
 Full enclosure steps are on [[Hardware Assembly]]. The newer **4-DSI-TOUCH-C** panel uses the same housing but a different overlay and a mandatory power cable — see the next section.
 
+**7″ 1080×1080 panel:** this one connects over **HDMI**, not DSI. Plug it into the Pi's HDMI port (HDMI0 on Pi 4 / Pi 5), then follow [7″ 1080×1080 HDMI panel](#7-inch-1080x1080-HDMI-panel) below instead of the DSI overlay steps.
+
 ## 3. Enable the panel in firmware
 
 On the Pi, edit the boot `config.txt` (not in the FlightScnr repo):
@@ -79,6 +81,27 @@ dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC
 
 On **Pi 4**, use the **DSI1** line. On **Pi 5 / Compute Module**, if the screen stays blank, use the DSI0 form of the **same** overlay (for the v2 panel, the DSI0 variant of `vc4-kms-dsi-waveshare-panel-v2`). On **4-DSI-TOUCH-C**, connect the display **power cable** — the panel will not run from the DSI ribbon alone. Thanks to [@Matzebhv](https://github.com/Matzebhv) for the newer-panel overlay in [#207](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/207).
 
+### 7-inch 1080x1080 HDMI panel
+
+The [Waveshare 7inch 1080×1080 LCD](https://www.waveshare.com/7inch-1080x1080-lcd.htm?&aff_id=108718) is HDMI, so it needs **no panel overlay** (keep `dtoverlay=vc4-kms-v3d`). Instead, add its HDMI timings to `config.txt` (this block is from a working Pi 5):
+
+```ini
+hdmi_force_hotplug=1
+hdmi_group=2
+hdmi_mode=87
+hdmi_pixel_freq_limit=200000000
+hdmi_timings=1080 0 80 20 80 1080 0 10 10 14 0 0 0 60 0 84210000 0
+```
+
+After installing FlightScnr (step 4), tell it the panel resolution. Add these lines to `/etc/flightscnr.env` (or `.env` for local dev), then restart with `sudo systemctl restart flightscnr`:
+
+```ini
+DISPLAY_WIDTH=1080
+DISPLAY_HEIGHT=1080
+```
+
+**Panel profile.** FlightScnr picks a profile from the connected display: a DSI panel → `4in`, an HDMI output offering 1080×1080 → `7in`. Each profile keeps its own radar HUD layout in `round_touch_settings.json` (the 7″ starts from the 4″ layout scaled ×1.5), so moving an SD card between panels keeps both arrangements. To skip detection, set `DISPLAY_PROFILE=4in` or `DISPLAY_PROFILE=7in` in `/etc/flightscnr.env` (default `auto`).
+
 Reboot and confirm the desktop fills the round panel and touch works:
 
 ```bash
@@ -99,7 +122,7 @@ This installs system packages, creates `flightscnr-venv/`, downloads UI assets (
 
 - Forces the desktop to **X11** (LightDM Pi X11 session) so pinch-to-zoom can receive multi-touch; **reboots automatically** when that switch is pending
 - Hides Openbox title / menu chrome for an edge-to-edge round kiosk UI
-- Forces the Waveshare panel to **720×720**
+- Forces the Waveshare 4″ DSI panel to **720×720** (DSI outputs only; the 7″ HDMI panel uses the `config.txt` timings above)
 - Enables the enclosure cooling fan via the kernel `gpio-fan` overlay (**GPIO 14**, on at **60°C**)
 - Disables Wi‑Fi IEEE 802.11 **power save** on NetworkManager profiles (wall-powered kiosk / hotspot reliability)
 - Enables **Bluetooth** (`rfkill` unblock + `bluetooth.service`) for speaker pairing
