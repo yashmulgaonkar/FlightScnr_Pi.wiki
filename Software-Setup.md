@@ -163,7 +163,7 @@ FlightScnr can bring up its own setup hotspot when the Pi has **no Ethernet** an
 | Pinch zoom | Two-finger pinch on radar changes range |
 | Web portal | Open `http://raspberrypi.local` from another device on the LAN |
 | Wi‑Fi setup (optional) | With no client Wi‑Fi, display shows QR; phone joins and configures home network |
-| Logs | `sudo journalctl -u flightscnr -f` |
+| Logs | `sudo journalctl -u flightscnr -f` (display); `sudo journalctl -u flightscnr-portal -f` (web portal, 2026.12.11.5+) |
 
 If touch or pinch-zoom misbehaves, see [[Troubleshooting]].
 
@@ -176,6 +176,7 @@ If touch or pinch-zoom misbehaves, see [[Troubleshooting]].
 ```bash
 nano ~/FlightScnr_Pi/config.h
 sudo systemctl restart flightscnr
+sudo systemctl try-restart flightscnr-portal   # 2026.12.11.5+: the portal is its own service
 ```
 
 Without `FR24_API_KEY`, the app still runs using **adsb.fi only** (radar positions and basic tags - no routes or rich detail screens). Set `ADSB_ENABLED=True` and your home location. See `config.h.example` and `.env.example` for all options.
