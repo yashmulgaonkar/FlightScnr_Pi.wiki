@@ -93,7 +93,7 @@ Detached HEAD (e.g. after checking out a release tag) is fixed by Update / Repai
 <summary><strong>6. Web portal not reachable</strong></summary>
 
 - Confirm the Pi is on the same LAN and try `http://&lt;hostname&gt;.local` (default hostname from Imager).
-- Check the service: `sudo systemctl status flightscnr` and `sudo journalctl -u flightscnr -f`.
+- Check the services: `sudo systemctl status flightscnr-portal flightscnr` and `sudo journalctl -u flightscnr-portal -f`. From 2026.12.11.5 the portal is its own service (`flightscnr-portal`), so it stays up even if the display app is stopped or broken; on older builds it runs inside `flightscnr`.
 - Port defaults to **80**; override with `WEB_PORT` in `/etc/flightscnr.env`.
 - Kiosk installs disable Wi‑Fi power save to reduce hotspot stalls and flaky links; if Wi‑Fi still drops, check `nmcli` / router, or use Ethernet for setup.
 
@@ -200,7 +200,7 @@ sudo journalctl -u flightscnr -b | grep -E 'Touch:|pinch:|FINGER'
 
 **Symptom:** the Pi is powered and boots (an HDMI monitor shows a text console), but the round panel stays black. `flightscnr.service` loops on "activating (start-pre)" waiting for X, and `/dev/dri/` does not exist.
 
-**Cause:** power was lost during or shortly after an update, before the rewritten `/boot/firmware/config.txt` reached the SD card, leaving it empty. Without `dtoverlay=vc4-kms-v3d` and the panel overlay there is no graphics driver, so X and the app never start, and the web portal (which runs inside the app) is down too, so **Update Now** cannot fix it. Fixed in **2026.12.11.3** and later: the installer only rewrites boot files when they change, writes them crash-safely with a backup, and repairs a blank one automatically.
+**Cause:** power was lost during or shortly after an update, before the rewritten `/boot/firmware/config.txt` reached the SD card, leaving it empty. Without `dtoverlay=vc4-kms-v3d` and the panel overlay there is no graphics driver, so X and the app never start, and the web portal (which runs inside the app) is down too, so **Update Now** cannot fix it. Fixed in **2026.12.11.3** and later: the installer only rewrites boot files when they change, writes them crash-safely with a backup, and repairs a blank one automatically. From **2026.12.11.5** the portal runs as its own service (`flightscnr-portal`) and stays reachable even when the screen is black, and a blank `config.txt` that has a backup is restored automatically at boot (the Pi reboots once by itself; see `/var/lib/flightscnr/bootcheck.log`).
 
 **Confirm:**
 
