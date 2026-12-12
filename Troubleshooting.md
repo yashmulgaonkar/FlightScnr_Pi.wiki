@@ -82,7 +82,7 @@ Detached HEAD (e.g. after checking out a release tag) is fixed by Update / Repai
 - Confirm the overlay matches the **panel**, not just the Pi. The original **4inch DSI LCD (C)** uses `vc4-kms-dsi-waveshare-panel,4_0_inchC`. The newer **4-DSI-TOUCH-C** stays black on that line — it needs `vc4-kms-dsi-waveshare-panel-v2,4_0_inch_c`, and its **power cable** must be connected (DSI power alone is not enough). See [[Software Setup]] and [#207](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/207).
 - On **Pi 5 / Compute Module**, try the **DSI0** form of the same overlay instead of DSI1.
 - Power off fully before reseating the DSI ribbon.
-- Screen went black right after an **interrupted update** and an HDMI monitor shows a normal console? See [topic 16](#16-black-screen-after-an-interrupted-update).
+- Screen went black right after an **interrupted update** and an HDMI monitor shows a normal console? See topic **16** below.
 - Fresh installs force 720×720 panel mode via kanshi / display setup; re-run install if the desktop is letterboxed.
 - **7″ 1080×1080 (HDMI):** no DSI overlay applies. Check the HDMI timings block in `config.txt` ([[Software Setup#7-inch-1080x1080-HDMI-panel]]) and that `DISPLAY_WIDTH=1080` / `DISPLAY_HEIGHT=1080` are set in `/etc/flightscnr.env`. If the radar is drawn at 720 in a corner, or the HUD icons sit in the wrong place, the resolution or profile is wrong; set `DISPLAY_PROFILE=7in` to override detection.
 - Carto / Voyager tiles that say **API key required** need a free `CARTO_BASEMAPS_API_KEY` in the portal (API Keys). OSM, Esri, Flat, VFR, and Seamap do not.
@@ -200,7 +200,7 @@ sudo journalctl -u flightscnr -b | grep -E 'Touch:|pinch:|FINGER'
 
 **Symptom:** the Pi is powered and boots (an HDMI monitor shows a text console), but the round panel stays black. `flightscnr.service` loops on "activating (start-pre)" waiting for X, and `/dev/dri/` does not exist.
 
-**Cause:** power was lost while an update was editing the boot partition, leaving `/boot/firmware/config.txt` empty. Without `dtoverlay=vc4-kms-v3d` and the panel overlay there is no graphics driver, so X and the app never start. Fixed in **2026.12.11.3**: boot files are now written safely, backed up, and rebuilt automatically on the next install/update.
+**Cause:** power was lost during or shortly after an update, before the rewritten `/boot/firmware/config.txt` reached the SD card, leaving it empty. Without `dtoverlay=vc4-kms-v3d` and the panel overlay there is no graphics driver, so X and the app never start, and the web portal (which runs inside the app) is down too, so **Update Now** cannot fix it. Fixed in **2026.12.11.3** and later: the installer only rewrites boot files when they change, writes them crash-safely with a backup, and repairs a blank one automatically.
 
 **Confirm:**
 
@@ -209,13 +209,13 @@ grep -v '^#' /boot/firmware/config.txt   # prints nothing if blank
 ls /dev/dri/                             # "No such file" = no graphics driver
 ```
 
-**Fix A: you have a terminal (SSH, or keyboard + HDMI monitor):** copy the whole block for **your** screen and paste it into the terminal. Nothing needs editing. Enter your password if asked; the Pi reboots by itself when it is done.
+**Fix A: you have a terminal (SSH, or keyboard + HDMI monitor):** copy the whole block for **your** screen and paste it into the terminal. Nothing needs editing. Enter your password if asked; the Pi reboots by itself when it is done. If it prints **Repair INCOMPLETE**, it stops without rebooting. Copy the messages into an issue.
 
 Round 4" display (the standard FlightScnr build):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-boot.sh -o repair-boot.sh &&
-sudo bash repair-boot.sh &&
+sudo bash repair-boot.sh --panel 4in &&
 sudo reboot
 ```
 
@@ -227,7 +227,7 @@ sudo bash repair-boot.sh --panel 7in &&
 sudo reboot
 ```
 
-Newer round 4" display (Waveshare **4-DSI-TOUCH-C**):
+Newer round 4" display (Waveshare **4-DSI-TOUCH-C**; its separate power cable must also be connected):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-boot.sh -o repair-boot.sh &&
@@ -242,7 +242,7 @@ curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/s
 sudo bash repair-boot.sh --dry-run
 ```
 
-Then run **Update Now** in the portal (or `curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-ota.sh | bash`).
+After the Pi has rebooted and the screen is back, run **Update Now** in the portal (or `curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-ota.sh | bash`).
 
 **Fix B: SD card only:** put the card in a PC/Mac and open `config.txt` on the **bootfs** drive (Notepad / TextEdit is fine). Select everything in it, delete it, paste in the whole block for **your** screen, save, then put the card back in the Pi.
 
@@ -296,14 +296,36 @@ hdmi_pixel_freq_limit=200000000
 hdmi_timings=1080 0 80 20 80 1080 0 10 10 14 0 0 0 60 0 84210000 0
 ```
 
-Newer round 4" display (Waveshare **4-DSI-TOUCH-C**): use the first block, but with this line instead of `dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC`:
+Newer round 4" display (Waveshare **4-DSI-TOUCH-C**; its separate power cable must also be connected):
 
 ```ini
+dtparam=audio=on
+camera_auto_detect=1
+display_auto_detect=1
+auto_initramfs=1
+dtoverlay=vc4-kms-v3d
+max_framebuffers=2
+disable_fw_kms_setup=1
+arm_64bit=1
+disable_overscan=1
+arm_boost=1
+disable_splash=1
+[cm4]
+otg_mode=1
+[cm5]
+dtoverlay=dwc2,dr_mode=host
+[all]
 dtoverlay=vc4-kms-dsi-waveshare-panel-v2,4_0_inch_c
+dtoverlay=gpio-fan,gpiopin=14,temp=60000
 ```
 
 `cmdline.txt` must be a single line containing `root=PARTUUID=…`; if it is empty, open an issue rather than guessing.
 
-If `/dev/dri/` exists but the panel is still dark, power off fully and reseat the DSI ribbon. More detail: [`docs/RECOVERY.md`](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/docs/RECOVERY.md).
+**Still black after the fix?**
+
+- `/dev/dri/` exists but the panel is dark: power off fully and reseat the DSI ribbon (and check the overlay matches your panel, topic 5).
+- `/dev/dri/` exists but `flightscnr.service` still waits for X: run `cd ~/FlightScnr_Pi && sudo bash install-pi.sh` (switches the desktop to X11 and reboots).
+
+More detail: [`docs/RECOVERY.md`](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/docs/RECOVERY.md).
 
 </details>
