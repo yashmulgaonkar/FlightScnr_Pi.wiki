@@ -223,7 +223,15 @@ sudo reboot
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-boot.sh -o repair-boot.sh &&
-sudo bash repair-boot.sh --panel none &&
+sudo bash repair-boot.sh --panel 7in &&
+sudo reboot
+```
+
+Newer round 4" display (Waveshare **4-DSI-TOUCH-C**):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-boot.sh -o repair-boot.sh &&
+sudo bash repair-boot.sh --panel 4in-v2 &&
 sudo reboot
 ```
 
@@ -254,6 +262,8 @@ arm_boost=1
 disable_splash=1
 [cm4]
 otg_mode=1
+[cm5]
+dtoverlay=dwc2,dr_mode=host
 [all]
 dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC
 dtoverlay=gpio-fan,gpiopin=14,temp=60000
@@ -275,8 +285,21 @@ arm_boost=1
 disable_splash=1
 [cm4]
 otg_mode=1
+[cm5]
+dtoverlay=dwc2,dr_mode=host
 [all]
 dtoverlay=gpio-fan,gpiopin=14,temp=60000
+hdmi_force_hotplug=1
+hdmi_group=2
+hdmi_mode=87
+hdmi_pixel_freq_limit=200000000
+hdmi_timings=1080 0 80 20 80 1080 0 10 10 14 0 0 0 60 0 84210000 0
+```
+
+Newer round 4" display (Waveshare **4-DSI-TOUCH-C**): use the first block, but with this line instead of `dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC`:
+
+```ini
+dtoverlay=vc4-kms-dsi-waveshare-panel-v2,4_0_inch_c
 ```
 
 `cmdline.txt` must be a single line containing `root=PARTUUID=…`; if it is empty, open an issue rather than guessing.
