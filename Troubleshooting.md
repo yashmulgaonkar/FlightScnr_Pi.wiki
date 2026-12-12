@@ -82,6 +82,7 @@ Detached HEAD (e.g. after checking out a release tag) is fixed by Update / Repai
 - Confirm the overlay matches the **panel**, not just the Pi. The original **4inch DSI LCD (C)** uses `vc4-kms-dsi-waveshare-panel,4_0_inchC`. The newer **4-DSI-TOUCH-C** stays black on that line — it needs `vc4-kms-dsi-waveshare-panel-v2,4_0_inch_c`, and its **power cable** must be connected (DSI power alone is not enough). See [[Software Setup]] and [#207](https://github.com/yashmulgaonkar/FlightScnr_Pi/issues/207).
 - On **Pi 5 / Compute Module**, try the **DSI0** form of the same overlay instead of DSI1.
 - Power off fully before reseating the DSI ribbon.
+- Screen went black right after an **interrupted update** and an HDMI monitor shows a normal console? See [topic 16](#16-black-screen-after-an-interrupted-update).
 - Fresh installs force 720×720 panel mode via kanshi / display setup; re-run install if the desktop is letterboxed.
 - **7″ 1080×1080 (HDMI):** no DSI overlay applies. Check the HDMI timings block in `config.txt` ([[Software Setup#7-inch-1080x1080-HDMI-panel]]) and that `DISPLAY_WIDTH=1080` / `DISPLAY_HEIGHT=1080` are set in `/etc/flightscnr.env`. If the radar is drawn at 720 in a corner, or the HUD icons sit in the wrong place, the resolution or profile is wrong; set `DISPLAY_PROFILE=7in` to override detection.
 - Carto / Voyager tiles that say **API key required** need a free `CARTO_BASEMAPS_API_KEY` in the portal (API Keys). OSM, Esri, Flat, VFR, and Seamap do not.
@@ -191,5 +192,56 @@ Aircraft-only mode or a missing/disabled key will look like “no marine traffic
 sudo journalctl -u flightscnr -f
 sudo journalctl -u flightscnr -b | grep -E 'Touch:|pinch:|FINGER'
 ```
+
+</details>
+
+<details>
+<summary><strong>16. Black screen after an interrupted update (config.txt blank)</strong></summary>
+
+**Symptom:** the Pi is powered and boots (an HDMI monitor shows a text console), but the round panel stays black. `flightscnr.service` loops on "activating (start-pre)" waiting for X, and `/dev/dri/` does not exist.
+
+**Cause:** power was lost while an update was editing the boot partition, leaving `/boot/firmware/config.txt` empty. Without `dtoverlay=vc4-kms-v3d` and the panel overlay there is no graphics driver, so X and the app never start. Fixed in **2026.12.11.3**: boot files are now written safely, backed up, and rebuilt automatically on the next install/update.
+
+**Confirm:**
+
+```bash
+grep -v '^#' /boot/firmware/config.txt   # prints nothing if blank
+ls /dev/dri/                             # "No such file" = no graphics driver
+```
+
+**Fix A: you have a terminal (SSH, or keyboard + HDMI monitor):**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-boot.sh -o repair-boot.sh
+sudo bash repair-boot.sh          # add --panel none for the 7" HDMI panel; --dry-run to preview
+sudo reboot
+```
+
+Then run **Update Now** in the portal (or `curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-ota.sh | bash`).
+
+**Fix B: SD card only:** put the card in a PC/Mac, open `config.txt` on the **bootfs** drive, and replace its contents with:
+
+```ini
+dtparam=audio=on
+camera_auto_detect=1
+display_auto_detect=1
+auto_initramfs=1
+dtoverlay=vc4-kms-v3d
+max_framebuffers=2
+disable_fw_kms_setup=1
+arm_64bit=1
+disable_overscan=1
+arm_boost=1
+disable_splash=1
+[cm4]
+otg_mode=1
+[all]
+dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC
+dtoverlay=gpio-fan,gpiopin=14,temp=60000
+```
+
+Use the line for your panel (see topic 5; 7" HDMI users omit the DSI line) and only **one** panel overlay. `cmdline.txt` must be a single line containing `root=PARTUUID=…`; if it is empty, open an issue rather than guessing.
+
+If `/dev/dri/` exists but the panel is still dark, power off fully and reseat the DSI ribbon. More detail: [`docs/RECOVERY.md`](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/docs/RECOVERY.md).
 
 </details>
