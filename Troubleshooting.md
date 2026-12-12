@@ -209,17 +209,36 @@ grep -v '^#' /boot/firmware/config.txt   # prints nothing if blank
 ls /dev/dri/                             # "No such file" = no graphics driver
 ```
 
-**Fix A: you have a terminal (SSH, or keyboard + HDMI monitor):**
+**Fix A: you have a terminal (SSH, or keyboard + HDMI monitor):** copy the whole block for **your** screen and paste it into the terminal. Nothing needs editing. Enter your password if asked; the Pi reboots by itself when it is done.
+
+Round 4" display (the standard FlightScnr build):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-boot.sh -o repair-boot.sh
-sudo bash repair-boot.sh          # add --panel none for the 7" HDMI panel; --dry-run to preview
+curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-boot.sh -o repair-boot.sh &&
+sudo bash repair-boot.sh &&
 sudo reboot
+```
+
+7" HDMI panel:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-boot.sh -o repair-boot.sh &&
+sudo bash repair-boot.sh --panel none &&
+sudo reboot
+```
+
+Optional: to only *see* what would change (writes nothing, no reboot):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-boot.sh -o repair-boot.sh &&
+sudo bash repair-boot.sh --dry-run
 ```
 
 Then run **Update Now** in the portal (or `curl -fsSL https://raw.githubusercontent.com/yashmulgaonkar/FlightScnr_Pi/main/scripts/repair-ota.sh | bash`).
 
-**Fix B: SD card only:** put the card in a PC/Mac, open `config.txt` on the **bootfs** drive, and replace its contents with:
+**Fix B: SD card only:** put the card in a PC/Mac and open `config.txt` on the **bootfs** drive (Notepad / TextEdit is fine). Select everything in it, delete it, paste in the whole block for **your** screen, save, then put the card back in the Pi.
+
+Round 4" display (the standard FlightScnr build):
 
 ```ini
 dtparam=audio=on
@@ -240,7 +259,27 @@ dtoverlay=vc4-kms-dsi-waveshare-panel,4_0_inchC
 dtoverlay=gpio-fan,gpiopin=14,temp=60000
 ```
 
-Use the line for your panel (see topic 5; 7" HDMI users omit the DSI line) and only **one** panel overlay. `cmdline.txt` must be a single line containing `root=PARTUUID=…`; if it is empty, open an issue rather than guessing.
+7" HDMI panel:
+
+```ini
+dtparam=audio=on
+camera_auto_detect=1
+display_auto_detect=1
+auto_initramfs=1
+dtoverlay=vc4-kms-v3d
+max_framebuffers=2
+disable_fw_kms_setup=1
+arm_64bit=1
+disable_overscan=1
+arm_boost=1
+disable_splash=1
+[cm4]
+otg_mode=1
+[all]
+dtoverlay=gpio-fan,gpiopin=14,temp=60000
+```
+
+`cmdline.txt` must be a single line containing `root=PARTUUID=…`; if it is empty, open an issue rather than guessing.
 
 If `/dev/dri/` exists but the panel is still dark, power off fully and reseat the DSI ribbon. More detail: [`docs/RECOVERY.md`](https://github.com/yashmulgaonkar/FlightScnr_Pi/blob/main/docs/RECOVERY.md).
 
